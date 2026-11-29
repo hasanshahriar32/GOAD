@@ -1,0 +1,49 @@
+# CertGraph capture replay
+
+The replay compares three methods for linking an authentication to a certificate issuance. It uses 24 previously outcome-checked certificate uses, grouped into six batches from one Windows forest. Each method receives the same inputs in each of seven conditions. The conditions represent deliberate omissions from recorded evidence. The full replay yields 504 decisions.
+
+When one CA export row per batch is withheld, CertGraph and guarded SQL retain all 24 true issuances among the candidates and defer all 24 definite links. The strong SQL join resolves 18 correctly and defers six. With the full selected evidence, all three methods resolve all 24 links. The decision rows preserve the batch structure, alternative candidates and published scoring labels.
+
+## Input files
+
+The saved decisions in `manuscript/reviews/2026-11-29/capture_replay/results.json` and the included batch analysis can be read and checked without access to the Windows evidence archive.
+
+Recomputing the predictions and certificate labels requires the complete `public_live/` directory from the separately access-controlled study archive. The folder name refers to selected evidence, including public-key certificates. Archive files have restricted access. An authorized reviewer needs a separate copy of this directory from the deposit owner. The accompanying data record has identifying metadata.
+
+With authorized access to archive version 0.2.0, locate `original/CertGraph_Artifact_v0.1.0.zip` inside it. Extract only the `public_live/` subtree from that inner archive to a separate directory. Version 0.1.0 also contains the same subtree directly. Its complete 72-case index is necessary because the evidence verifier checks all released cases before the 24 transfer cases are scored. The expected SHA-256 digest of `public_live/MANIFEST.json` is `b3ab9c2b6e47bddc6f62e0cd439661877d4cfceeefb96a750ed7fa7e6c009cce`.
+
+## Check the batch results with the included files
+
+Run from the extracted supplement root. The script uses the Python standard library and checks the paired predictions, reported outcome totals and compatible candidate sets. It writes one row per batch, evidence condition and method. The candidate-pair counts describe the number of possible links in the output. Human review time was not measured.
+
+```sh
+python manuscript/scripts/summarize_replay_batches.py manuscript/reviews/2026-11-29/capture_replay/results.json > reproduced-batches.tsv
+cmp reproduced-batches.tsv manuscript/reviews/2026-11-29/capture_replay/replay_batches.tsv
+```
+
+## Reproduce the predictions
+
+Run the following commands from the extracted supplement root using Python with SQLite support and the `cryptography` package. This supplement was tested with Python 3.11.17, SQLite 3.53.1 and cryptography 49.0.0 during packaging. Set `evidence_dir` to your authorized extracted input directory. The output filename must be new.
+
+```sh
+sha256sum -c SHA256SUMS
+evidence_dir=/path/to/public_live
+python manuscript/scripts/replay_transfer_evidence.py "$evidence_dir" reproduced.json
+cmp reproduced.json manuscript/reviews/2026-11-29/capture_replay/results.json
+```
+
+The replay pools records within batch, deduplicates audit events and checks the input manifest. All three methods see identity fields under equal time intervals. The original release used leaf certificates to select CA rows. The extra audit checks the same comparisons against the unfiltered original CA exports. The detector receives identity fields, and the scorer uses the leaf certificates. The saved protocol records the evidence assumptions, mask definitions and denominators. A byte-identical rerun verifies reproducibility of these selected records. Measurements of enterprise loss rates, observer performance and elapsed backfill time require additional evidence.
+
+The source code carries the existing GPL-3.0-only terms in `LICENSE`.
+
+## Additional local check using original CA exports
+
+The saved export audit reports how many rows were present in each original table and the result of replaying all 504 decisions. To rerun it with separately authorized original captures, supply the selected evidence directory, the root containing the per-case CA export captures, and the saved decision file.
+
+```bash
+python manuscript/scripts/audit_replay_exports.py /path/to/public_live /path/to/original/captures manuscript/reviews/2026-11-29/capture_replay/results.json
+```
+
+The script checks the original file hashes against the selected evidence provenance. Its expected aggregate output is in `manuscript/reviews/2026-11-29/capture_replay/export_audit.json`. The original local CA tables are outside this supplement and the versioned artifact.
+
+The source check also cycles the single missing row through all four request IDs in each batch and reports the counts for each choice.

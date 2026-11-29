@@ -1,0 +1,550 @@
+{
+  "batches": [
+    {
+      "batch": "r01",
+      "decisions_equal": 84,
+      "in_batch": 4,
+      "omissions_by_request_rank": {
+        "1": {
+          "guarded_sql": {
+            "candidate_pairs": 7,
+            "correct": 0,
+            "retained": 4,
+            "wrong": 0
+          },
+          "reference": {
+            "candidate_pairs": 7,
+            "correct": 0,
+            "retained": 4,
+            "wrong": 0
+          },
+          "strong_sql": {
+            "candidate_pairs": 3,
+            "correct": 3,
+            "retained": 3,
+            "wrong": 0
+          }
+        },
+        "2": {
+          "guarded_sql": {
+            "candidate_pairs": 7,
+            "correct": 0,
+            "retained": 4,
+            "wrong": 0
+          },
+          "reference": {
+            "candidate_pairs": 7,
+            "correct": 0,
+            "retained": 4,
+            "wrong": 0
+          },
+          "strong_sql": {
+            "candidate_pairs": 3,
+            "correct": 3,
+            "retained": 3,
+            "wrong": 0
+          }
+        },
+        "3": {
+          "guarded_sql": {
+            "candidate_pairs": 7,
+            "correct": 0,
+            "retained": 4,
+            "wrong": 0
+          },
+          "reference": {
+            "candidate_pairs": 7,
+            "correct": 0,
+            "retained": 4,
+            "wrong": 0
+          },
+          "strong_sql": {
+            "candidate_pairs": 3,
+            "correct": 3,
+            "retained": 3,
+            "wrong": 0
+          }
+        },
+        "4": {
+          "guarded_sql": {
+            "candidate_pairs": 7,
+            "correct": 0,
+            "retained": 4,
+            "wrong": 0
+          },
+          "reference": {
+            "candidate_pairs": 7,
+            "correct": 0,
+            "retained": 4,
+            "wrong": 0
+          },
+          "strong_sql": {
+            "candidate_pairs": 3,
+            "correct": 3,
+            "retained": 3,
+            "wrong": 0
+          }
+        }
+      },
+      "original_ca_rows": 5,
+      "outside_batch": 1
+    },
+    {
+      "batch": "r02",
+      "decisions_equal": 84,
+      "in_batch": 4,
+      "omissions_by_request_rank": {
+        "1": {
+          "guarded_sql": {
+            "candidate_pairs": 7,
+            "correct": 0,
+            "retained": 4,
+            "wrong": 0
+          },
+          "reference": {
+            "candidate_pairs": 7,
+            "correct": 0,
+            "retained": 4,
+            "wrong": 0
+          },
+          "strong_sql": {
+            "candidate_pairs": 3,
+            "correct": 3,
+            "retained": 3,
+            "wrong": 0
+          }
+        },
+        "2": {
+          "guarded_sql": {
+            "candidate_pairs": 7,
+            "correct": 0,
+            "retained": 4,
+            "wrong": 0
+          },
+          "reference": {
+            "candidate_pairs": 7,
+            "correct": 0,
+            "retained": 4,
+            "wrong": 0
+          },
+          "strong_sql": {
+            "candidate_pairs": 3,
+            "correct": 3,
+            "retained": 3,
+            "wrong": 0
+          }
+        },
+        "3": {
+          "guarded_sql": {
+            "candidate_pairs": 7,
+            "correct": 0,
+            "retained": 4,
+            "wrong": 0
+          },
+          "reference": {
+            "candidate_pairs": 7,
+            "correct": 0,
+            "retained": 4,
+            "wrong": 0
+          },
+          "strong_sql": {
+            "candidate_pairs": 3,
+            "correct": 3,
+            "retained": 3,
+            "wrong": 0
+          }
+        },
+        "4": {
+          "guarded_sql": {
+            "candidate_pairs": 7,
+            "correct": 0,
+            "retained": 4,
+            "wrong": 0
+          },
+          "reference": {
+            "candidate_pairs": 7,
+            "correct": 0,
+            "retained": 4,
+            "wrong": 0
+          },
+          "strong_sql": {
+            "candidate_pairs": 3,
+            "correct": 3,
+            "retained": 3,
+            "wrong": 0
+          }
+        }
+      },
+      "original_ca_rows": 9,
+      "outside_batch": 5
+    },
+    {
+      "batch": "r03",
+      "decisions_equal": 84,
+      "in_batch": 4,
+      "omissions_by_request_rank": {
+        "1": {
+          "guarded_sql": {
+            "candidate_pairs": 7,
+            "correct": 0,
+            "retained": 4,
+            "wrong": 0
+          },
+          "reference": {
+            "candidate_pairs": 7,
+            "correct": 0,
+            "retained": 4,
+            "wrong": 0
+          },
+          "strong_sql": {
+            "candidate_pairs": 3,
+            "correct": 3,
+            "retained": 3,
+            "wrong": 0
+          }
+        },
+        "2": {
+          "guarded_sql": {
+            "candidate_pairs": 7,
+            "correct": 0,
+            "retained": 4,
+            "wrong": 0
+          },
+          "reference": {
+            "candidate_pairs": 7,
+            "correct": 0,
+            "retained": 4,
+            "wrong": 0
+          },
+          "strong_sql": {
+            "candidate_pairs": 3,
+            "correct": 3,
+            "retained": 3,
+            "wrong": 0
+          }
+        },
+        "3": {
+          "guarded_sql": {
+            "candidate_pairs": 7,
+            "correct": 0,
+            "retained": 4,
+            "wrong": 0
+          },
+          "reference": {
+            "candidate_pairs": 7,
+            "correct": 0,
+            "retained": 4,
+            "wrong": 0
+          },
+          "strong_sql": {
+            "candidate_pairs": 3,
+            "correct": 3,
+            "retained": 3,
+            "wrong": 0
+          }
+        },
+        "4": {
+          "guarded_sql": {
+            "candidate_pairs": 7,
+            "correct": 0,
+            "retained": 4,
+            "wrong": 0
+          },
+          "reference": {
+            "candidate_pairs": 7,
+            "correct": 0,
+            "retained": 4,
+            "wrong": 0
+          },
+          "strong_sql": {
+            "candidate_pairs": 3,
+            "correct": 3,
+            "retained": 3,
+            "wrong": 0
+          }
+        }
+      },
+      "original_ca_rows": 13,
+      "outside_batch": 9
+    },
+    {
+      "batch": "r04",
+      "decisions_equal": 84,
+      "in_batch": 4,
+      "omissions_by_request_rank": {
+        "1": {
+          "guarded_sql": {
+            "candidate_pairs": 7,
+            "correct": 0,
+            "retained": 4,
+            "wrong": 0
+          },
+          "reference": {
+            "candidate_pairs": 7,
+            "correct": 0,
+            "retained": 4,
+            "wrong": 0
+          },
+          "strong_sql": {
+            "candidate_pairs": 3,
+            "correct": 3,
+            "retained": 3,
+            "wrong": 0
+          }
+        },
+        "2": {
+          "guarded_sql": {
+            "candidate_pairs": 7,
+            "correct": 0,
+            "retained": 4,
+            "wrong": 0
+          },
+          "reference": {
+            "candidate_pairs": 7,
+            "correct": 0,
+            "retained": 4,
+            "wrong": 0
+          },
+          "strong_sql": {
+            "candidate_pairs": 3,
+            "correct": 3,
+            "retained": 3,
+            "wrong": 0
+          }
+        },
+        "3": {
+          "guarded_sql": {
+            "candidate_pairs": 7,
+            "correct": 0,
+            "retained": 4,
+            "wrong": 0
+          },
+          "reference": {
+            "candidate_pairs": 7,
+            "correct": 0,
+            "retained": 4,
+            "wrong": 0
+          },
+          "strong_sql": {
+            "candidate_pairs": 3,
+            "correct": 3,
+            "retained": 3,
+            "wrong": 0
+          }
+        },
+        "4": {
+          "guarded_sql": {
+            "candidate_pairs": 7,
+            "correct": 0,
+            "retained": 4,
+            "wrong": 0
+          },
+          "reference": {
+            "candidate_pairs": 7,
+            "correct": 0,
+            "retained": 4,
+            "wrong": 0
+          },
+          "strong_sql": {
+            "candidate_pairs": 3,
+            "correct": 3,
+            "retained": 3,
+            "wrong": 0
+          }
+        }
+      },
+      "original_ca_rows": 17,
+      "outside_batch": 13
+    },
+    {
+      "batch": "r05",
+      "decisions_equal": 84,
+      "in_batch": 4,
+      "omissions_by_request_rank": {
+        "1": {
+          "guarded_sql": {
+            "candidate_pairs": 7,
+            "correct": 0,
+            "retained": 4,
+            "wrong": 0
+          },
+          "reference": {
+            "candidate_pairs": 7,
+            "correct": 0,
+            "retained": 4,
+            "wrong": 0
+          },
+          "strong_sql": {
+            "candidate_pairs": 3,
+            "correct": 3,
+            "retained": 3,
+            "wrong": 0
+          }
+        },
+        "2": {
+          "guarded_sql": {
+            "candidate_pairs": 7,
+            "correct": 0,
+            "retained": 4,
+            "wrong": 0
+          },
+          "reference": {
+            "candidate_pairs": 7,
+            "correct": 0,
+            "retained": 4,
+            "wrong": 0
+          },
+          "strong_sql": {
+            "candidate_pairs": 3,
+            "correct": 3,
+            "retained": 3,
+            "wrong": 0
+          }
+        },
+        "3": {
+          "guarded_sql": {
+            "candidate_pairs": 7,
+            "correct": 0,
+            "retained": 4,
+            "wrong": 0
+          },
+          "reference": {
+            "candidate_pairs": 7,
+            "correct": 0,
+            "retained": 4,
+            "wrong": 0
+          },
+          "strong_sql": {
+            "candidate_pairs": 3,
+            "correct": 3,
+            "retained": 3,
+            "wrong": 0
+          }
+        },
+        "4": {
+          "guarded_sql": {
+            "candidate_pairs": 7,
+            "correct": 0,
+            "retained": 4,
+            "wrong": 0
+          },
+          "reference": {
+            "candidate_pairs": 7,
+            "correct": 0,
+            "retained": 4,
+            "wrong": 0
+          },
+          "strong_sql": {
+            "candidate_pairs": 3,
+            "correct": 3,
+            "retained": 3,
+            "wrong": 0
+          }
+        }
+      },
+      "original_ca_rows": 21,
+      "outside_batch": 17
+    },
+    {
+      "batch": "r06",
+      "decisions_equal": 84,
+      "in_batch": 4,
+      "omissions_by_request_rank": {
+        "1": {
+          "guarded_sql": {
+            "candidate_pairs": 7,
+            "correct": 0,
+            "retained": 4,
+            "wrong": 0
+          },
+          "reference": {
+            "candidate_pairs": 7,
+            "correct": 0,
+            "retained": 4,
+            "wrong": 0
+          },
+          "strong_sql": {
+            "candidate_pairs": 3,
+            "correct": 3,
+            "retained": 3,
+            "wrong": 0
+          }
+        },
+        "2": {
+          "guarded_sql": {
+            "candidate_pairs": 7,
+            "correct": 0,
+            "retained": 4,
+            "wrong": 0
+          },
+          "reference": {
+            "candidate_pairs": 7,
+            "correct": 0,
+            "retained": 4,
+            "wrong": 0
+          },
+          "strong_sql": {
+            "candidate_pairs": 3,
+            "correct": 3,
+            "retained": 3,
+            "wrong": 0
+          }
+        },
+        "3": {
+          "guarded_sql": {
+            "candidate_pairs": 7,
+            "correct": 0,
+            "retained": 4,
+            "wrong": 0
+          },
+          "reference": {
+            "candidate_pairs": 7,
+            "correct": 0,
+            "retained": 4,
+            "wrong": 0
+          },
+          "strong_sql": {
+            "candidate_pairs": 3,
+            "correct": 3,
+            "retained": 3,
+            "wrong": 0
+          }
+        },
+        "4": {
+          "guarded_sql": {
+            "candidate_pairs": 7,
+            "correct": 0,
+            "retained": 4,
+            "wrong": 0
+          },
+          "reference": {
+            "candidate_pairs": 7,
+            "correct": 0,
+            "retained": 4,
+            "wrong": 0
+          },
+          "strong_sql": {
+            "candidate_pairs": 3,
+            "correct": 3,
+            "retained": 3,
+            "wrong": 0
+          }
+        }
+      },
+      "original_ca_rows": 25,
+      "outside_batch": 21
+    }
+  ],
+  "ca_export_timing": {
+    "certificate_authentication_rejected": {
+      "trial_capture": 6
+    },
+    "privileged_certificate_use": {
+      "later_read_only_supplement": 3
+    },
+    "self_certificate_use": {
+      "later_read_only_supplement": 15
+    }
+  },
+  "matched_decisions": 504
+}

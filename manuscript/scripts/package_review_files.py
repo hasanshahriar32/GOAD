@@ -1,0 +1,72 @@
+"""Build the anonymous manuscript source and offline capture-replay supplements."""
+
+from hashlib import sha256
+from pathlib import Path
+import re
+from tempfile import NamedTemporaryFile
+from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
+
+MANUSCRIPT = Path(__file__).resolve().parents[1]
+ROOT = MANUSCRIPT.parent
+CAPTURE = Path('manuscript/reviews/2026-11-29/capture_replay')
+
+
+def manuscript_inputs():
+    pending = [Path('main.tex')]
+    files = {Path(name) for name in ('references.bib', 'compile.sh', 'manuscript.sty')}
+    while pending:
+        path = pending.pop()
+        if path in files:
+            continue
+        files.add(path)
+        tex = (MANUSCRIPT / path).read_text()
+        for name in re.findall(r'\\input\{([^}]+)\}', tex):
+            pending.append(Path(name).with_suffix('.tex'))
+        for name in re.findall(r'\\includegraphics(?:\[[^\]]*\])?\{([^}]+)\}', tex):
+            figure = Path(name)
+            files.add(figure)
+            if (MANUSCRIPT / figure.with_suffix('.svg')).is_file():
+                files.add(figure.with_suffix('.svg'))
+    return {str(path): (MANUSCRIPT / path).read_bytes() for path in files}
+
+
+def replay_inputs():
+    paths = [Path('LICENSE')]
+    paths.extend(CAPTURE / name for name in (
+        'PROTOCOL.md', 'results.json', 'replay_batches.tsv', 'export_audit.json',
+    ))
+    paths.extend(Path('manuscript/scripts') / name for name in (
+        'audit_replay_exports.py', 'replay_transfer_evidence.py',
+        'summarize_replay_batches.py', 'verify_public_certificate_evidence.py',
+    ))
+    paths.extend(Path('thesis_research/src/lineage_constraints') / name
+                 for name in ('engine.py', 'sql_lineage.py'))
+    files = {str(path): (ROOT / path).read_bytes() for path in paths}
+    files['README.md'] = (ROOT / CAPTURE / 'REVIEWER_README.md').read_bytes()
+    files['SHA256SUMS'] = ''.join(
+        f'{sha256(data).hexdigest()}  {name}\n' for name, data in sorted(files.items())
+    ).encode()
+    return files
+
+
+def save_zip(path, files):
+    with NamedTemporaryFile(dir=path.parent, delete=False) as temporary:
+        temporary_path = Path(temporary.name)
+    try:
+        with ZipFile(temporary_path, 'w') as archive:
+            for name, data in sorted(files.items()):
+                entry = ZipInfo(name, date_time=(1980, 1, 1, 0, 0, 0))
+                entry.create_system = 3
+                entry.external_attr = (0o100755 if name == 'compile.sh' else 0o100644) << 16
+                entry.compress_type = ZIP_DEFLATED
+                archive.writestr(entry, data)
+        temporary_path.chmod(0o644)
+        temporary_path.replace(path)
+    finally:
+        temporary_path.unlink(missing_ok=True)
+
+
+if __name__ == '__main__':
+    output = MANUSCRIPT / 'submission_files'
+    save_zip(output / 'CertGraph_IEEE_Professor_Revision.zip', manuscript_inputs())
+    save_zip(output / 'CertGraph_Capture_Replay.zip', replay_inputs())

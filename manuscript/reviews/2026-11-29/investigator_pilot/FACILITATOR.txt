@@ -1,0 +1,45 @@
+CertGraph investigator pilot — facilitator copy
+
+Purpose
+Check whether people can read the evidence cards, record a decision, and
+revise it when a later audit record arrives. Establish whether the task
+format and timings are practical for an independent study.
+
+Packet setup
+1. Ask an independent reviewer to check the case cards and scoring key
+   against the written evidence rules before use.
+2. Assign the four packet numbers in balanced order across participants.
+   The numbers vary case-set order and placement of the explanation.
+3. Use START.txt and the assigned CSV. Keep the key and whole ZIP on the
+   facilitator machine. Show one card at a time, and save each response
+   before releasing late evidence. Use the same timing and instructions
+   in both arms. Use participant codes in the CSV.
+4. Score complete forms with:
+      python3 score_responses.py completed.csv --packet 1
+   Substitute the actual assignment number. The scorer checks form order.
+   Record dropouts or incomplete stages separately and retain the raw forms.
+   Evidence citations and confidence are collected for review. The automated
+   score uses conclusions and elapsed time.
+
+Interpretation
+The illustrated cases and explanations are hand-authored. The assisted arm
+shows an expected conclusion together with its rationale. Scores can help
+pilot the response and timing procedure. A difference would measure the
+effect of displaying these curated explanations on these specific tasks.
+It would leave the benefit of actual CertGraph output unmeasured.
+
+Sets A and B use the same logical structures with different identifiers.
+The second block can therefore benefit from memory and learning. Use these
+packets to check the procedure. For a confirmatory study, replace the
+mirrored cases with independently adjudicated, distinct held-out cases
+and use actual frozen system outputs, including errors and abstentions.
+Freeze the endpoint and analysis before collecting confirmatory responses.
+
+Primary reporting
+Report unsupported definite links alongside correct definite coverage.
+The denominators are all answered stages and stages with a supported
+definite link, respectively. For revision, report correct transitions
+among initially correct opportunities and the number of all required
+transitions. Keep trial stages paired within case and account for repeated
+cases within participant. Use the pilot to improve the materials before
+choosing sample size or an acceptance threshold.

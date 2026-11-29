@@ -1,24 +1,16 @@
-DRAFT — journal not selected; not submitted
-
-To: Editor-in-Chief of the selected journal
-
-Subject: CertGraph: Cryptographic Invariant Provenance and Multiplicative Bilinear Gating for Active Directory Certificate Services Escalation Interdiction
+Working draft for the corresponding author
 
 Dear Editor,
 
-We propose CertGraph as a study of certificate-specific evidence assurance in Active Directory Certificate Services. The framework combines static graph analysis, an issuer-scoped provenance reference, and budgeted interdiction. Its central empirical question is when incomplete or conflicting evidence supports a possible or definite issuance-to-use explanation.
+Please consider our manuscript “CertGraph: Revisable Certificate Lineage for Active Directory Certificate Services under Incomplete Evidence” for review. An investigation can retain a correct issuance as a candidate even when the records are insufficient for a definite attribution. We study the implications of that distinction in Active Directory Certificate Services.
 
-The artifact includes a frozen synthetic confirmation and component studies, four final twelve-trial Windows matrices, and executed Certipy/Sigma configuration-risk comparisons. The matrices verify 42 successful exact-certificate authentications and six certificate-bound KDC rejections, including nine administrative uses. Windows 2019 build 17763.9376 request-form controls distinguish UPN-only rejection from three SID-URL administrative uses after template restoration, when configuration scans cease flagging ESC1. Matched requests are identical within each block and form; the old/new workflows differ, so these results do not isolate a patch-only causal effect. Missing trial CA exports are transparently supplemented by a later recorded read-only snapshot.
+The paper specifies the identity and timing evidence required to resolve a link and the conditions under which a later record withdraws it. We verify 72 controlled Windows certificate cases. In a replay of 24 of those cases, withholding one CA row in each of six batches left the guarded method with six more true candidates and 18 more incorrect alternatives than a strong SQL join. The strong join resolved 18 cases correctly before backfill. These results show where each method helps and what evidence an investigator still needs.
 
-Additional matched model and exhaustive small-graph audits identify neural horizon errors, augmentation confounding, and heuristic optimality gaps. A separate literal two-layer bilinear implementation has 10,800 independently reproduced held-out predictions on family-disjoint inputs, without a classification advantage over matched additive attention. Equal-task projection measurements retain every queried pair and include projection cost. The manuscript does not claim universal GNN superiority, an optimal Stackelberg solver, or enterprise deployment effectiveness from laboratory evidence.
+The separate replay supplement includes the batch analysis and code. The earlier artifact files are access-controlled. The authors will need to arrange authorized access for a reviewer who wishes to recompute certificate labels from the underlying records.
 
-A prospective concurrent new-forest cohort adds 24 verified certificate cases, including four administrative uses, with unchanged detector code and public CA-signature checks. Combined primary studies cover 72 certificate cases, 66 successful uses and six rejections. A matched guarded SQLite implementation agrees at all 5,423 evaluated prefixes, locating the contribution in the domain evidence contract. A three-pair collection pilot checks 48 legitimate authentications and measures positive client-envelope cost. The primary remediation table is updated from a 120-instance metadata-preserving rerun.
-
-The versioned research artifact is publicly archived at https://doi.org/10.5281/zenodo.24212038. It includes frozen synthetic studies and selected public certificate/CA/KDC evidence for all 72 primary cases, with verification code that runs without private keys or the original credential-bearing capture trees. The downloaded public archive was checked against the tested local ZIP by SHA-256.
-
-The final cover letter must be reviewed by all authors after journal selection and final confirmation of the experiments and submission declarations. The artifact release is complete. Originality, exclusive submission, author approval, and conflicts must be confirmed factually before submitting this draft. No submission is made by this file.
-
-Corresponding author recorded in the manuscript:
+Sincerely,
 Md. Hasan Shahriar, hasanshahriar32@gmail.com
 Department of Electronics and Communication Engineering
 Hajee Mohammad Danesh Science and Technology University, Bangladesh
+
+Author note for finalization: select the journal and confirm the declarations, author contributions and corresponding-author details before sending.
