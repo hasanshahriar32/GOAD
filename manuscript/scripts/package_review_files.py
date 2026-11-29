@@ -11,8 +11,8 @@ ROOT = MANUSCRIPT.parent
 CAPTURE = Path('manuscript/reviews/2026-11-29/capture_replay')
 
 
-def manuscript_inputs():
-    pending = [Path('main.tex')]
+def manuscript_inputs(entry='main.tex'):
+    pending = [Path(entry)]
     files = {Path(name) for name in ('references.bib', 'compile.sh', 'manuscript.sty')}
     while pending:
         path = pending.pop()
@@ -27,7 +27,8 @@ def manuscript_inputs():
             files.add(figure)
             if (MANUSCRIPT / figure.with_suffix('.svg')).is_file():
                 files.add(figure.with_suffix('.svg'))
-    return {str(path): (MANUSCRIPT / path).read_bytes() for path in files}
+    return {('main.tex' if path == Path(entry) else str(path)): (MANUSCRIPT / path).read_bytes()
+            for path in files}
 
 
 def replay_inputs():
@@ -41,6 +42,12 @@ def replay_inputs():
     ))
     paths.extend(Path('thesis_research/src/lineage_constraints') / name
                  for name in ('engine.py', 'sql_lineage.py'))
+    paths.extend(CAPTURE / 'closed_batch' / name for name in
+                 ('README.md', 'check.py', 'decisions.json', 'replay.py'))
+    paths.extend(CAPTURE.parent / 'external_data_screen' / name for name in
+                 ('SCREEN.md', 'check_splunk_fixture.py'))
+    paths.extend(CAPTURE.parent / 'independent_validation' / name for name in
+                 ('PROTOCOL.md', 'adjudicate.py', 'test_adjudicate.py', 'evidence.jsonl', 'roster.csv'))
     files = {str(path): (ROOT / path).read_bytes() for path in paths}
     files['README.md'] = (ROOT / CAPTURE / 'REVIEWER_README.md').read_bytes()
     files['SHA256SUMS'] = ''.join(
@@ -69,4 +76,5 @@ def save_zip(path, files):
 if __name__ == '__main__':
     output = MANUSCRIPT / 'submission_files'
     save_zip(output / 'CertGraph_IEEE_Professor_Revision.zip', manuscript_inputs())
+    save_zip(output / 'CertGraph_Certificate_Lineage_Source.zip', manuscript_inputs('certificate_lineage.tex'))
     save_zip(output / 'CertGraph_Capture_Replay.zip', replay_inputs())

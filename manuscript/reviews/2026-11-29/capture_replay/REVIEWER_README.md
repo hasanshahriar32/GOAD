@@ -47,3 +47,19 @@ python manuscript/scripts/audit_replay_exports.py /path/to/public_live /path/to/
 The script checks the original file hashes against the selected evidence provenance. Its expected aggregate output is in `manuscript/reviews/2026-11-29/capture_replay/export_audit.json`. The original local CA tables are outside this supplement and the versioned artifact.
 
 The source check also cycles the single missing row through all four request IDs in each batch and reports the counts for each choice.
+
+## Joint assignments, an external fixture and independent validation
+
+The closed_batch directory adds a retrospective analysis of all 96 export masks on the same six Windows batches. Its two counterfactual controls separately violate distinct use and complete capture. Reviewers can verify every saved mask and control with Python's standard library from the root of this supplement.
+
+```sh
+python manuscript/reviews/2026-11-29/capture_replay/closed_batch/check.py
+```
+
+The external_data_screen directory documents a pinned third-party Windows fixture, the available fields and its missing scoring label. Run its check_splunk_fixture.py with the same dependencies as the main replay. An optional path supplies the input offline. Without a path it retrieves the public fixture and checks its digest.
+
+The independent_validation directory contains an empty external-case roster, a stage-blinded protocol and a tested scoring script. Its test data are fictional. Run its tests with the following command.
+
+```sh
+python -m unittest discover -s manuscript/reviews/2026-11-29/independent_validation -p 'test_*.py'
+```

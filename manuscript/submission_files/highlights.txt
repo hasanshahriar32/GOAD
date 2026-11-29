@@ -2,3 +2,4 @@ A certificate link can be withdrawn when a competing issuance record arrives.
 The Windows studies verify 66 successful certificate uses and six rejections.
 With one CA row missing per batch, guarded matching retained all 24 true links.
 Strong SQL resolved 18 of those links correctly before the missing rows arrived.
+A closed batch of four distinct certificates allowed the missing link to be inferred.

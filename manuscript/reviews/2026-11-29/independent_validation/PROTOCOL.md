@@ -1,0 +1,54 @@
+# Independent certificate-lineage adjudication
+
+This kit compares three frozen methods on the same independently supplied, previously recorded evidence. The roster and snapshots shipped with it are empty. The software fixture in `test_adjudicate.py` contains invented records for testing. Neither file set contributes external validation cases to the paper.
+
+## Question and population
+
+Among successful certificate authentications for which observed issuances precede use, how often does each method name an issuance that the available records cannot support? How often does it recover the physical issuance, including as an unresolved candidate? Outcomes describe the contributing setting and selection interval.
+
+Before opening outcomes, the site custodian records the site code, eligibility window, boundaries of the issuer and capture systems, time unit and clock-error determination, candidate lookback interval, stage cutoffs and any retention losses. Freeze that description, the protocol and implementation version by recording their hashes in a dated site record. Sample consecutive eligible KDC uses or record a prespecified probability sampling rule. Keep every screened case in the roster. Describe site independence from the original lab, who obtained the evidence, and whether anyone who developed the method participated in labeling.
+
+Include a target when the custody record identifies successful certificate preauthentication (15, 16 or 17), and the prespecified source and time window can be reconstructed. Include difficult, empty and partially populated candidate sets. Include all observed candidate issuances in that window regardless of completeness or apparent compatibility. For this *identity* comparison, the upper time bound for each successful observed issuance must precede or equal the target's lower bound. The reference implementation can use time bounds. The two SQL methods implement identity linkage only. Screen primary eligibility from stage 1 alone. Exclude cases outside this common ordered subtask at stage 1 from the paired estimate and list their count and reason in the screening flow. If stage 2 is missing or falls outside the ordered subtask, retain the primary case, record followup as unavailable, and put the reason in the roster reason column. Define follow-up at a common cutoff and record why it is missing in the site record. Use blocks that reflect shared capture sessions or operational windows.
+
+## Input and custody
+
+Make a project-private copy of `roster.csv` and `evidence.jsonl`. Use opaque case, record, site and block codes. Preserve join-equivalence, issuer namespaces and natural missingness when pseudonymizing. An issuance record ID has the same meaning across the case snapshots and physical scoring key. Do not encode scenario, outcome, true pairing or acquisition site in the blinded IDs. Never place certificate private keys or production credentials in the inputs.
+
+The roster columns are case_id, site, block, disposition, reason, auth_id and followup. An included case has a target authentication ID and followup of available or unavailable. Record the reason for unavailable follow-up, including a stage 2 ordering conflict. An excluded case has a reason, empty auth_id and empty followup. Specify stable rules for screening exclusions and report their counts; physical truth can remain unknown on included cases.
+
+Each JSONL object has case_id, integer stage (1 or 2) and a records array. Stage 1 is the evidence present at the first cutoff. Stage 2 is a complete second snapshot, including any records retained, added or removed by its cutoff. A record carries record_id, kind (issuance, bridge or authentication), and time (a two-number interval on the site's common clock). Issuance and authentication require success (true, false or null). Authentication also requires preauth_type (integer or null). Optional string fields are issuer, request_id, serial, thumbprint and skid. Use an empty string or omit an unavailable identifier. Serial, thumbprint and skid take hexadecimal text. Record the source and uncertainty of both time bounds rather than assigning identical default times. A correction that replaces a record gets a fresh record ID. The custodian retains a private audit map from record codes to original records, including provenance for pseudonymized fields.
+
+## Freeze order and blinding
+
+Use Python 3.10 or newer from within the GOAD checkout. All commands below run in this kit directory. WORK stands for an existing private working directory containing the two populated input files.
+
+```sh
+python3 adjudicate.py prepare WORK/roster.csv WORK/evidence.jsonl WORK/packets
+python3 adjudicate.py predict WORK/roster.csv WORK/evidence.jsonl WORK/predictions.json
+```
+
+Keep predictions, roster, physical evidence and future stages with the custodian. Supply only `packets/stage1/evidence.jsonl` and its blank support form to the support adjudicators. Freeze the stage 1 judgments and record the printed digest in the dated study record before releasing stage 2 material. Separately freeze stage 2 judgments. For each stage, two qualified adjudicators can label independently on separate copies, mask method output, retain original forms and reconcile disagreements with a recorded rationale. Use the reconciled form for each freeze. Report the actual number and roles of adjudicators, initial disagreements and the resolution procedure. If feasible, use distinct adjudicators for the two stages. Record any repeat exposure.
+
+```sh
+python3 adjudicate.py support WORK/roster.csv WORK/evidence.jsonl 1 WORK/packets/stage1/support.csv WORK/first.json
+python3 adjudicate.py support WORK/roster.csv WORK/evidence.jsonl 2 WORK/packets/stage2/support.csv WORK/second.json
+```
+
+Each support form asks what the observed packet alone justifies. Use unique with the supported observed issuance ID when the packet identifies one issuance. Use defer when the evidence warrants abstention, including insufficient identifiers, conflicts, plausible missing identifiers or an empty candidate set. Use indeterminate if a reviewer cannot make a defensible stage judgment. Cite the packet record codes (or packet identifier for a missing field), and explain the specific identity comparison or unresolved ambiguity. Never label from predictions or an answer key.
+
+A distinct custodian or reviewer records physical truth in `packets/physical.csv`, using independent evidence held outside the two method snapshots, such as the actual public leaf plus a documented issuer-side mapping from that leaf to its request. Record how evidence establishes the specific use, preserves issuer uniqueness and identifies the issuance. Disclose shared source fields with the method inputs. Use known only for a defensible unique physical issuance, with a stable ID even if it is absent from both snapshots. Use unknown with the reason and a locator for the custody record otherwise. Agreement of method output with itself cannot establish physical truth. Keep the physical key private until the support freezes are complete.
+
+```sh
+python3 adjudicate.py labels WORK/roster.csv WORK/evidence.jsonl WORK/packets WORK/first.json WORK/second.json WORK/labels.json
+python3 adjudicate.py score WORK/roster.csv WORK/evidence.jsonl WORK/predictions.json WORK/labels.json WORK/score.json
+```
+
+The programs use new output paths and bind each frozen file to the inputs and implementation using SHA-256. Retain the printed hashes independently at each step. Access controls, recorded dates and the reviewer's custody procedure provide the blinding and timing assurances. A local hash alone supplies neither.
+
+## Reporting
+
+Prespecify stage 1 as the primary comparison. For each method report unsupported definite links over all support-assessed cases, supported definite links over support-unique cases, abstentions as stages minus definite, true candidates retained over physical-known cases, and candidate pairs examined as a descriptive search burden. Candidate counts are potential review work. The output includes the physical error count among known cases, explicit counts of unknown support through support_indeterminate, and all four paired unsupported-definite cells for the reference and strong SQL. Report the signed paired difference as (reference-only minus strong-only) divided by support-assessed cases, alongside both correct definite coverage measures. State zero denominators as unavailable. A supported decision can still disagree with physical truth, and a physically correct guess can be unsupported.
+
+Report stage 2 independently with its follow-up coverage. Show the screening flow and block-level results, reference versus guarded SQL discrepancies, and changes in chosen or retained issuance for each paired follow-up. Use the frozen per-case predictions and labels to inspect unexpected results. Report physical-known and support-assessed denominators by site, block and stage. Account for clustering by site, block and repeated use before reporting uncertainty; repeated method evaluations are paired. With one or few sites, emphasize descriptive paired counts and avoid population prevalence claims. This retrospective case evaluation measures method decisions. Investigator time or decision benefit requires actual investigator observations under a separately assigned study.
+
+Run the self-test with `python3 -m unittest -v test_adjudicate.py`.
