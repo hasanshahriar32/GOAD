@@ -1,0 +1,20 @@
+{
+  "publication": "CrowdStrike, Investigating Active Directory Certificate Services Abuse: ESC1 (2023)",
+  "source_pdf_sha256": "ff4a92883b5128e81599ac4fab923beee72b5fcb87a8dcd9d6f241f6be172329",
+  "issuing_ca": "cstest-CA01-CA",
+  "issued_certificates_entry": {"figure": 5, "request_id": "10"},
+  "database_row": {
+    "figure": 10, "request_id": "10",
+    "serial": "200000000a56a5a95be4d49fa400000000000a",
+    "held_out_fingerprint": "76 78 26 d4 9b ba 5d 87 54 7b 0e ca 1e e4 8c 26 e1 04 69 07"
+  },
+  "authentications": [
+    {"figure": 21, "issuer": "cstest-CA01-CA", "status": "0x0", "preauth": 16,
+     "serial": "200000000A56A5A95BE4D49FA400000000000A",
+     "held_out_fingerprint": "767826D49BBA5D87547B0ECA1EE48C26E1046907"},
+    {"figure": 23, "issuer": "cstest-CA01-CA", "status": "0x0", "preauth": 16,
+     "serial": "20000000157173E299D25AB8CC000000000015",
+     "held_out_fingerprint": "7C97E7B53B6044C9D47E33DCD89A6E995903FD93"}
+  ],
+  "illustrated_4887_request_ids": {"16": "12", "17": "21"}
+}

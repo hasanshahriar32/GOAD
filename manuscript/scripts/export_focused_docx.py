@@ -1,6 +1,6 @@
 """Export the certificate-lineage article using its IEEE numbering and editable Word math.
 
-Run with uv run --with pypandoc-binary --with python-docx python manuscript/scripts/export_focused_docx.py
+Run with uv run --no-project --with pypandoc-binary --with python-docx python manuscript/scripts/export_focused_docx.py
 """
 from pathlib import Path
 import argparse
@@ -77,6 +77,8 @@ def word_source(aux):
 
 def configure(doc):
     sec = doc.sections[0]
+    if sec._sectPr.find(qn('w:cols')) is None:
+        sec._sectPr.append(OxmlElement('w:cols'))
     sec.page_width, sec.page_height = Inches(8.5), Inches(11)
     sec.left_margin = sec.right_margin = Inches(.625)
     sec.top_margin = Inches(.75)

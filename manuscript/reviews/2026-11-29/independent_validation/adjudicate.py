@@ -4,6 +4,7 @@ from collections import Counter, defaultdict
 import csv
 from hashlib import sha256
 import json
+import math
 import os
 from pathlib import Path
 import sys
@@ -13,16 +14,19 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[3]
 sys.path.insert(0, str(ROOT))
 
+sys.path.insert(0, str(ROOT / "manuscript/scripts"))
+from local_certificate_decision import local_decision
 from thesis_research.src.lineage_constraints.engine import LineageEngine, Observation, TimeRange
 from thesis_research.src.lineage_constraints.sql_lineage import SQLiteLineage
 
-METHODS = ("reference", "guarded_sql", "strong_sql")
+METHODS = ("reference", "guarded_sql", "strong_sql", "local_exclusion")
 ROSTER = ("case_id", "site", "block", "disposition", "reason", "auth_id", "followup")
 SUPPORT = ("case_id", "stage", "verdict", "supported_issuance", "rationale", "source_locator")
 PHYSICAL = ("case_id", "verdict", "physical_issuance", "rationale", "source_locator")
 IDENTIFIERS = {"issuer", "request_id", "serial", "thumbprint", "skid"}
 SOURCE_FILES = (
     HERE / "adjudicate.py",
+    ROOT / "manuscript/scripts/local_certificate_decision.py",
     HERE / "PROTOCOL.md",
     ROOT / "thesis_research/src/lineage_constraints/engine.py",
     ROOT / "thesis_research/src/lineage_constraints/sql_lineage.py",
@@ -90,26 +94,31 @@ def observation(row):
         raise ValueError("preauth_type must be an integer or null")
     bounds = row["time"]
     if (not isinstance(bounds, list) or len(bounds) != 2
-            or any(type(t) not in (float, int) for t in bounds)):
+            or any(type(t) not in (float, int) or not math.isfinite(t) for t in bounds)):
         raise ValueError("time must contain the lower and upper observed bounds")
     return Observation(**{**row, "time": TimeRange(*bounds)})
 
 
-def load_inputs(roster, evidence):
+def load_inputs(roster, evidence, first_only=False):
     cases = index(csv_read(roster, ROSTER), "case_id")
     if not cases:
         raise ValueError("An empty roster contains no study cases")
     expected = set()
+    targets = set()
     for key, row in cases.items():
         if not row["site"].strip() or not row["block"].strip():
             raise ValueError(f"Missing site or block for {key}")
         if row["disposition"] == "included":
-            if not row["auth_id"].strip() or row["followup"] not in {"available", "unavailable"}:
+            if not row["auth_id"].strip() or (not first_only and row["followup"] not in {"available", "unavailable"}):
                 raise ValueError(f"Missing target or invalid followup for {key}")
-            if row["followup"] == "unavailable" and not row["reason"].strip():
+            target = row["site"], row["auth_id"]
+            if target in targets:
+                raise ValueError(f"Repeated authentication target at site {row['site']}")
+            targets.add(target)
+            if not first_only and row["followup"] == "unavailable" and not row["reason"].strip():
                 raise ValueError(f"Missing follow-up reason for {key}")
             expected.add((key, 1))
-            if row["followup"] == "available":
+            if not first_only and row["followup"] == "available":
                 expected.add((key, 2))
         elif row["disposition"] != "excluded" or not row["reason"].strip() or row["followup"] or row["auth_id"]:
             raise ValueError(f"Invalid exclusion for {key}")
@@ -118,6 +127,8 @@ def load_inputs(roster, evidence):
         if not line.strip():
             continue
         data = json.loads(line)
+        if first_only and type(data.get("stage")) is int and data["stage"] == 2:
+            continue
         if set(data) != {"case_id", "stage", "records"} or type(data["stage"]) is not int:
             raise ValueError("Unexpected snapshot schema")
         key = data["case_id"], data["stage"]
@@ -140,19 +151,17 @@ def load_inputs(roster, evidence):
             earlier = stages[key, 1]
             if any(records[k] != earlier[k] for k in records.keys() & earlier.keys()):
                 raise ValueError(f"Reused ID with changed payload in {key}")
-    if not stages:
-        raise ValueError("No eligible cases for paired scoring")
     return cases, stages
 
 
-def prepare(roster, evidence, directory):
-    cases, stages = load_inputs(roster, evidence)
+def prepare(roster, evidence, directory, first_only=False):
+    cases, stages = load_inputs(roster, evidence, first_only=first_only)
     if directory.exists():
         raise FileExistsError(directory)
     with TemporaryDirectory(dir=directory.parent) as temporary:
         base = Path(temporary) / "packets"
         base.mkdir()
-        for stage in (1, 2):
+        for stage in ((1,) if first_only else (1, 2)):
             folder = base / f"stage{stage}"
             folder.mkdir()
             forms = []
@@ -165,8 +174,9 @@ def prepare(roster, evidence, directory):
                     print(json.dumps(dossier), file=stream)
                     forms.append(dict(case_id=case, stage=stage))
             write_sheet(folder / "support.csv", SUPPORT, forms)
-        write_sheet(base / "physical.csv", PHYSICAL,
-                    (dict(case_id=key) for key in sorted(cases) if cases[key]["disposition"] == "included"))
+        if not first_only:
+            write_sheet(base / "physical.csv", PHYSICAL,
+                        (dict(case_id=key) for key in sorted(cases) if cases[key]["disposition"] == "included"))
         base.rename(directory)
 
 
@@ -196,12 +206,25 @@ def predict(roster, evidence, path):
                 methods[name] = (d.status, d.issuance_id, sorted(d.candidates))
             finally:
                 db.close()
+        status, _, candidates = methods["reference"]
+        methods["local_exclusion"] = local_decision(
+            methods["strong_sql"][2], candidates, conflict=status == "conflicting_evidence")
         decisions.append(dict(case_id=case, stage=stage, methods=methods))
     output(path, frozen("predictions", roster, evidence, decisions))
 
 
+def stage_freeze(cases, stages, stage, rows):
+    # Canonical dossier and target namespaces at this cutoff. Follow-up availability
+    # and future rows play no role in the identity of an earlier packet.
+    dossiers = [dict(case_id=case, site=cases[case]["site"], block=cases[case]["block"],
+                     auth_id=cases[case]["auth_id"], records=records)
+                for (case, number), records in sorted(stages.items()) if number == stage]
+    return dict(kind=f"support-{stage}", stage_evidence_sha256=digest(encode(dossiers)),
+                implementation={p.name: digest(p.read_bytes()) for p in SOURCE_FILES}, rows=rows)
+
+
 def support(roster, evidence, stage, sheet, path):
-    _, stages = load_inputs(roster, evidence)
+    cases, stages = load_inputs(roster, evidence, first_only=stage == 1)
     rows = index(csv_read(sheet, SUPPORT), "case_id")
     if rows.keys() != {case for case, number in stages if number == stage}:
         raise ValueError("Missing or additional stage label")
@@ -215,7 +238,7 @@ def support(roster, evidence, stage, sheet, path):
             raise ValueError("Unique judgment references an unobserved issuance")
         if not row["rationale"].strip() or not row["source_locator"].strip():
             raise ValueError("Stage judgment lacks a rationale or evidence locator")
-    output(path, frozen(f"support-{stage}", roster, evidence, list(rows.values())))
+    output(path, stage_freeze(cases, stages, stage, list(rows.values())))
 
 
 def labels(roster, evidence, directory, first, second, path):
@@ -231,7 +254,7 @@ def labels(roster, evidence, directory, first, second, path):
     locked = []
     for stage, source in ((1, first), (2, second)):
         blob = json.loads(source.read_bytes())
-        expected = frozen(f"support-{stage}", roster, evidence, blob["rows"])
+        expected = stage_freeze(cases, stages, stage, blob["rows"])
         if blob != expected:
             raise ValueError("Stage freeze has the wrong input or implementation hash")
         rows = index(blob["rows"], "case_id")
@@ -263,6 +286,16 @@ def metrics(decision, label):
                     c != truth["physical_issuance"] for c in candidates) if known else 0)
 
 
+COUNT_FIELDS = ("stages", "support_assessed", "support_indeterminate", "support_unique", "definite",
+                "unsupported_definite", "correct_supported_definite", "physical_known",
+                "correct_physical_definite", "wrong_physical_definite", "true_candidate_retained",
+                "candidate_pairs", "incorrect_candidate_pairs_known")
+
+
+def scopes(case):
+    return (("overall", "", ""), ("site", case["site"], ""), ("block", case["site"], case["block"]))
+
+
 def score(roster, evidence, predictions_path, labels_path, path):
     cases, stages = load_inputs(roster, evidence)
     loaded = []
@@ -276,13 +309,21 @@ def score(roster, evidence, predictions_path, labels_path, path):
             raise ValueError(f"{kind} keys differ from expected case stages")
         loaded.append(rows)
     pred, gold = loaded
-    grouped = defaultdict(lambda: defaultdict(Counter))
+    # Include enrolled sites/blocks even if no cases or follow-ups can be scored.
+    screening_flow = defaultdict(Counter)
+    for case in cases.values():
+        for scope in scopes(case):
+            screening_flow[scope]["screened"] += 1
+            screening_flow[scope]["included"] += case["disposition"] == "included"
+    grouped = {(*scope, stage): {method: Counter(dict.fromkeys(COUNT_FIELDS, 0)) for method in METHODS}
+               for scope in screening_flow for stage in (1, 2)}
     paired = defaultdict(Counter)
     for (case, stage), row in pred.items():
         label = gold[case, stage]
         stats = {method: metrics(row["methods"][method], label) for method in METHODS}
         disagreement = int(row["methods"]["reference"] != row["methods"]["guarded_sql"])
-        for key in (("overall", "", "", stage), ("block", cases[case]["site"], cases[case]["block"], stage)):
+        for scope in scopes(cases[case]):
+            key = (*scope, stage)
             for method, counts in stats.items():
                 grouped[key][method].update(counts)
             paired[key]["reference_guarded_disagreements"] += disagreement
@@ -307,21 +348,31 @@ def score(roster, evidence, predictions_path, labels_path, path):
                                 retained_after=physical in late if physical else None))
     screening = Counter((r["site"], r["block"], r["disposition"], r["reason"], r["followup"])
                         for r in cases.values())
+    def estimate(key, counts):
+        pairs = {arm: paired[key][arm] for arm in ("both", "reference_only", "strong_only", "neither")}
+        denominator = sum(pairs.values())
+        return dict(scope=key[0], site=key[1], block=key[2], stage=key[3], methods=counts,
+                    screened=screening_flow[key[:3]]["screened"], included=screening_flow[key[:3]]["included"],
+                    observed=counts["reference"]["stages"], support_assessed_pairs=denominator,
+                    unsupported_definite_difference=(pairs["reference_only"] - pairs["strong_only"]) / denominator
+                    if denominator else None,
+                    reference_guarded_disagreements=paired[key]["reference_guarded_disagreements"],
+                    unsupported_definite_pairs=pairs)
+
     result = dict(followup_changes=changes, predictions_sha256=digest(predictions_path.read_bytes()),
                   labels_sha256=digest(labels_path.read_bytes()),
                   screening=[dict(site=s, block=b, disposition=d, reason=r, followup=f, cases=n)
                              for (s, b, d, r, f), n in sorted(screening.items())],
-                  estimates=[dict(scope=k[0], site=k[1], block=k[2], stage=k[3], methods=v,
-                                  reference_guarded_disagreements=paired[k]["reference_guarded_disagreements"],
-                                  unsupported_definite_pairs={arm: paired[k][arm] for arm in
-                                                              ("both", "reference_only", "strong_only", "neither")})
-                             for k, v in sorted(grouped.items())])
+                  estimates=[estimate(k, v) for k, v in sorted(grouped.items())])
     output(path, result)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
+    receipt = commands.add_parser("check-receipt", help="Compare an artifact with its independently retained digest")
+    receipt.add_argument("artifact", type=Path)
+    receipt.add_argument("expected_sha256")
     for func, names in [(prepare, ["directory"]), (predict, ["output"]),
                         (support, ["stage", "sheet", "output"]), (labels, ["directory", "first", "second", "output"]), (score, ["predictions", "labels", "output"])]:
         sub = commands.add_parser(func.__name__)
@@ -330,9 +381,17 @@ def main():
                 sub.add_argument(name, type=int, choices=(1, 2))
             else:
                 sub.add_argument(name, type=Path)
+        if func is prepare:
+            sub.add_argument("--first-only", action="store_true", help="Prepare stage 1 before collecting follow-up")
+            names = [*names, "first_only"]
         sub.set_defaults(func=func, names=["roster", "evidence", *names])
     args = parser.parse_args()
-    args.func(*(getattr(args, name) for name in args.names))
+    if args.command == "check-receipt":
+        if digest(args.artifact.read_bytes()) != args.expected_sha256.strip().lower():
+            parser.exit(1, "Digest differs from the supplied receipt.\n")
+        print("Receipt matches.")
+    else:
+        args.func(*(getattr(args, name) for name in args.names))
 
 
 if __name__ == "__main__":

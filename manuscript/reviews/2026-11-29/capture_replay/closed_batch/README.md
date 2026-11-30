@@ -32,3 +32,14 @@ cmp "$study/decisions.json" /tmp/certgraph-closed-batch.json
 `decisions.json` records the SHA-256 of the release manifest, per-batch counts of distinct identity keys, independent scoring labels, and method outputs for each mask and control. Authentication rows and issuance columns are each numbered 0 to 3 by their own sorted record IDs within the batch. `omitted` gives the issuance indices whose export rows were removed. Each entry's `candidates` lists the issuance indices for each authentication, and `chosen` gives the definite issuance or null for each use. `target` and `donor` are authentication indices. The original signed-record truth is indexed by authentication in `verified_truth`. The reuse control changes the target's label to the donor's for scoring. The standalone recount independently enumerates feasible assignments from guarded candidates and verifies every mask and substitution.
 
 `coverage_controls` stores the absent original issuance index and the distinct synthetic decoy index alongside each method's predictions. The scorer retains all four original labels even though one of their issuances is absent from the presented evidence.
+
+## Can per-use elimination recover the same links?
+
+For each authentication, use its strong matches when any exist. Otherwise keep its guarded compatible candidates. Choose a definite link if this set is a singleton. The comparison uses the saved conflict-free identity projections. A singleton inferred by exclusion requires a captured true parent and trustworthy exclusion fields. The positive-match branch also assumes that a certificate identifies its corresponding issuance record. The fallback can be scored without enumerating any assignments or consulting another use.
+
+```sh
+python local_exclusion.py > reproduced-local.json
+cmp reproduced-local.json local_exclusion.json
+```
+
+The candidate sets and choices equal the joint assignments on 384/384 use decisions in the 96 masks. The two methods also agree on the 24 wrong substitute links in the constructed missing-parent controls. In the repeat-use controls the per-use rule recovers all 288 links, while an assignment requiring distinct parents is infeasible. This agreement depends on the tested candidate graphs. Forced assignments in other graphs can depend on constraints shared across uses.

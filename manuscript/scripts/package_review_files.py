@@ -34,22 +34,42 @@ def manuscript_inputs(entry='main.tex'):
 def replay_inputs():
     paths = [Path('LICENSE')]
     paths.extend(CAPTURE / name for name in (
-        'PROTOCOL.md', 'results.json', 'replay_batches.tsv', 'export_audit.json',
+        'PROTOCOL.md', 'results.json', 'replay_batches.tsv', 'export_audit.json', 'retained_issuances.tsv',
     ))
     paths.extend(Path('manuscript/scripts') / name for name in (
-        'audit_replay_exports.py', 'replay_transfer_evidence.py',
-        'summarize_replay_batches.py', 'verify_public_certificate_evidence.py',
+        'audit_replay_exports.py', 'replay_transfer_evidence.py', 'replay_retained_issuances.py',
+        'summarize_replay_batches.py', 'verify_public_certificate_evidence.py', 'local_certificate_decision.py',
     ))
     paths.extend(Path('thesis_research/src/lineage_constraints') / name
                  for name in ('engine.py', 'sql_lineage.py'))
     paths.extend(CAPTURE / 'closed_batch' / name for name in
-                 ('README.md', 'check.py', 'decisions.json', 'replay.py'))
+                 ('README.md', 'check.py', 'decisions.json', 'replay.py', 'local_exclusion.py', 'local_exclusion.json'))
     paths.extend(CAPTURE.parent / 'external_data_screen' / name for name in
                  ('SCREEN.md', 'check_splunk_fixture.py'))
     paths.extend(CAPTURE.parent / 'independent_validation' / name for name in
                  ('PROTOCOL.md', 'adjudicate.py', 'test_adjudicate.py', 'evidence.jsonl', 'roster.csv'))
+    inventory = Path('manuscript/reviews/2026-11-30/capture_inventory')
+    paths.extend(inventory / name for name in ('README.md', 'audit_capture_inventory.py', 'test_capture_inventory.py', 'results.json'))
+    external = Path('manuscript/reviews/2026-11-30/external_case')
+    paths.extend(external / name for name in ('README.md', 'records.json', 'replay.py', 'results.json'))
+    timing = Path('manuscript/reviews/2026-11-30/timing_baseline')
+    paths.extend(timing / name for name in ('README.md', 'order.json', 'score.py', 'extract.py', 'results.tsv'))
     files = {str(path): (ROOT / path).read_bytes() for path in paths}
     files['README.md'] = (ROOT / CAPTURE / 'REVIEWER_README.md').read_bytes()
+    files['SHA256SUMS'] = ''.join(
+        f'{sha256(data).hexdigest()}  {name}\n' for name, data in sorted(files.items())
+    ).encode()
+    return files
+
+
+def site_inputs():
+    kit = CAPTURE.parent / 'independent_validation'
+    names = ('PROTOCOL.md', 'adjudicate.py', 'test_adjudicate.py', 'roster.csv', 'evidence.jsonl')
+    paths = [kit / name for name in names]
+    paths.extend(Path('thesis_research/src/lineage_constraints') / name for name in ('engine.py', 'sql_lineage.py'))
+    paths.extend((Path('manuscript/scripts/local_certificate_decision.py'), Path('LICENSE')))
+    files = {str(path): (ROOT / path).read_bytes() for path in paths}
+    files['README.md'] = (ROOT / kit / 'SITE_README.md').read_bytes()
     files['SHA256SUMS'] = ''.join(
         f'{sha256(data).hexdigest()}  {name}\n' for name, data in sorted(files.items())
     ).encode()
@@ -78,3 +98,4 @@ if __name__ == '__main__':
     save_zip(output / 'CertGraph_IEEE_Professor_Revision.zip', manuscript_inputs())
     save_zip(output / 'CertGraph_Certificate_Lineage_Source.zip', manuscript_inputs('certificate_lineage.tex'))
     save_zip(output / 'CertGraph_Capture_Replay.zip', replay_inputs())
+    save_zip(output / 'CertGraph_Independent_Validation.zip', site_inputs())

@@ -5,7 +5,7 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-Which certificate issuance explains a later Windows authentication when the certificate authority (CA) records a request number and the domain controller records a certificate identifier? We study how investigators can answer this question as records arrive. CertGraph retains compatible issuances, reports when the evidence singles one out, and can withdraw a link. Four controlled Windows matrices and a concurrent workload yielded 72 certificate cases, including six rejections. We replayed the 24 concurrent authentications in six batches of four. With one CA export row missing in each batch, an incomplete-record guard retained all four true links among seven candidate pairs and deferred all four decisions. A strong SQL join correctly resolved three and returned no candidate for the fourth. Under the additional assumption of four distinct certificates and complete issuance capture, a joint assignment recovered all four links by elimination. All 96 export-row masks followed the predicted counts. In 24 constructed cases with one true issuance replaced by an unrelated record, the same rule forced one wrong link every time. The choice of inference rule depends on whether an investigator can establish which issuances and certificate uses belong to the same closed batch.
+Which issuance record explains a Windows certificate authentication when the certificate authority (CA) and domain controller record different identifiers? We evaluated CertGraph, which retains compatible issuances and can revise a link as evidence arrives, on 72 controlled Active Directory Certificate Services cases. Choosing the most recent issuance identified all 42 successful uses in sequential workloads but only six of 24 concurrent uses. In each four-use concurrent batch, withholding one CA export row left four true links among seven candidates under CertGraph. A strong-identifier SQL join resolved three correctly and returned no candidate for the fourth. Accepting a sole compatible issuance when no strong match existed recovered the fourth link. Across all 96 export masks, this per-use rule and a joint assignment returned identical candidates and choices. When one true issuance was replaced with an unrelated record in 24 constructed controls, both made one wrong attribution in every control. Inferring a missing link by elimination depends on evidence that the true issuance was captured. In a published CA database example, withholding the serial led per-use elimination to attribute a second, different certificate to the same request.
 \end{abstract}
 \begin{IEEEkeywords}
 Certificate services, digital forensics, audit logs, incomplete evidence, record linkage.
@@ -19,7 +19,7 @@ The distinction matters when records arrive separately. Consider four issuance r
 We make these assumptions explicit and compare their consequences on records from Active Directory Certificate Services (AD CS). Our primary endpoints are correct definite links, retention of the physical issuance among the candidates, and the number of alternatives returned. We ask how these quantities change when the CA export is delayed, absent or contradicted. The measured unit is an authentication in a known collection context. A correct identity decision can assist a subsequent policy investigation. Determining whether a template change enabled an outcome requires separate evidence.
 
 \section{Prior Work and Investigative Setting}
-PKINIT lets a Kerberos client authenticate using a public key~\cite{rfc4556}. In X.509, the issuer and serial number together identify a certificate issued by that CA~\cite{rfc5280}. On Windows, KDC certificate mapping also affects which account can authenticate~\cite{microsoft2025strongbinding}. Investigators can therefore encounter a requester's identity, a certificate identity and an authenticated account in the same case. They need a reason to connect these records even when the names happen to agree. Published AD CS analytics already correlate CA and authentication activity using recorded event fields~\cite{insecurity2023adcs,splunk2026esc1}.
+Public-key cryptography for initial authentication in Kerberos (PKINIT) lets a client authenticate to a key distribution center (KDC) using a public key~\cite{rfc4556}. In X.509, the issuer and serial number together identify a certificate issued by that CA~\cite{rfc5280}. On Windows, KDC certificate mapping also affects which account can authenticate~\cite{microsoft2025strongbinding}. Investigators can therefore encounter a requester's identity, a certificate identity and an authenticated account in the same case. They need a reason to connect these records even when the names happen to agree. Schroeder and Christensen proposed comparing CA register serial numbers and thumbprints with those in KDC event 4768~\cite{schroeder2021certified}. Published AD CS analytics also correlate CA and authentication activity using recorded event fields~\cite{insecurity2023adcs,splunk2026esc1}.
 
 Provenance research represents dependencies across heterogeneous logs~\cite{provenance2023security,zipperle2023survey}. HADES follows activity across Active Directory hosts to investigate suspicious sessions~\cite{liu2026hades}. Song and colleagues combine application and operating-system logs to reconstruct multistage activity~\cite{song2025multisource}. Persistence investigations also use provenance to reconstruct activity across time~\cite{liu2026cpd}. Our comparison addresses a smaller decision that can feed such an investigation. Given particular CA and KDC records, which issuance can be named, and which other issuances are still consistent with the evidence? We evaluate two SQL implementations supplied with exactly the records available to our reference.
 
@@ -36,7 +36,7 @@ We compare the reference to a guarded SQLite query implementing the same identit
 
 \section{Study Design}
 \subsection{Windows cases and independent scoring evidence}
-Four controlled matrices each contain 12 cases. The first uses a Windows Server 2016 installation. The second uses a separately provisioned Windows Server 2019 forest. Two further matrices use an updated build of the latter forest and different signed request forms. Within each matrix, three blocks repeat matched enrollment conditions. The transfer workload uses another domain and CA reprovisioned from the updated Windows image family. Its 24 cases comprise six concurrent batches. Table~\ref{tab:cohort} gives the accounting. These are researcher-controlled configurations with shared infrastructure and repeated conditions.
+Four controlled matrices each contain 12 cases. The first uses a Windows Server 2016 installation. The second uses a separately provisioned Windows Server 2019 forest. Two further matrices use an updated build of the latter forest and different signed request forms. Within each matrix, three blocks repeat matched enrollment conditions. The transfer workload uses another domain and CA reprovisioned from the updated Windows image family. Its 24 cases comprise six concurrent batches. Table~\ref{tab:cohort} gives the accounting. UPN denotes a user principal name and SID a security identifier. The configurations share infrastructure and repeat conditions within blocks.
 
 \begin{table}[tbp]\centering
 \caption{Verified Windows outcomes. An administrative or self-use denotes an accepted authentication. Rejections were verified against the certificate presented.}
@@ -52,6 +52,8 @@ Total & 53 & 13 & 6\\\bottomrule
 \end{tabularx}
 \end{table}
 
+\input{sections/capture_inventory}
+
 Each transfer batch contains four distinct issued certificates. Two enrollers reused their keys across certificates. We verified that each leaf matched its signed request key, that its signature verified under the captured issuing CA, and that its issuer, serial and fingerprint matched a successful KDC record. These checks establish a case-level physical label against which we score predictions. The detector does not receive leaf bytes, signed request bytes, target labels or the verified answer. Label construction and inference share some CA and KDC observations. The public-key material supplies corroboration, and a separate analysis checks the original CA row selection.
 
 \begin{figure*}[t]\centering
@@ -61,10 +63,12 @@ Each transfer batch contains four distinct issued certificates. Two enrollers re
 \end{figure*}
 
 \subsection{Paired comparisons}
-We pool the four cases in each batch, deduplicate the selected audit events by computer and record number, and give all methods the same projection. Equal operation-time bounds suppress chronology for this identity experiment. We compare complete evidence, removal of one or all CA rows, removal of an issuance event, and removal of either or both KDC identifiers. The same physical cases appear in each comparison. A correct definite link selects its verified issuance. Retention counts a use if that issuance occurs anywhere in its candidate set. The number of candidate pairs counts each proposed issuance-to-use association, so two methods with equal retention can leave different workloads for review. We report observed counts by batch. Neither 504 method decisions nor repeated missing-row masks supply independent enterprise cases.
+We pool the four cases in each batch, deduplicate the selected audit events by computer and record number, and give all methods the same projection. Equal operation-time bounds suppress chronology for this identity experiment. We compare complete evidence, removal of one or all CA rows, removal of an issuance event, and removal of either or both KDC identifiers. The same physical cases appear in each comparison. A correct definite link selects its verified issuance. Retention counts a use if that issuance occurs anywhere in its candidate set. The number of candidate pairs counts each proposed issuance-to-use association, so two methods with equal retention can leave different workloads for review. The omission masks, growing-history replay, timestamp comparison and elimination rules were evaluated retrospectively. We report observed counts by batch. Neither 504 method decisions nor repeated missing-row masks supply independent enterprise cases.
 
 \section{Results}
 \subsection{Identity under incomplete evidence}
+\input{sections/timing_baseline}
+
 \input{sections/transfer_replay}
 
 Figure~\ref{fig:fouruses} shows why the seven pairs occur. The incomplete issuance is a candidate even for the three uses with known matches. For the use that actually belongs to that issuance, the other three complete profiles have conflicting identifiers. This leaves one candidate with insufficient positive identity evidence. Thus even a candidate set of size one can properly yield a deferred decision.
@@ -72,7 +76,7 @@ Figure~\ref{fig:fouruses} shows why the seven pairs occur. The incomplete issuan
 \input{sections/batch_assignment}
 
 \begin{table}[tbp]\centering
-\caption{Links per four-use batch when $m$ export rows are withheld. Entries give possible pairs / definite pairs (forced pairs for the assignment). Every mask of a given size gave the counts shown.}
+\caption{Links per four-use batch when $m$ export rows are withheld. Entries give possible pairs / definite pairs (forced pairs for the assignment). Per-use elimination gave the same results as joint assignment at every mask.}
 \label{tab:masks}\evidencetable
 \begin{tabularx}{\linewidth}{@{}rrCCC@{}}\toprule
 $m$ & Masks & Guard & Strong join & Assignment\\\midrule
@@ -83,7 +87,7 @@ $m$ & Masks & Guard & Strong join & Assignment\\\midrule
 4 & 6 & 16 / 0 & 0 / 0 & 16 / 0\\\bottomrule
 \end{tabularx}
 \end{table}
-Table~\ref{tab:masks} gives both possible and definite pairs at each level of export loss. The joint rule attains its largest reduction in candidate pairs relative to the guard at two omissions, where it excludes four of ten pairs.
+Table~\ref{tab:masks} gives both possible and definite pairs at each level of export loss. The two elimination rules attained their largest reduction in candidate pairs relative to the guard at two omissions, where it excludes four of ten pairs.
 
 \input{sections/external_fixture}
 
@@ -101,10 +105,10 @@ An investigator deciding whether to name an issuance has three practical questio
 The cases provide evidence for certificate identity in controlled Windows configurations. They do not measure natural CA export delays, the frequency with which an enterprise can close a batch, or the time investigators spend considering alternatives. A timestamp alone did not establish the policy applied by the CA. In the earlier Server 2019 replication, template names required an explicit directory mapping to CA object identifiers before the reference could resolve the cases. That development adjustment and the common Windows image family limit the independence of the replications. An external evaluation needs both the certificate that was physically used and an adjudication of what a reviewer could justify from each partial snapshot.
 
 \section{Conclusion}
-Across the six observed batches, withholding one CA record changes the justified answer according to the premise an investigator is prepared to adopt. The strong join identifies three of four uses. The guard retains the fourth true link alongside three additional incorrect alternatives. A closed-batch assignment recovers the fourth link by elimination when the four distinct certificates and complete issuance universe can be established. In the substitution control, the same reasoning forced an incorrect link despite the seemingly complete batch. Restoring the row makes all three per-use methods agree. Measuring how often those premises hold in independently collected investigations is the next empirical test of the result.
+A chronological shortcut looked exact in the sequential matrices and misidentified three out of four concurrent uses. With one CA row missing in each concurrent batch, a strong identifier named three issuances. The incomplete fourth issuance could be retained as a candidate, or named by elimination if the inventory was known to contain the true issuance. A per-use rule and a joint assignment agreed across all 96 export masks. Both attributed the use to the wrong record when a missing true issuance was replaced by an unrelated one. The operational question is how often an investigator can independently establish capture completeness at the time a decision is required.
 
 \section*{Data Availability}
-The versioned study archive contains restricted selected evidence and public-key material for the 72 Windows cases. The accompanying replay supplement contains code, scored decisions and batch counts. A reviewer can check the counts from the decision rows. Recomputing physical labels requires the selected evidence. Checking the original unfiltered CA tables requires separate access to those captures.
+The versioned study archive contains restricted selected evidence and public-key material for the 72 Windows cases. The accompanying replay supplement contains code, scored decisions, batch counts and a cohort-local event ordering. The timestamp and per-use elimination results can be recomputed from the supplement alone. A reviewer can check the counts from the decision rows. Recomputing physical labels requires the selected evidence. Checking the original unfiltered CA tables requires separate access to those captures.
 
 \section*{Funding}
 This research received no specific grant from any funding agency.

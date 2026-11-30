@@ -1,0 +1,184 @@
+{
+  "decisions": [
+    {
+      "figure": 21,
+      "methods": {
+        "guarded_sql": {
+          "candidates": [
+            "ca-list-10"
+          ],
+          "selected": "ca-list-10",
+          "status": "resolved"
+        },
+        "local_exclusion": {
+          "candidates": [
+            "ca-list-10"
+          ],
+          "selected": "ca-list-10",
+          "status": "strong_match"
+        },
+        "reference": {
+          "candidates": [
+            "ca-list-10"
+          ],
+          "selected": "ca-list-10",
+          "status": "resolved"
+        },
+        "strong_sql": {
+          "candidates": [
+            "ca-list-10"
+          ],
+          "selected": "ca-list-10",
+          "status": "resolved"
+        }
+      },
+      "projection": "ca_list_and_serial"
+    },
+    {
+      "figure": 21,
+      "methods": {
+        "guarded_sql": {
+          "candidates": [
+            "ca-list-10"
+          ],
+          "selected": null,
+          "status": "insufficient_identity"
+        },
+        "local_exclusion": {
+          "candidates": [
+            "ca-list-10"
+          ],
+          "selected": "ca-list-10",
+          "status": "singleton_by_exclusion"
+        },
+        "reference": {
+          "candidates": [
+            "ca-list-10"
+          ],
+          "selected": null,
+          "status": "insufficient_identity"
+        },
+        "strong_sql": {
+          "candidates": [],
+          "selected": null,
+          "status": "no_consistent_candidate"
+        }
+      },
+      "projection": "request_and_issuer_only"
+    },
+    {
+      "figure": 21,
+      "methods": {
+        "guarded_sql": {
+          "candidates": [],
+          "selected": null,
+          "status": "no_consistent_candidate"
+        },
+        "local_exclusion": {
+          "candidates": [],
+          "selected": null,
+          "status": "no_consistent_candidate"
+        },
+        "reference": {
+          "candidates": [],
+          "selected": null,
+          "status": "no_consistent_candidate"
+        },
+        "strong_sql": {
+          "candidates": [],
+          "selected": null,
+          "status": "no_consistent_candidate"
+        }
+      },
+      "projection": "bridge_without_issuance_anchor"
+    },
+    {
+      "figure": 23,
+      "methods": {
+        "guarded_sql": {
+          "candidates": [],
+          "selected": null,
+          "status": "no_consistent_candidate"
+        },
+        "local_exclusion": {
+          "candidates": [],
+          "selected": null,
+          "status": "no_consistent_candidate"
+        },
+        "reference": {
+          "candidates": [],
+          "selected": null,
+          "status": "no_consistent_candidate"
+        },
+        "strong_sql": {
+          "candidates": [],
+          "selected": null,
+          "status": "no_consistent_candidate"
+        }
+      },
+      "projection": "ca_list_and_serial"
+    },
+    {
+      "figure": 23,
+      "methods": {
+        "guarded_sql": {
+          "candidates": [
+            "ca-list-10"
+          ],
+          "selected": null,
+          "status": "insufficient_identity"
+        },
+        "local_exclusion": {
+          "candidates": [
+            "ca-list-10"
+          ],
+          "selected": "ca-list-10",
+          "status": "singleton_by_exclusion"
+        },
+        "reference": {
+          "candidates": [
+            "ca-list-10"
+          ],
+          "selected": null,
+          "status": "insufficient_identity"
+        },
+        "strong_sql": {
+          "candidates": [],
+          "selected": null,
+          "status": "no_consistent_candidate"
+        }
+      },
+      "projection": "request_and_issuer_only"
+    },
+    {
+      "figure": 23,
+      "methods": {
+        "guarded_sql": {
+          "candidates": [],
+          "selected": null,
+          "status": "no_consistent_candidate"
+        },
+        "local_exclusion": {
+          "candidates": [],
+          "selected": null,
+          "status": "no_consistent_candidate"
+        },
+        "reference": {
+          "candidates": [],
+          "selected": null,
+          "status": "no_consistent_candidate"
+        },
+        "strong_sql": {
+          "candidates": [],
+          "selected": null,
+          "status": "no_consistent_candidate"
+        }
+      },
+      "projection": "bridge_without_issuance_anchor"
+    }
+  ],
+  "matches_request_10_by_withheld_fingerprint": {
+    "21": true,
+    "23": false
+  }
+}

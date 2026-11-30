@@ -107,10 +107,14 @@ Before collection, we freeze the unchanged identity detector and a new workload 
 
 All 24 distinct public certificates match their CSR keys, CA issuance and successful KDC outcomes: 20 self-uses and four administrative uses. Every batch has four overlapping submission command envelopes; that does not prove simultaneous CA execution. All 24 leaf signatures verify under the separately captured public CA certificate, whose current NTAuth membership is observed. The frozen detector links all 24 successful uses, including four privileged SID divergences. A later adjudicator reporting fix leaves legacy mutation-history fields unvalidated for the new condition names; certificate-use criteria and labels are unchanged. Actual Certipy/Sigma findings are counted in 12 distinct template/batch/enroller units, since two certificate cases share each enumeration. All 12 postrollback enumerations cease flagging tested-template ESC1. The six batch exports contain 4,544 Security events, including process creation/termination, explicit credentials and service-ticket events. They are not full Sysmon/file/socket provenance for an end-to-end PIDS comparison.
 
+\input{sections/capture_inventory}
+
 \paragraph{Replay with incomplete certificate evidence}
 \input{sections/transfer_replay}
 
 \input{sections/batch_assignment}
+
+\input{sections/timing_baseline}
 
 \input{sections/external_fixture}
 

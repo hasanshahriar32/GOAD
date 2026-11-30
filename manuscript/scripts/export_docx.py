@@ -432,6 +432,8 @@ def canonicalize_properties(output):
   for name,data in parts.items():z.writestr(name,data)
 
 def main():
+ if r'\documentclass[journal]{IEEEtran}' in (ROOT/'main.tex').read_text():
+  raise SystemExit('For the current IEEE article run manuscript/scripts/export_full_docx.py. This exporter is for the archived single-column source.')
  parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--aux',type=Path);args=parser.parse_args()
  sources={};SUPPORT.mkdir(exist_ok=True)
  with tempfile.TemporaryDirectory(prefix='certgraph-editable-word-') as temp:

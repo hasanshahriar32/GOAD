@@ -1,26 +1,25 @@
 #!/usr/bin/env bash
-# ==============================================================================
-# compile.sh - Compile the IEEE Journal CertGraph Manuscript
-# ==============================================================================
-
+# The repository has two IEEE articles. Each source archive names its entry main.tex.
 set -euo pipefail
-
-echo "[*] Compiling CertGraph IEEE Journal Manuscript..."
-
-if command -v tectonic &> /dev/null; then
-    echo "[+] Using tectonic..."
-    tectonic main.tex
-elif command -v pdflatex &> /dev/null; then
-    echo "[+] Using pdflatex + bibtex..."
-    pdflatex -interaction=nonstopmode main.tex
-    bibtex main
-    pdflatex -interaction=nonstopmode main.tex
-    pdflatex -interaction=nonstopmode main.tex
-else
-    echo "[-] No local LaTeX compiler found (pdflatex or tectonic)."
-    echo "[*] You can install tectonic on Arch Linux via: sudo pacman -S tectonic"
-    echo "[*] Or upload CertGraph_SingleColumn_Manuscript.zip directly to Overleaf."
+cd -- "$(dirname -- "$0")"
+entry=${1:-main.tex}
+case "$entry" in
+    main.tex|certificate_lineage.tex) ;;
+    *) echo "Usage: bash compile.sh [main.tex|certificate_lineage.tex]" >&2; exit 2 ;;
+esac
+if [[ ! -f "$entry" ]]; then
+    echo "Missing $entry. Use main.tex when building from a source archive." >&2
     exit 1
 fi
-
-echo "[+] Compilation successful: main.pdf generated!"
+if command -v tectonic >/dev/null; then
+    tectonic "$entry"
+elif command -v pdflatex >/dev/null && command -v bibtex >/dev/null; then
+    pdflatex -halt-on-error -interaction=nonstopmode "$entry"
+    bibtex "${entry%.tex}"
+    pdflatex -halt-on-error -interaction=nonstopmode "$entry"
+    pdflatex -halt-on-error -interaction=nonstopmode "$entry"
+else
+    echo "Install Tectonic or a TeX distribution with pdflatex and BibTeX." >&2
+    exit 1
+fi
+echo "Built ${entry%.tex}.pdf"

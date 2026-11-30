@@ -1,5 +1,7 @@
 # CertGraph submission readiness after the November 29 revisions
 
+The [30 November reassessment](../2026-11-30/Q1_READINESS_REASSESSMENT.md) covers the focused manuscript, joint-assignment controls, expanding issuance history and external log replay.
+
 **Decision.** The revised manuscript is ready for a specialist to critically review as a controlled empirical study of certificate investigation. I would seek one independent assessment before sending this version to a selective Q1 security journal. The paper now shows exactly what an investigator gains and gives up by retaining incomplete issuance records. Whether that trade-off improves an investigation in another setting remains the largest uncertainty.
 
 **What changed since the earlier assessment.** The abstract, keywords, introduction, conclusion and highlights now lead with the certificate investigation question and its measured trade-off. The algorithm specifies that exactly one compatible candidate must remain. The paper distinguishes a per-record compatibility check from a separately verified one-to-one mapping between certificates and audit records. The learning and remediation studies, including their negative findings, remain in the appendices of the complete IEEE manuscript.

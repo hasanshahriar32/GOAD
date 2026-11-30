@@ -63,3 +63,18 @@ The independent_validation directory contains an empty external-case roster, a s
 ```sh
 python -m unittest discover -s manuscript/reviews/2026-11-29/independent_validation -p 'test_*.py'
 ```
+
+## Retained issuance history
+
+The retrospective sensitivity analysis evaluates the four current uses against all issuances from the current and preceding transfer batches. The comparison adds actual issuance events from the same CA, alongside the corresponding export rows. Three matched masks keep the full export, remove only the lowest-numbered current row, or retain that omission in every earlier batch. No later issuance or authentication enters an earlier snapshot. The timestamps are projected to one common time cell. The growing pool covers these recorded batches only. All 54 aggregate rows derive from the same 24 verified uses. From the extracted supplement root, the following commands reproduce the TSV given the selected evidence directory.
+
+```sh
+python manuscript/scripts/replay_retained_issuances.py "$evidence_dir" > retained.tsv
+cmp retained.tsv manuscript/reviews/2026-11-29/capture_replay/retained_issuances.tsv
+```
+
+The timing_baseline directory under manuscript/reviews/2026-11-30 supplies the deidentified cohort-local event ordering, a standard-library scorer and results for all 66 successful uses. The closed_batch directory includes a per-use elimination comparator over the same saved candidates. Both analyses can be reproduced from this supplement without the restricted evidence. Each directory has its commands and assumptions in README.md.
+
+The external_case directory under manuscript/reviews/2026-11-30 includes a manually verified transcription of selected public CA and KDC fields from a CrowdStrike investigation example, a per-use replay and saved results. The fingerprint is reserved for checking the pairings. Run replay.py there and compare the output to results.json. Only the transcribed fields are required.
+
+The [Security capture census](manuscript/reviews/2026-11-30/capture_inventory/README.md) reconciles 1,436 original event 4768 records with the selected fields and the 66 evaluated successful certificate uses. The supplement includes the cohort counts, audit code and eight tests. Running the census on study records requires the retained Security exports and selected evidence.
