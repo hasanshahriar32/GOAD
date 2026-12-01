@@ -17,3 +17,11 @@
 **Author-controlled items.** Confirm authorship, contributions, competing interests, originality and reviewer access before submission. Check the current journal instructions at upload and complete the publisher's required manuscript-preparation disclosure for substantive assistance. The research findings do not establish those declarations on the authors' behalf. [Journal guide](https://www.sciencedirect.com/journal/computers-and-security/publish/guide-for-authors) · [Publisher disclosure policy](https://www.elsevier.com/about/policies-and-standards/generative-ai-policies-for-journals)
 
 The record-level integrity control reran from the extracted reviewer package using selected certificate evidence. A separate index-level recount reproduced all nine result rows from the supplement alone. All 95 existing tests passed after these additions.
+
+## Final revision and verification
+
+The focused abstract now reports the competing methods and the error-propagation control in terms of individual four-use batches. The complete appendix defines the order of the residual matrices, states the minimum-singular-value inequality explicitly and distinguishes a zero partial derivative from statistical independence of features. The cover letter and highlights use the same experimental units as the paper.
+
+The two source ZIPs compiled in fresh directories to six and 25 pages. The final bibliographies contain nine journal articles among 17 references in the focused paper and 20 among 36 in the complete paper, with zero and two conference references respectively. Both editable documents rendered in LibreOffice and their text passed a horizontal margin check. The full Word file contains 17 editable tables and 378 Office Math objects. The focused Word file contains two editable tables and 22 Office Math objects.
+
+All 95 regression tests passed. After extraction, the two reviewer supplements passed their internal checksums. The record-level primary replay, closed-batch decisions, crossed omission counts, row-transposition counts, retained issuance history, external example and source census reproduced their saved outputs byte for byte. The replay supplement also provides one offline command for its principal comparisons. [File guide](../../submission_files/SUBMISSION_GUIDE.md)

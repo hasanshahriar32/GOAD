@@ -1,7 +1,7 @@
 \section{ADCS Threat Model and Systematic Blind Spots}
 \label{sec:threat_model}
 
-In this section, we formalize the heterogeneous identity multigraph of Active Directory Certificate Services and expose two fundamental blind spots in current defensive audit practices: the static snapshot blind spot under rollback attacks, and the PKCS\#10 ASN.1 schema discontinuity between CA and KDC telemetry.
+Two evidence gaps motivate the model. A current directory snapshot can omit an intervening policy change, and an issuance event can lack the identifier recorded at authentication. We describe the graph and then examine each gap in the captured records.
 
 \subsection{Heterogeneous Access Control Multigraph Formalization}
 We model an enterprise Active Directory forest and its integrated Public Key Infrastructure as a directed heterogeneous multigraph (Figure~\ref{fig:adcs_schema}).

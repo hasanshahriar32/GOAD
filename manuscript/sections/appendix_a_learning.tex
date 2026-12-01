@@ -42,9 +42,9 @@ One limitation in pure neighborhood aggregation on directed multigraphs is the e
 
 \begin{theorem}[Intrinsic Attribute Preservation and Gradient Lower Bounds]
 \label{thm:theorem1}
-Let $\mathcal{G} = (\mathcal{V}, \mathcal{E}, \phi, \psi)$ be a directed heterogeneous multigraph. Consider an $L$-layer pure relational aggregation model with no target-feature dependence in its aggregation coefficients, no biases, and $\sigma(\mathbf{0})=\mathbf{0}$. For the residual bound, differentiate with respect to the common hidden input $\mathbf h_v^{(0)}$ and assume square compatible skip maps and differentiability. No lower bound for the raw type-projected features is asserted. These assumptions restrict the theorem; attention coefficients that depend on the target features can transmit those features even without a self-loop.
+Let $\mathcal{G} = (\mathcal{V}, \mathcal{E}, \phi, \psi)$ be a directed heterogeneous multigraph. Consider an $L$-layer pure relational aggregation model whose weights at each aggregation are fixed or depend only on the incoming neighbors' states, with no biases, and $\sigma(\mathbf{0})=\mathbf{0}$. For the residual bound, differentiate with respect to the common hidden input $\mathbf h_v^{(0)}$ and assume square compatible skip maps and differentiability. No lower bound for the raw type-projected features is asserted. These assumptions restrict the theorem; attention coefficients that depend on the target features can transmit those features even without a self-loop.
 \begin{enumerate}
-    \item \textbf{Intrinsic Feature Erasure:} If $\mathcal{G}$ contains no explicit self-loops on template nodes ($v \notin \mathcal{N}_r(v)$ for all $r$), the first-layer representation $\mathbf{h}_v^{(1)}$ is conditionally independent of initial features $\mathbf{x}_v$:
+    \item \textbf{Intrinsic Feature Erasure:} If $\mathcal{G}$ contains no explicit self-loops on template nodes ($v \notin \mathcal{N}_r(v)$ for all $r$), varying $\mathbf{x}_v$ with all other inputs fixed leaves the first-layer representation $\mathbf{h}_v^{(1)}$ unchanged:
     \begin{equation}
 \fitmath{\frac{\partial \mathbf{h}_v^{(1)}}{\partial \mathbf{x}_v} = \mathbf{0} \in \mathbb{R}^{d \times d_{\phi(v)}}}
 \end{equation}
@@ -68,10 +68,10 @@ Under pure relational convolution at layer $l=1$, the hidden state $\mathbf{h}_v
 \begin{equation}
 \fitmath{\begin{gathered}\frac{\partial \mathbf{h}_v^{(1)}}{\partial \mathbf{x}_v} \\ = \sigma'(\cdot) \sum_{r \in \mathcal{R}_{\text{in}}(\phi(v))} \sum_{u \in \mathcal{N}_r(v)} \alpha_{vu}^{(1)} \mathbf{W}_r^{(1)} \frac{\partial \mathbf{h}_u^{(0)}}{\partial \mathbf{x}_v}\end{gathered}}
 \end{equation}
-Because distinct nodes possess independent initial feature vectors ($\partial \mathbf{h}_u^{(0)} / \partial \mathbf{x}_v = \mathbf{0}$ for all $u \neq v$), every term in the summation vanishes identically, yielding $\partial \mathbf{h}_v^{(1)} / \partial \mathbf{x}_v = \mathbf{0}$. Thus, the layer-1 embedding is conditionally independent of $\mathbf{x}_v$, discarding all intrinsic template configuration flags (e.g., \texttt{CT\_FLAG\_ENROLLEE\_SUPPLIES\_SUBJECT}). Moreover, for any source node $u$ with in-degree $d_{\text{in}}(u) = 0$, $\mathcal{N}_r(u) = \emptyset$ for all $r$, so $\mathbf{h}_u^{(l)} = \mathbf{0}$ for all $l \ge 1$ by empty summation and $\sigma(\mathbf{0}) = \mathbf{0}$.
+Holding all other node inputs and the graph fixed, each nodewise input projection depends only on its own features ($\partial \mathbf{h}_u^{(0)} / \partial \mathbf{x}_v = \mathbf{0}$ for all $u \neq v$). Each term in the derivative vanishes, giving $\partial \mathbf{h}_v^{(1)} / \partial \mathbf{x}_v = \mathbf{0}$. Thus the layer-1 embedding has no direct dependence on $\mathbf{x}_v$. Neighbor features may still carry information correlated with the template flags. Moreover, for any source node $u$ with in-degree $d_{\text{in}}(u) = 0$, $\mathcal{N}_r(u) = \emptyset$ for all $r$, so $\mathbf{h}_u^{(l)} = \mathbf{0}$ for all $l \ge 1$ by empty summation and $\sigma(\mathbf{0}) = \mathbf{0}$.
 
 \paragraph{Part 2: Gradient Lower Bounds via Parameterized Residual Skips.}
-With parameterized residual skip connections $\tilde{\mathbf{h}}_v^{(l)} = \mathbf{h}_v^{(l)} + \mathbf{W}_{\text{skip}}^{(l)} \tilde{\mathbf{h}}_v^{(l-1)}$ and $\tilde{\mathbf{h}}_v^{(0)} = \mathbf{h}_v^{(0)}$, unrolling the recurrence across $L$ layers yields:
+With parameterized residual skip connections $\tilde{\mathbf{h}}_v^{(l)} = \mathbf{h}_v^{(l)} + \mathbf{W}_{\text{skip}}^{(l)} \tilde{\mathbf{h}}_v^{(l-1)}$ and $\tilde{\mathbf{h}}_v^{(0)} = \mathbf{h}_v^{(0)}$, we order matrix products with the latest layer on the left. For example, two skips act as $\mathbf{W}_{\text{skip}}^{(2)}\mathbf{W}_{\text{skip}}^{(1)}$. An empty product is the identity. Unrolling the recurrence gives
 \begin{equation}
 \fitmath{\begin{gathered}\tilde{\mathbf{h}}_v^{(L)} = \left( \prod_{k=1}^L \mathbf{W}_{\text{skip}}^{(k)} \right) \mathbf{h}_v^{(0)} \\ + \sum_{l=1}^L \left( \prod_{k=l+1}^L \mathbf{W}_{\text{skip}}^{(k)} \right) \mathbf{h}_v^{(l)}\end{gathered}}
 \end{equation}
@@ -79,7 +79,7 @@ Differentiating $\tilde{\mathbf{h}}_v^{(L)}$ with respect to $\mathbf{h}_v^{(0)}
 \begin{equation}
 \fitmath{\begin{gathered}\frac{\partial \tilde{\mathbf{h}}_v^{(L)}}{\partial \mathbf{h}_v^{(0)}} = \prod_{k=1}^L \mathbf{W}_{\text{skip}}^{(k)} + \mathcal{J}_{\text{graph}}(v),\\ \text{where}\quad \mathcal{J}_{\text{graph}}(v) = \sum_{l=1}^L \left( \prod_{k=l+1}^L \mathbf{W}_{\text{skip}}^{(k)} \right) \frac{\partial \mathbf{h}_v^{(l)}}{\partial \mathbf{h}_v^{(0)}}\end{gathered}}
 \end{equation}
-By Weyl's singular value perturbation inequality and the sub-multiplicative property of singular values:
+For square matrices, $\sigma_{\min}(AB)\geq\sigma_{\min}(A)\sigma_{\min}(B)$. Applying this bound to the ordered skip product and Weyl's perturbation inequality to the full Jacobian gives
 \begin{equation}
 \fitmath{\begin{gathered}\sigma_{\min} \left( \frac{\partial \tilde{\mathbf{h}}_v^{(L)}}{\partial \mathbf{h}_v^{(0)}} \right) \\ \ge \sigma_{\min} \left( \prod_{k=1}^L \mathbf{W}_{\text{skip}}^{(k)} \right) - \|\mathcal{J}_{\text{graph}}(v)\| \\ \ge \prod_{k=1}^L \sigma_{\min}(\mathbf{W}_{\text{skip}}^{(k)}) - \|\mathcal{J}_{\text{graph}}(v)\|\end{gathered}}
 \end{equation}

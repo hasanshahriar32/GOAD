@@ -73,7 +73,7 @@ def check(data):
             require(count(row, method, labels) == (4, 4, 4), "Reuse local scoring differs")
         require(count(row, "injective", labels) == (0, 0, 0), "Infeasible batch expected")
     print(f"{len(controls)} reuse controls, {len(controls)} infeasible assignments, "
-          f"{4*len(controls)} correct local decisions per local method.")
+          f"{4*len(controls)} correct decisions each for the guard and strong SQL join.")
 
 
     coverage = data["coverage_controls"]
@@ -92,7 +92,7 @@ def check(data):
         require(row["injective"]["chosen"][labels.index(absent)] == decoy,
                 "Expected the false assignment to use the constructed issuance")
     print(f"{len(coverage)} coverage controls, {len(coverage)} wrong forced and {3*len(coverage)} "
-          "correct forced links, zero incorrect local definite links.")
+          "correct forced links, zero wrong definite links from the guard or strong SQL join.")
 
 
 if __name__ == "__main__":

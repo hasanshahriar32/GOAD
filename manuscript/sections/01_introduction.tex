@@ -10,7 +10,7 @@ An ADCS template governs how the certificate authority (CA) issues certificates.
 
 Configuration assessment and incident reconstruction answer different questions. Certipy reports template and CA risks~\cite{lyak2021certipy}; a positive finding does not by itself show that a certificate was used with elevated privileges. Whole-network provenance systems connect activity across hosts~\cite{liu2026hades,liu2026cpd}, but a certificate-level explanation still needs an issuer-scoped link between issuance and use.
 
-The central question is: \emph{which issuance-to-use and mutation-overlap conclusions remain justified when certificate evidence is incomplete, delayed or contradictory?} Existing SAN-based CA/KDC queries provide useful operational correlation~\cite{insecurity2023adcs,splunk2026esc1}. We examine the boundary between a supported conclusion and a compatible explanation requiring further evidence. This boundary matters when several issuances remain plausible or a later export contradicts an earlier association.
+Existing SAN-based CA/KDC queries provide useful operational correlation~\cite{insecurity2023adcs,splunk2026esc1}. We examine the boundary between a supported conclusion and a compatible explanation requiring further evidence. This boundary matters when several issuances remain plausible or a later export contradicts an earlier association.
 
 \subsection{Our Contributions}
 Issuer scoping, consistent matching and uncertain temporal reasoning are established foundations. Our contribution concerns their certificate-specific evidence requirements and evaluated consequences:

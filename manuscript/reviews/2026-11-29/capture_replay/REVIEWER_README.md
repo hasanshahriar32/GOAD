@@ -4,6 +4,16 @@ The replay compares three methods for linking an authentication to a certificate
 
 When one CA export row per batch is withheld, CertGraph and guarded SQL retain all 24 true issuances among the candidates and defer all 24 definite links. The strong SQL join resolves 18 correctly and defers six. With the full selected evidence, all three methods resolve all 24 links. The decision rows preserve the batch structure, alternative candidates and published scoring labels.
 
+## Reproduce the principal comparisons offline
+
+From the extracted supplement root, run the following with Python 3.10 or later.
+
+```sh
+python3 manuscript/reviews/2026-12-01/verify_replay.py
+```
+
+The command checks batch counts, closed assignments, per-use elimination, timestamp ordering, two-sided identifier omissions and the CA transposition controls. It uses the included deidentified projections and saved decisions. The [record-level replay instructions](manuscript/reviews/2026-12-01/REPLAY.md) describe independent regeneration from restricted certificate evidence.
+
 ## Input files
 
 The saved decisions in `manuscript/reviews/2026-11-29/capture_replay/results.json` and the included batch analysis can be read and checked without access to the Windows evidence archive.
