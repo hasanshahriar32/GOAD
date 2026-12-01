@@ -94,7 +94,7 @@ When an attacker requests a certificate with a rogue Subject Alternative Name (e
 \end{enumerate}
 
 Our forensic investigation of live archived GOAD event streams reveals that when an attacker employs the PKCS\#10 ASN.1 CSR extension (as executed natively by modern exploit tooling), the CA event log omits the SAN string entirely from the XML event payload:
-\begin{lstlisting}[language=XML,float=tbp,caption={Selected fields from the independent 2019 enabled-condition capture: Security record 20539. The raw XML is retained in the artifact.},label=lst:ca_event]
+\begin{lstlisting}[language=XML,float=tbp,captionpos=b,abovecaptionskip=8pt,caption={Selected fields from the independent 2019 enabled-condition capture: Security record 20539. The raw XML is retained in the artifact.},label=lst:ca_event]
 <Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
   <System>
     <Provider Name="Microsoft-Windows-Security-Auditing"/>
