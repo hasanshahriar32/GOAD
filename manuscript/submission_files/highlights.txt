@@ -1,5 +1,5 @@
 The Windows studies verify 66 successful certificate uses and six rejections.
 The latest prior issuance explained 42/42 sequential uses and 6/24 concurrent uses.
-With one CA row missing, guarded matching retained all 24 true concurrent links.
-Per-use elimination and joint matching agreed across all 96 export masks.
+With one CA row missing per batch, the guard retained all 24 true links.
+Per-use elimination and joint matching agreed across 96 CA-only masks.
 Both rules forced one wrong link in each of 24 missing-parent controls.

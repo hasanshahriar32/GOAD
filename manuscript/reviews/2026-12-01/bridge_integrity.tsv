@@ -1,0 +1,10 @@
+condition	method	snapshots	correct	wrong	deferred	retained	pairs
+clean	guarded_assignment	24	96	0	0	96	96
+clean	per_use	24	72	0	24	96	168
+clean	strong_first_assignment	24	96	0	0	96	96
+hidden_parent_intact	guarded_assignment	72	144	144	0	144	288
+hidden_parent_intact	per_use	72	72	144	72	144	504
+hidden_parent_intact	strong_first_assignment	72	144	144	0	144	288
+hidden_parent_swapped	guarded_assignment	72	144	144	0	144	288
+hidden_parent_swapped	per_use	72	144	72	72	216	504
+hidden_parent_swapped	strong_first_assignment	72	144	144	0	144	288

@@ -48,6 +48,8 @@ def replay_inputs():
                  ('SCREEN.md', 'check_splunk_fixture.py'))
     paths.extend(CAPTURE.parent / 'independent_validation' / name for name in
                  ('PROTOCOL.md', 'adjudicate.py', 'test_adjudicate.py', 'evidence.jsonl', 'roster.csv'))
+    crossed = Path('manuscript/reviews/2026-12-01')
+    paths.extend(crossed / name for name in ('crossed_masks.py', 'results.tsv', 'bridge_integrity.py', 'check_bridge_integrity.py', 'bridge_integrity.tsv', 'REPLAY.md'))
     inventory = Path('manuscript/reviews/2026-11-30/capture_inventory')
     paths.extend(inventory / name for name in ('README.md', 'audit_capture_inventory.py', 'test_capture_inventory.py', 'results.json'))
     external = Path('manuscript/reviews/2026-11-30/external_case')

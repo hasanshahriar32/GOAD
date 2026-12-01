@@ -1,10 +1,8 @@
-Working draft for the corresponding author
-
 Dear Editor,
 
-Please consider our manuscript “CertGraph: Revisable Certificate Lineage for Active Directory Certificate Services under Incomplete Evidence” for review. An investigation can retain a correct issuance as a candidate even when the records are insufficient for a definite attribution. We study the implications of that distinction in Active Directory Certificate Services.
+Please consider our manuscript “CertGraph: Revisable Certificate Lineage for Active Directory Certificate Services under Incomplete Evidence” for consideration in Computers & Security. An investigation can retain a correct issuance as a candidate even when the records are insufficient for a definite attribution. We study the implications of that distinction in Active Directory Certificate Services.
 
-The paper specifies the identity and timing evidence required to resolve a link and the conditions under which a later record withdraws it. We verify 72 controlled Windows certificate cases. In a replay of 24 of those cases, withholding one CA row in each of six batches left the guarded method with six more true candidates and 18 more incorrect alternatives than a strong SQL join. The strong join resolved 18 cases correctly before backfill. A separate rule accepting a sole compatible issuance recovered the same links as joint assignment in all 96 masks. Choosing the latest recorded issuance worked for only six of 24 concurrent uses. Replacing a true issuance with an unrelated record in 24 constructed cases produced a unique wrong link in each. The paper identifies which evidence an investigator needs before relying on elimination.
+The paper specifies the identity and timing evidence required to resolve a link and the conditions under which a later record withdraws it. We verify 72 controlled Windows certificate cases. In a replay of 24 of those cases, withholding one CA row in each of six batches left the guarded method with six more true candidates and 18 more incorrect alternatives than a strong SQL join. The strong join resolved 18 cases correctly before backfill. A separate rule accepting a sole compatible issuance recovered the same links as joint assignment in all 96 CA-only omission masks. With all CA rows and one unidentified authentication, joint assignment recovered four links per batch and per-use elimination recovered three. Choosing the latest recorded issuance worked for only six of 24 concurrent uses. Replacing a true issuance with an unrelated record in 24 constructed cases produced a unique wrong link in each. The paper identifies which evidence an investigator needs before relying on elimination.
 
 The separate replay supplement includes the batch analysis and code. The earlier artifact files are access-controlled. The authors will need to arrange authorized access for a reviewer who wishes to recompute certificate labels from the underlying records.
 
@@ -12,5 +10,3 @@ Sincerely,
 Md. Hasan Shahriar, hasanshahriar32@gmail.com
 Department of Electronics and Communication Engineering
 Hajee Mohammad Danesh Science and Technology University, Bangladesh
-
-Author note for finalization: select the journal and confirm the declarations, author contributions and corresponding-author details before sending.

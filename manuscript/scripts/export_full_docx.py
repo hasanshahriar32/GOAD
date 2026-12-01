@@ -110,7 +110,9 @@ def prepare(root, aux):
         caption = shared.group(m[1],m[1].index('caption=')+8)[0]
         number = labels[re.search(r'label=([^,\]]+)',m[1])[1]]
         listings.append(m[2].strip('\n'))
-        return block('QListcap','Listing '+number+'. '+caption)+block('QListing',str(len(listings)))
+        caption_block = block('QListcap','Listing '+number+'. '+caption)
+        code_block = block('QListing',str(len(listings)))
+        return code_block + caption_block if 'captionpos=b' in m[1].split(',') else caption_block + code_block
     src = re.sub(r'\\begin\{lstlisting\}\[(.*?)\](.*?)\\end\{lstlisting\}',listing,src,flags=re.S)
     def algorithm(m):
         body = m[1]
@@ -162,7 +164,10 @@ def prepare(root, aux):
     def equation(m):
         nonlocal eqn
         eqn += 1
-        display = block('QEquation', str(eqn)) + '\n\\[' + m[1].strip() + '\\]\n\n'
+        formula = m[1].strip()
+        if formula.startswith(r'\sigma_{\min} \left(') and r' \ge \prod_' in formula:
+            formula = r'\begin{gathered}' + formula.replace(r' \ge \prod_', r' \\ \ge \prod_', 1) + r'\end{gathered}'
+        display = block('QEquation', str(eqn)) + '\n\\[' + formula + '\\]\n\n'
         # These appendix displays require both columns to retain legible native math.
         if r'c(e)=\begin{cases}' in m[1] or r'\mathcal{U}_{\text{def}}' in m[1]:
             return block('QWideStart') + display + block('QWideEnd')
@@ -342,6 +347,7 @@ def format_document(raw,out,figures,tables,listings,stats,expected_math):
             f.space_before=f.space_after=Pt(2)
             p.alignment=WD_ALIGN_PARAGRAPH.LEFT
             f.keep_together=True
+            f.keep_with_next = i + 1 < len(pars) and pars[i+1].text.startswith('QListcap ')
             for j,line in enumerate(listings[int(rest)-1].splitlines(),1):
                 run=p.add_run(f'{j:2d}  '+line)
                 if j<len(listings[int(rest)-1].splitlines()):run.add_break()
@@ -397,7 +403,7 @@ def format_document(raw,out,figures,tables,listings,stats,expected_math):
             eqp.paragraph_format.space_before=eqp.paragraph_format.space_after=Pt(2)
             p._p.getparent().remove(p._p)
             continue
-        if tag in ('QHead','QSub','QTab','QTabcap','QTitle','QListcap','QAlgcap'):
+        if tag in ('QHead','QSub','QTab','QTabcap','QTitle','QAlgcap') or (tag == 'QListcap' and i+1 < len(pars) and pars[i+1].text.startswith('QListing ')):
             f.keep_with_next=True
         if tag in ('QHead','QTab','QTabcap','QTitle','QAuthor','QListcap'):
             p.alignment=WD_ALIGN_PARAGRAPH.CENTER
