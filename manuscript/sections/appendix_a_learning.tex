@@ -10,7 +10,7 @@
 This supporting study examines whether learned graph representations help identify the stated resolved-permission predicate (Figure~\ref{fig:certgraph_arch}). Certificate evidence is collected independently of its predictions. The conditional analysis below motivates matched experiments; it does not establish a failure of every attention model. The evaluated bilinear scorer provides no classification advantage over additive attention, so the certificate-lineage contribution does not depend on it.
 
 \subsection{Heterogeneous Graph Attention Network (HetGAT)}
-Following graph-learning formulations~\cite{scarselli2008graph,wu2021survey}, CertGraph employs a multi-relational graph attention network. Let $\mathbf{x}_v \in \mathbb{R}^{d_{\phi(v)}}$ denote the initial feature vector of entity $v \in \mathcal{V}$. Vertices are first projected into a shared hidden space of dimension $d$:
+The supporting model uses multi-relational graph attention, which weights incoming neighbors by relation and features~\cite{corso2024gnn,fountoulakis2023attention}. Let $\mathbf{x}_v \in \mathbb{R}^{d_{\phi(v)}}$ denote the initial feature vector of entity $v \in \mathcal{V}$. Vertices are first projected into a shared hidden space of dimension $d$:
 \begin{equation}
 \fitmath{\mathbf{h}_v^{(0)} = \text{ReLU} \left( \mathbf{W}_{\phi(v)}^{(0)} \mathbf{x}_v + \mathbf{b}_{\phi(v)}^{(0)} \right)}
 \end{equation}
