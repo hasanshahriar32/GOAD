@@ -46,7 +46,7 @@ Let $\mathcal{G} = (\mathcal{V}, \mathcal{E})$ be a directed identity multigraph
 \end{theorem}
 
 \begin{proof}
-We establish membership in NP and provide a polynomial-time reduction from the NP-complete \textbf{Directed Multiway Cut} problem~\cite{xiao2024multiway}.
+We establish membership in NP and provide a polynomial-time reduction from the NP-complete vertex-deletion form of Directed Multiway Cut~\cite{xiao2024multiway}.
 
 \paragraph{Part 1: Membership in NP.}
 Given a candidate cut set $E_{\text{cut}} \subseteq \mathcal{E}$:
@@ -58,13 +58,11 @@ Given a candidate cut set $E_{\text{cut}} \subseteq \mathcal{E}$:
 Because all checks execute in deterministic polynomial time, $\text{MPAI} \in \text{NP}$.
 
 \paragraph{Part 2: Reduction from Directed Multiway Cut.}
-Directed Multiway Cut takes a directed graph $H=(V_H,E_H)$, positive rational edge costs $w$, terminals $X=\{x_1,\ldots,x_q\}$, and budget $W$, and asks whether a cut of cost at most $W$ removes every path between distinct terminals. This known NP-hard problem is a special source of interdiction instances; the complexity classification is not a new graph-theoretic discovery.
+The source problem asks whether deleting at most $W$ nonterminal vertices of a directed graph $H$ disconnects every ordered pair of distinct terminals. We may assume $W$ is at most the number of nonterminals and that there are at least two terminals.
 
-Retain every vertex and edge of $H$, with its original cost. For each terminal $x_i$, add distinct source and target copies $s_i,t_i$, with connector edges $(s_i,x_i)$ and $(x_i,t_i)$ of cost $W+1$. Set
-\begin{equation}
-\fitmath{\mathcal{P}_{\mathrm{forbidden}}=\{(s_i,t_j):i\ne j\},\qquad B_{\mathrm{ops}}=W.}
-\end{equation}
-No budget-feasible cut can remove a connector. A path from $s_i$ to $t_j$ therefore exists exactly when a path from $x_i$ to $x_j$ remains in $H$, including paths passing through other terminals. Consequently, feasible cuts correspond with identical cost in both directions. The construction adds $2q$ vertices, $2q$ edges, and $q(q-1)$ forbidden pairs, and has polynomial encoding length. Together with polynomial verification of a candidate cut and rational budget, this proves NP-completeness of the stated general pair problem. It does not establish a new hardness result for a fixed pair count or for a particular restricted AD graph family.
+Replace each nonterminal $v$ by an input copy $v_{\mathrm{in}}$ and an output copy $v_{\mathrm{out}}$ with one edge of cost $1$ from input to output. Retain each terminal as a single vertex. Represent each original arc by an edge from the output of its tail to the input of its head, using the terminal itself when either endpoint is a terminal. Give every such edge cost $W+1$. Add a new isolated source and target, include their ordered pair, and take every ordered pair of distinct original terminals as the other forbidden pairs. The isolated pair ensures at least three pairs even for two terminals. Set the edge revocation budget to $W$.
+
+Any budget-feasible cut can remove only the unit-cost edges. A terminal-to-terminal path exists in the transformed graph exactly when one exists after deleting the corresponding nonterminals in $H$. The isolated pair is disconnected for every cut. A vertex deletion set and its corresponding edge cut therefore have equal cost and satisfy equivalent feasibility conditions. The construction uses at most twice as many vertices as $H$ plus two, one added internal edge per nonterminal, and a quadratic number of terminal pairs. Together with polynomial verification this proves NP-completeness of the stated pair problem.
 \end{proof}
 
 \subsection{Co-Adaptive Stackelberg vs. Static Greedy Interdiction}
