@@ -1,9 +1,9 @@
 \section{Legacy Streaming and Archive Diagnostics}
 \label{sec:legacy_stream}
 
-These retained diagnostics concern the historical implementation and selected archived inputs. They do not characterize the current reference or add outcome-checked Windows attacks.
+The archived traces and synthetic stream in this appendix describe the earlier implementation. The current reference is evaluated separately in the Windows and replay studies.
 
-The earlier trace-driven synthetic stress stream illustrates two configured trade-offs; its rates do not measure a production deployment:
+The historical synthetic stream compares two collection settings. Its timings apply to the recorded input and replay:
 \begin{enumerate}
     \item \textbf{Background Enrollment Collisions (False Positives):} The configured workload contains 50 maintenance windows with durations in $[10,35]$~s and 2,000 renewals sampled uniformly over the simulated duration. Template selection, rather than the total renewal count, determines the candidate collision rate. Four maintenance windows produce false alarms: $8.00\%$ maintenance-window FPR and $0.0395\%$ overall event FPR, with $92.16\%$ precision at $\Delta_{\text{poll}}=5$~s and $92.31\%$ at 1~s. Section~\ref{sec:evaluation} states the actual sampling scheme; these are synthetic-workload counts, not an enterprise Poisson-rate measurement.
     \item \textbf{CA Database Polling Latency (Simulated False Negatives):} The configured stress stream reports $48/48$ recall at $\Delta_{\text{poll}}=1.0\text{s}$ and $47/48$ at $5.0\text{s}$. These outcomes use the stream's synthetic labels. They are separate from independently checking a successful issuance-to-use chain in captured Windows records; Section~\ref{sec:evaluation} reports that evidence audit.

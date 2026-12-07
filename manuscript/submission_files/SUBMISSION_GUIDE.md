@@ -1,6 +1,6 @@
 # CertGraph submission files
 
-The six-page article is the recommended research manuscript for Computers & Security. The 25-page edition develops the same study with additional theory, learning and remediation experiments. Select one edition for journal submission.
+The six-page article is the recommended research manuscript for Computers & Security. The 23-page edition develops the same study with additional theory, learning and remediation experiments. Select one edition for journal submission.
 
 | Purpose | File |
 | --- | --- |
