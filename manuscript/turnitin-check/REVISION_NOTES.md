@@ -72,3 +72,22 @@ Both LaTeX source archives compiled with defined references and citations and no
 ## Journal-readiness follow-up
 
 The focused revision uses two verified QuillBot suggestions in the new related-work and interpretation prose, with terminology and inference conditions checked against the actual study. The updated [journal-readiness report](../reviews/2026-12-07/Q1_READINESS_REASSESSMENT.md) records the new citation, evidence summary table, independent-site protocol and submission checks. The earlier Turnitin and wording-overlap figures apply to their specified builds.
+
+## Follow-up audit of the body text
+
+The comparison used the original Turnitin highlights and the full PDF at commit `86b0f0b`. On original pages 2–23, 2,511 of 9,139 highlighted tokens still appeared in matching runs of at least ten tokens. The earlier revisions therefore reached substantial body text. The audit also confirmed uneven coverage, especially in the experimental methods and the supporting appendices.
+
+This pass used 18 reviewed QuillBot suggestions in nine body source files. It revised the introduction's reading guide, the scope of the evidence model, the worked example of a withdrawn link, five empirical and timing paragraphs, five replay and comparison paragraphs, one limitations paragraph and three paragraphs in the learning appendix. We corrected suggestions that swapped comparator results, weakened the evidence conditions or altered technical terms. Nine of the 27 selected passages had no reliably mapped response from the browser batch and retained their existing text. Both abstracts and the display mathematics, tables, figures, listings and citation targets retain their pre-pass content.
+
+| Original highlighted text | Before this pass | After this pass |
+| --- | ---: | ---: |
+| All highlighted pages | 2,549/9,781 (26.1%) | 2,229/9,781 (22.8%) |
+| Original pages 2–23 | 2,511/9,139 (27.5%) | 2,191/9,139 (24.0%) |
+| Page 2 | 130/258 | 95/258 |
+| Page 11 | 22/727 | 11/727 |
+| Page 12 | 30/606 | 0/606 |
+| Page 13 | 184/382 | 22/382 |
+
+The counts measure retained wording across exact normalized runs. The surviving matches include technical prose and captions. For example, original page 17 still has 237/237 matching tokens from the architecture caption and theoretical discussion. The pass did not produce a new Turnitin score. The before and after PDFs have SHA-256 hashes `ec7108137658d8f9e4338bbd8dac84a268d450f91b56bf389c43ec25b77792c4` and `a2852c67ff4a49948fe77239885b824f8abae3accade38ee1db515aa183931d7`.
+
+Both LaTeX source archives compiled. The six-page focused edition and 23-page complete edition were rebuilt as PDFs and editable Word documents. The Word previews passed the horizontal text-boundary check in LibreOffice. All 95 offline tests and the saved replay comparisons passed.

@@ -58,7 +58,7 @@ Let $t_0 < t_1 < t_2 < t_3$ denote the sequence of discrete timestamps in an att
 \end{definition}
 
 \paragraph{Snapshot Indistinguishability and Evidence Scope}
-For a projection restricted to configuration attributes restored by rollback, let $h_0$ and $h_1$ denote the digests before and during the mutation. The relevant equality is:
+Restrict the digest comparison to configuration attributes restored by rollback. Write $h_0$ for their digest before the change and $h_1$ for the digest while the change was in effect.
 \begin{equation}
 \fitmath{\begin{gathered}\text{SHA-256}(\mathcal{G}_{t_0}) = h_0\end{gathered}}
 \end{equation}
@@ -73,7 +73,7 @@ This is a conditional indistinguishability argument for that projection, not evi
 \begin{equation}
 \fitmath{\operatorname{Obs}_{\mathrm{static}}(\mathcal G_{t_0})=\operatorname{Obs}_{\mathrm{static}}(\mathcal G_{t_3})}
 \end{equation}
-This does not assign a measured recall to every snapshot detector. The issued certificate can remain usable after rollback subject to its validity, revocation, trust, and account-mapping conditions. This does not imply indefinite validity or absence of every residual directory artifact. The new controlled outcome in Section~\ref{sec:evaluation} was measured on inventoried Windows Server 2016 VMs.
+The argument concerns what a snapshot reveals. Estimating detection recall would require a separate evaluation. A certificate may remain usable after the template is restored, depending on certificate validity, revocation, trust and account mapping. Other directory artifacts may also survive restoration. Section~\ref{sec:evaluation} reports a controlled result on virtual machines identified as Windows Server 2016.
 
 \subsection{Protocol Discontinuity: PKCS\#10 ASN.1 SAN Concealment and CA--KDC Logging Gap}
 Collecting both CA and KDC Security events does not necessarily supply a shared certificate key. The following projections describe selected observed fields, not a universal disjointness property of Windows event schemas.

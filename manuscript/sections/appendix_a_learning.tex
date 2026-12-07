@@ -113,7 +113,7 @@ The gated message vector $\mathbf{m}_{vu}^{(l)}$ and state update are defined as
 where $\odot$ denotes the element-wise Hadamard product.
 
 \begin{proposition}[Conditional Attenuation by Multiplicative Gating]
-For a bounded transformed neighbor message, if its scalar gate tends to zero, multiplicative attenuation gives:
+If the transformed neighbor message is bounded, its product with a scalar gate converges to zero as the gate does.
 \begin{equation}
 \fitmath{\lim_{\mathbf{g}_{uv} \to 0} \mathbf{m}_{vu}^{(l)} = \mathbf{0}}
 \end{equation}
@@ -135,7 +135,7 @@ The static classifiers were evaluated on balanced synthetic labels. A 96\% rate 
 The saved perturbation experiment reports Macro-F1 $0.9479$ after changing 30\% of edges. Changing 5\% and 10\% of features gives $0.8965$ and $0.7709$. This difference motivated the structural controls. It leaves open how much any particular prediction depends on topology. A separate saved three-seed ESC13 abstraction favors graph-count models over the existing GNN on IID cases. Agreement with that reference measures consistency with the symbolic labels used to define the task.
 
 \subsection{Static GNN Generalization and Adversarial Hard Negatives}
-The source audit found two limitations in the historical $41/63$ safe-label agreement. Ten deep-horizon examples still contain an enrollment path and count as positive under the transitive permission model. The stored 22 disagreements break down as eight administrator-only writes, four deny-write cases, seven benign OID links and three deep OID links. The previous explanation attributed those cases differently. The original generator also repeats inputs across the training and validation sets. The archived counts describe the saved examples. Estimating specificity and its uncertainty requires independent cases.
+Rechecking the historical $41/63$ safe-label agreement exposed a labeling problem. Under the transitive permission model, ten examples beyond the model horizon still contain an enrollment path and belong in the positive class. The 22 recorded disagreements comprise eight administrator-only writes, four deny-write cases, seven benign OID links and three deep OID links. This breakdown corrects the earlier explanation. We also found that the generator repeats inputs across training and validation. Independent cases are needed to estimate specificity and its uncertainty.
 
 The matched $2\times2$ diagnostic compares the additive and feature-channel-gated implementations using augmentation probabilities of zero and 0.3 over three new seeds. The original model equations, propagation depth and artifacts remain fixed. Each seed tests 250 families with opposing labels at depths 0, 1, 2, 4 and 8. Node order is randomized and configuration features are matched across labels. Queue traversal and Boolean closure agree on every label under the stated resolved-permission abstraction. The label measures that abstraction under the assumed CA trust model.
 
@@ -152,5 +152,5 @@ For each of three seeds, the generator separates 300 training and 100 validation
 
 \input{generated/bilinear_evidence}
 
-Independent NetworkX reachability checks all 5,100 labels, and checkpoint inference reproduces all 10,800 held-out predictions. The literal bilinear and additive models make identical classifications in the matched arms. Mean accuracy is $86.00\%\pm2.19\%$ for IID cases, $87.00\%\pm1.00\%$ for the larger-background cohort and 50\% for long paths. Each arm misses all 450 positive long-path cases. There are also 126 pooled false positives, including IID negatives involving deny membership beyond the local horizon. The score probabilities differ, and their calibration results apply to the generated cohorts. The resolved-permission contract still requires exact verification of unresolved cases.
+An independent NetworkX reachability check confirms all 5,100 labels. Inference from the saved checkpoints reproduces all 10,800 held-out predictions. On the same test cases the literal bilinear and additive models assign identical class labels. Their mean accuracy is $86.00\%\pm2.19\%$ on IID cases, $87.00\%\pm1.00\%$ on cases with larger backgrounds and 50\% on long paths. Each arm misses all 450 long-path positives. The pooled prediction count also includes 126 false positives, some from IID negatives with deny membership beyond the local horizon. The probability scores differ and their calibration results are specific to the generated cohorts. Establishing the resolved-permission predicate in unresolved cases still requires exact verification.
 
