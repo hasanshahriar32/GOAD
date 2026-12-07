@@ -52,3 +52,19 @@ The same 10-token comparison used in the earlier reanalysis now finds **2,542 of
 | 25 | 0 | 0 | — |
 
 The rebuilt complete manuscript has 23 pages in LaTeX and 26 in the Word preview. The focused manuscript has six pages in both renders. Both source archives and reference lists were checked, and the regression tests and offline reviewer comparisons passed. The complete PDF checked above has SHA-256 `e42ce2a168332c724cbb04c264f5bb91e652fac01d6b2e6d8eb80baaea634426`.
+
+## Technical review after paraphrasing, December 7, 2026
+
+The largest changes were in the description of the decision rules and the relative performance of the methods. The following corrections restore those distinctions.
+
+| Location | Finding and correction |
+| --- | --- |
+| Abstract and conclusion | Restored the revisable-link contribution and the guarded SQL result. With one CA export row withheld per batch, the reference and guarded SQL each retain 42 compatible pairs, including all 24 true links, and make zero definite decisions. Strong SQL resolves 18 and returns no candidate for six. |
+| Evidence contract and Algorithm 1 | Clarified which contradictory profiles still count as conflict evidence, and distinguished no compatible issuance, missing identifiers and insufficient identity. A late issuance event can add a competitor. A late export can resolve an existing link or reveal a conflict. |
+| Closed-batch comparison | Named the serial and fingerprint that were withheld, identified the per-use comparators, and stated the distinct-certificate and complete-inventory assumptions of the joint rule. The error counts in the transposition condition apply per constructed snapshot. |
+| Evidence and timings | Clarified that CA and KDC records were checked against the public certificate identifiers and that the separate read-only backfill preserved the original captures. Specified the exclusions in the update benchmark and identified the legacy memory reading as a peak on its fixed input. |
+| Learning and remediation | Restored the architecture figure reference and the conclusion about the matched learning comparison. Clarified the test cohorts and the evidence needed for field calibration. Fixed a repeated unit in the revoked-edge comparison and softened the wording about runtime monitoring coverage. |
+
+The offline public-evidence verifier reproduced all 72 case outcomes, including 66 successful authentications, 13 administrative uses within those successes, and six certificate-bound rejections. The replay checks reproduced the closed-batch, timing, missing-identifier and row-transposition comparisons. All 95 tests passed. The 13 changed LaTeX files retain the same cited bibliography keys, cross-reference targets, displayed equation blocks, tables and figures as before the paraphrasing pass.
+
+Both LaTeX source archives compiled with defined references and citations and no overfull boxes. The complete PDF has 23 pages and the focused PDF has six. The corresponding editable Word files retain 370 and 22 Office Math objects. LibreOffice previews have 26 and six pages and passed the horizontal text-boundary check. The complete PDF for this technical review has SHA-256 `6a64600fbe00086a211d961a5bec16053311e9718c8fc2a2b012808957705e61`. The earlier overlap measurement above applies to its own PDF.
