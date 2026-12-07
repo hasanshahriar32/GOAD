@@ -8,4 +8,6 @@ This packet is for investigators or custodians with access to previously collect
 4. Use separate evidence custodians and support adjudicators as described in the protocol. The physical answer may remain unknown. A permissible known answer can be outside the observed issuance pool. Freeze judgments using independently retained receipts before merging them with predictions.
 5. The resulting score contains stage, site and block denominators. An empty follow-up denominator is reported as unavailable. This is a retrospective method evaluation. Measuring investigative time would require observations from investigators.
 
+For a four-use joint comparison, the protocol describes a separate batch assessment. Use `batch_review.csv` to record independent judgments about inventory coverage, distinct certificate uses and the accuracy of CA associations at each stage. The sheet is blank.
+
 The raw records, custody mapping, signed receipts and private labels can remain with the contributing site. Decide separately which aggregate results the site is authorized to share. This packet has no upload or telemetry function.

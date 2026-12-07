@@ -47,7 +47,7 @@ def replay_inputs():
     paths.extend(CAPTURE.parent / 'external_data_screen' / name for name in
                  ('SCREEN.md', 'check_splunk_fixture.py'))
     paths.extend(CAPTURE.parent / 'independent_validation' / name for name in
-                 ('PROTOCOL.md', 'adjudicate.py', 'test_adjudicate.py', 'evidence.jsonl', 'roster.csv'))
+                 ('PROTOCOL.md', 'adjudicate.py', 'test_adjudicate.py', 'evidence.jsonl', 'roster.csv', 'batch_review.csv'))
     crossed = Path('manuscript/reviews/2026-12-01')
     paths.extend(crossed / name for name in ('verify_replay.py', 'crossed_masks.py', 'results.tsv', 'bridge_integrity.py', 'check_bridge_integrity.py', 'bridge_integrity.tsv', 'REPLAY.md'))
     inventory = Path('manuscript/reviews/2026-11-30/capture_inventory')
@@ -66,7 +66,7 @@ def replay_inputs():
 
 def site_inputs():
     kit = CAPTURE.parent / 'independent_validation'
-    names = ('PROTOCOL.md', 'adjudicate.py', 'test_adjudicate.py', 'roster.csv', 'evidence.jsonl')
+    names = ('PROTOCOL.md', 'adjudicate.py', 'test_adjudicate.py', 'roster.csv', 'evidence.jsonl', 'batch_review.csv')
     paths = [kit / name for name in names]
     paths.extend(Path('thesis_research/src/lineage_constraints') / name for name in ('engine.py', 'sql_lineage.py'))
     paths.extend((Path('manuscript/scripts/local_certificate_decision.py'), Path('LICENSE')))

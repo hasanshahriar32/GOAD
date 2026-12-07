@@ -5,7 +5,7 @@
 | Focused certificate-lineage article | [certificate_lineage.docx](../certificate_lineage.docx) | [6 pages](../certificate_lineage.pdf) | [6 pages](previews/certificate_lineage.pdf) |
 | Complete article with appendices | [main.docx](../main.docx) | [23 pages](../main.pdf) | [26 pages](previews/main.pdf) |
 
-Both editions use editable paragraphs, native Word tables and Office Math. The full edition contains 17 data tables, 370 math objects including 29 numbered displays, four illustrated figures and 32 references. The focused edition contains two data tables, 22 math objects, one figure and 15 references. Figures carry vector artwork and a raster fallback. To edit the drawing components, use the source SVG. Numbered citations and references reflect the corresponding TeX build.
+Both editions use editable paragraphs, native Word tables and Office Math. The full edition contains 17 data tables, 370 math objects including 29 numbered displays, four illustrated figures and 33 references. The focused edition contains three data tables, 22 math objects, one figure and 16 references. Figures carry vector artwork and a raster fallback. To edit the drawing components, use the source SVG. Numbered citations and references reflect the corresponding TeX build.
 
 The previews were rendered with LibreOffice Writer 26.8.3. The complete edition gives two long appendix equations the full text width. Equation (13) breaks before the inequality in Word. Both previews passed the horizontal text-boundary check after rendering. Float placement, line wrapping and page breaks differ from LaTeX. Microsoft Word desktop pagination remains unverified.
 
