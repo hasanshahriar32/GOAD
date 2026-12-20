@@ -1,7 +1,6 @@
 \section{Related Work}
 \label{sec:related_conclusion}
 
-
 \paragraph{Active Directory and PKI Security}
 The government guidance recommends reviewing both CA and domain controller logs~\cite{acsc2024ad}. CrowdStrike's worked example shows certificate identifiers on both sides~\cite{crowdstrike2023forensics}. We use the published examples for an external check of the match and exclusion rules. Certipy examines configuration~\cite{lyak2021certipy}, and published analytics use CA and authentication events to flag suspicious activity~\cite{insecurity2023adcs,splunk2026esc1}. Our methods ask whether those kinds of records can support a definite link to one captured issuance.
 
@@ -33,10 +32,9 @@ We assign disruption costs $c(e)$ by relation type ($c(\text{MemberOf}) \in [2.8
 \subsubsection{Trust, time and necessary causation}
 For the retention guarantee to apply, the collection must contain the true issuance, the raw CA and KDC observations must be correct, and the export faults must stay within budget. The forged-history tests violate these premises. The ordering control shows that false order evidence can yield a definite overlap even when all supplied constraints agree. The six-record correlated-export control allows one faulty source. In the separate order pilot, the controlled orchestrator supplies the order while the Windows audit clocks remain unaligned. The intervention study uses matched CSRs and keys to compare outcomes under the recorded policy and CA refresh. Unknown concurrent changes and missing restoration events still limit inference about whether the policy change was necessary.
 
-
 \section{Conclusion}
 \label{sec:conclusion}
-The first question in a certificate investigation is which fields the collector preserved. Under the observed issuer mapping, the original event serial identified every version-1 success without a CA export. The 24 version-0 successes needed the export for direct identification. The concurrent transfer replay isolates a separate choice. Discarding the event serial made three correct links per batch vulnerable to temporary withdrawal and allowed a swapped export to produce false matches. Retaining it exposed the conflict. The paired replay changes the evidence given to the methods while holding the uses fixed. It cannot isolate the effect of a Windows update. When a KDC identifier is missing, elementary elimination can resolve a final pair only under the assumed coverage, distinctness and integrity conditions. The external records show why account names, event volume and time alone cannot establish those conditions.
+With issuer scope known, the original serial identified every version-1 success without an export. The 24 version-0 successes needed the export for direct identification. Discarding the serial in the transfer batches exposed three correct links per batch to withdrawal and let an exchanged export produce false matches. The replay isolates that projection choice. It cannot isolate the effect of a Windows update. Even when every issuance is accurate, an unidentified sign-in can conceal a second use of a certificate. A unique assignment requires separate evidence of coverage, distinctness and integrity before an investigator can rely on it.
 
 The matched experiment did not establish a classification advantage for literal bilinear gating. Both the bilinear and additive models missed all tested long-path positives. A verifier that runs only after a positive prediction would therefore miss those cases. The remediation heuristic also fell short of the exact optimum on some instances. Two-edge lookahead attained the optimal pair count in 56/60 saved cases, compared with 43/60 for the adaptive policy. A deployment would need its own measurements of collection cost and retained history, and costs specified by the responsible administrators.
 
@@ -48,7 +46,7 @@ The matched experiment did not establish a classification advantage for literal 
 % The editor-facing declarations file records competing interests as awaiting author confirmation.
 
 \section*{Data Availability}
-\noindent The study repository contains selected CA and KDC evidence, signed requests and public certificates for 72 laboratory cases. The separate Zenodo archive (\url{https://doi.org/10.5281/zenodo.24221331}) restricts file access. Version 0.2.0 contains the earlier case evidence, synthetic studies and scaling analyses. The capture-replay supplement includes the field audit, external dataset scripts, paired delivery-order replays and exhaustive graph check. Its deidentified projections support recounting decisions. Checking certificate labels requires the selected records. Testing export selection additionally requires the original captures. The later CA snapshot cannot establish unobserved historical policy.
+\noindent The study repository contains selected CA and KDC evidence, signed requests and public certificates for 72 laboratory cases. Access to version 0.2.0 on Zenodo is restricted (\url{https://doi.org/10.5281/zenodo.24221331}). It contains the earlier evidence, synthetic studies and scaling analyses. The capture-replay supplement includes the field audit, external dataset scripts, paired delivery-order replays and exhaustive graph check. Its deidentified projections also reproduce the receipt comparison and reuse tests. Checking the original client transcripts, collection windows and export selection requires the source captures. The later CA snapshot cannot establish unobserved historical policy.
 
 \section*{Funding}
 \noindent This research received no specific grant from any funding agency.

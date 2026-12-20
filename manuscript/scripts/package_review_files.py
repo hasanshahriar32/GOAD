@@ -78,11 +78,17 @@ def replay_inputs():
     paths.extend(FIELD / name for name in ("check_collection.py", "collection_checks.json",
                                             "check_joint.py", "joint_checks.json",
                                             "check_public_candidates.py", "public_candidates.json"))
+    paths.extend(FIELD / "receipt_check" / name for name in (
+        "README.md", "PROTOCOL.md", "extract.py", "equality.json", "windows.py", "windows.json",
+        "replay.py", "results.json", "test_receipts.py",
+    ))
     paths.extend(FIELD / "public_sources" / name for name in (
         "README.md", "fetch_sources.py", "lanl_day.py", "lanl_result.json",
         "lanl_labels.py", "lanl_labels.json", "sl300_files.json", "sl300_screen.py",
         "sl300_result.json", "extract_native.py", "native_equality.json", "native_replay.py",
         "native_results.json", "audit_public.py", "test_public.py",
+        "PUBLIC_TEST_DESIGN.md", "sl300_pairs.json", "ticket_replay.py", "ticket_results.json",
+        "example_controls.py", "exercise.json", "example_results.json", "test_followup.py", "check_label_parser.py",
     ))
     crossed = Path('manuscript/reviews/2026-12-01')
     paths.extend(crossed / name for name in ('verify_replay.py', 'crossed_masks.py', 'results.tsv', 'bridge_integrity.py', 'check_bridge_integrity.py', 'bridge_integrity.tsv', 'REPLAY.md'))

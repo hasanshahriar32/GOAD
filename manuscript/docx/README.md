@@ -2,10 +2,10 @@
 
 | Manuscript | Editable Word file | LaTeX reference | LibreOffice print preview |
 | --- | --- | --- | --- |
-| Focused certificate-lineage article | [certificate_lineage.docx](../certificate_lineage.docx) | [8 pages](../certificate_lineage.pdf) | [8 pages](previews/certificate_lineage.pdf) |
-| Complete article with appendices | [main.docx](../main.docx) | [24 pages](../main.pdf) | [26 pages](previews/main.pdf) |
+| Focused certificate-lineage article | [certificate_lineage.docx](../certificate_lineage.docx) | [8 pages](../certificate_lineage.pdf) | [9 pages](previews/certificate_lineage.pdf) |
+| Complete article with appendices | [main.docx](../main.docx) | [24 pages](../main.pdf) | [27 pages](previews/main.pdf) |
 
-Both editions use editable paragraphs, native Word tables and Office Math. The full edition contains 18 data tables, 314 math objects including 25 numbered displays, four illustrated figures and 35 references. The focused edition contains four data tables, 28 math objects, one figure and 18 references. Figures carry vector artwork and a raster fallback. To edit the drawing components, use the source SVG. Numbered citations and references reflect the corresponding TeX build.
+Both editions use editable paragraphs, native Word tables and Office Math. The full edition contains 19 data tables, 314 math objects including 25 numbered displays, four illustrated figures and 35 references. The focused edition contains five data tables, 28 math objects, one figure and 18 references. Figures carry vector artwork and a raster fallback. To edit the drawing components, use the source SVG. Numbered citations and references reflect the corresponding TeX build.
 
 The previews were rendered with LibreOffice Writer 26.8.3. The complete edition gives two long appendix equations the full text width. Equation (10) breaks before the inequality in Word. Both previews passed the horizontal text-boundary check after rendering. Float placement, line wrapping and page breaks differ from LaTeX. Microsoft Word desktop pagination remains unverified.
 

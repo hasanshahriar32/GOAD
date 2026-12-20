@@ -30,6 +30,9 @@ if __name__ == '__main__':
         check_output(diagnostics / (name + '.py'), diagnostics / (name + '.json'))
     checks = REVIEWS / '2026-12-20'
     check_output(checks / 'check_joint.py', checks / 'joint_checks.json')
+    receipts = checks / 'receipt_check'
+    check_output(receipts / 'replay.py', receipts / 'results.json')
     public = checks / 'public_sources'
     check_output(public / 'native_replay.py', public / 'native_results.json')
+    check_output(public / 'example_controls.py', public / 'example_results.json')
     subprocess.run([sys.executable, '-B', public / 'audit_public.py'], check=True)

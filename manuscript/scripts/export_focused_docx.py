@@ -195,6 +195,7 @@ def format_word(raw, output):
             "Cohort": [.47, .18, .16, .19],
             "CA mappings": [.44, .20, .18, .18],
             "Source": [.48, .20, .16, .16],
+            "Time and fields": [.34, .17, .15, .17, .17],
         }.get(table.cell(0, 0).text.strip(), [.55, .15, .14, .16] if len(table.columns) == 4
               else [.08, .14, .19, .27, .32])
         width = 3.5

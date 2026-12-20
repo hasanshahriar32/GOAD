@@ -1,0 +1,22 @@
+# Receipt labels and reuse
+
+20 December 2026 · retrospective design, written after inspection of the file formats, pilot counts and earlier study results. This is neither a preregistration nor a new field sample.
+
+## Questions and units
+
+1. Can the existing request labels be reconstructed without looking up the answer in a CA database row or using the issuance serial? Include the entire 72-case roster, including the six cases without a successful ticket. Form a request-to-leaf association from the enrollment client output and the public certificate in the same capture directory. Check the signed public request against that leaf. Match eligible ticket fingerprints to those leaf fingerprints within each cohort. A client transcript is separate evidence from a CA export, but the client received its number from the same CA. Co-storage cannot authenticate which file came from which transaction.
+2. Withhold the fingerprint and all database rows from the three predictors. Retain only the known issuer, native issuance serial if recorded, request number, successful certificate preauthentication and ticket serial. Give all records the same time. Compare against the whole cohort, including all 24 transfer issuances together. Cross-check the original label vector only after constructing and scoring the receipt labels. Count distinct public keys and certificates separately.
+3. Analyse the collection pilot separately. One seed enrollment preceded three paired idle and polling runs. Include every successful certificate authentication in each final workload window, excluding seed-window sign-ins. Check identities, event overlap, polling coverage and later verification against those windows. Compare replay with the retained seed issuance, without it, and with the original CA inventory. An issuance outside a collection window must not be silently recreated from a CA row. These runs reuse laboratory infrastructure and do not increase the number of primary cases.
+4. In each original four-use transfer batch, hide the serial and fingerprint of one use. Compare its clean history with three histories in which that use instead repeats one of the visible certificates. Retain all four true issuance records and the original native serials. Check equality of the visible inputs before deciding. Score each distinct visible input once per rule and separately report the alternative physical histories. Distinguish assignments under an assumed bijection from decisions when distinctness is unknown. A constructed alternative is not a measured error rate.
+
+## Checks
+
+Fail on source digest changes, conflicting duplicate events, inconsistent request numbers, ambiguous leaf matches, unrecognised issuer, unexpected roster changes or an unverified public request. Keep the unmodified input archives local. Release scoped equality codes and aggregate counts only. Use a separate namespace for each identity field. The portable replay cannot authenticate the source files or establish when a custodian retained them.
+
+## Additional sensitivity check after observing repeated requests
+
+Within each cohort, exchange the two returned leaf files for every unordered pair of enrollments with byte-identical DER requests. Keep each receipt and request in its original location. Score the change in receipt-derived labels and check whether available native serials would reveal each exchange. This deliberately breaks the recorded manifests. It tests the evidence supplied by a signed request in isolation, not the ability to alter the archived data undetected. Report pairs separately from uses and flag exchanges involving no successful authentication.
+
+## Original capture windows
+
+After inspecting window and export counts, add a separate extraction that reads only original event XML and the same trial's original CA export, if present. Deduplicate the transfer copies by XML digest within each cohort and require all copies to have equal export digests. Keep windows with no successful use. Compare native issuance serial alone, export serial alone, both and neither. Only database rows with a request in the window can enrich an issuance. Keep the ticket serial, withhold the ticket fingerprint, never read a supplementary export and score from the separate receipt reconstruction. This measures recoverability from a completed capture window. It is not an online latency or open-inventory experiment.

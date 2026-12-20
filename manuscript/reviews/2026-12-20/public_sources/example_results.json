@@ -1,0 +1,97 @@
+{
+  "fingerprint_only": {
+    "21": {
+      "fingerprint_decisions": {
+        "guarded_sql": "match",
+        "reference": "match",
+        "strong_sql": "match"
+      },
+      "serial_check": "match"
+    },
+    "23": {
+      "fingerprint_decisions": {
+        "guarded_sql": "exclude",
+        "reference": "exclude",
+        "strong_sql": "exclude"
+      },
+      "serial_check": "exclude"
+    }
+  },
+  "receipt_to_issuance": {
+    "issues_without_receipt": 1,
+    "latest_nonfuture": {
+      "ambiguous": 0,
+      "candidate_pairs": 6,
+      "correct": 5,
+      "queries": 6,
+      "retained": 5,
+      "unmatched": 0,
+      "wrong": 1
+    },
+    "latest_nonfuture_wrong_lags_ns": [
+      91237800
+    ],
+    "receipts_without_issue": 1,
+    "requester": {
+      "ambiguous": 6,
+      "candidate_pairs": 36,
+      "correct": 0,
+      "queries": 6,
+      "retained": 5,
+      "unmatched": 0,
+      "wrong": 0
+    },
+    "requester_nonfuture": {
+      "ambiguous": 5,
+      "candidate_pairs": 21,
+      "correct": 0,
+      "queries": 6,
+      "retained": 5,
+      "unmatched": 0,
+      "wrong": 1
+    },
+    "shared_keys": 5
+  },
+  "relative_clock_seconds": {
+    "0": {
+      "all": {
+        "definitely_prior": 5,
+        "possibly_prior": 5
+      },
+      "matching_account": {
+        "definitely_prior": 4,
+        "possibly_prior": 4
+      }
+    },
+    "300": {
+      "all": {
+        "definitely_prior": 4,
+        "possibly_prior": 5
+      },
+      "matching_account": {
+        "definitely_prior": 3,
+        "possibly_prior": 4
+      }
+    },
+    "60": {
+      "all": {
+        "definitely_prior": 4,
+        "possibly_prior": 5
+      },
+      "matching_account": {
+        "definitely_prior": 3,
+        "possibly_prior": 4
+      }
+    },
+    "600": {
+      "all": {
+        "definitely_prior": 4,
+        "possibly_prior": 6
+      },
+      "matching_account": {
+        "definitely_prior": 3,
+        "possibly_prior": 5
+      }
+    }
+  }
+}

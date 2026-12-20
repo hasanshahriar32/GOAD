@@ -14,6 +14,10 @@ TARGETS = (4768, 4886, 4887)
 def summarize(lines):
     fields, status, shapes = Counter(), Counter(), Counter()
     grouped, sources = Counter(), defaultdict(set)
+    # Count distinct field vectors within the released domain, account and time.
+    # Preserve missing keys separately from present keys with a null value.
+    vectors = set()
+    reduced = Counter()
     counts = Counter(dict.fromkeys(("records", "4768", "4886", "4887", "success_with_grouping_fields"), 0))
     for raw in lines:
         counts["records"] += 1
@@ -38,6 +42,11 @@ def summarize(lines):
         counts["success_with_grouping_fields"] += 1
         key = (row["DomainName"], row["UserName"], row["Time"])
         grouped[key] += 1
+        vector = (key, tuple(sorted((k, v) for k, v in row.items()
+                                   if k not in ("DomainName", "UserName", "Time"))))
+        if vector not in vectors:
+            vectors.add(vector)
+            reduced[key] += 1
         if row.get("Source"):
             sources[key].add(row["Source"])
     counts["distinct_domain_user_seconds"] = len(grouped)
@@ -45,7 +54,16 @@ def summarize(lines):
     counts["records_in_multiple_record_groups"] = sum(n for n in grouped.values() if n > 1)
     counts["multiple_source_groups"] = sum(len(s) > 1 for s in sources.values())
     counts["records_in_multiple_source_groups"] = sum(grouped[k] for k, s in sources.items() if len(s) > 1)
-    return dict(counts=counts, fields_4768=fields, status_4768=status, schemas_4768=shapes,
+    check = {
+        "distinct_released_vectors": len(vectors),
+        "rows_collapsed": sum(grouped.values()) - len(vectors),
+        "multiple_vector_groups": sum(n > 1 for n in reduced.values()),
+        "vectors_in_multiple_vector_groups": sum(n for n in reduced.values() if n > 1),
+        "original_rows_in_multiple_vector_groups": sum(grouped[k] for k, n in reduced.items() if n > 1),
+        "repeated_groups_with_one_vector": sum(grouped[k] > 1 and n == 1 for k, n in reduced.items()),
+    }
+    return dict(counts=counts, projection_sensitivity=check,
+                fields_4768=fields, status_4768=status, schemas_4768=shapes,
                 certificate_field_presence_4768={k: fields[k] for k in FIELDS})
 
 

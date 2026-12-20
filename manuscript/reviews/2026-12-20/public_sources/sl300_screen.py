@@ -78,13 +78,11 @@ def summarize(lines):
     return dict(counts=counts, field_keys_4768=present_keys, status_and_preauth=frequency)
 
 
-def one_member(task):
-    folder, name, member = task
+def read_member(folder, name, member, info, processor):
     archive = ARCHIVES[name]
     tail = (folder / (name+".tail")).read_bytes()
     if sha256(tail).hexdigest() != archive["tail_sha256"]:
         raise ValueError("Archive directory changed")
-    info = archive["members"][member]
     part = (folder / part_name(member)).read_bytes()
     if len(part) != info["compressed"]+1024 or sha256(part).hexdigest() != info["range_sha256"]:
         raise ValueError("Invalid log range")
@@ -106,8 +104,16 @@ def one_member(task):
                     for raw in stream:
                         h.update(raw)
                         yield raw
-                result = summarize(lines())
-    return member, dict(result, uncompressed_sha256=h.hexdigest())
+                result = processor(lines())
+                if stream.read(1):
+                    raise ValueError("Member was not fully consumed")
+    return result, h.hexdigest()
+
+
+def one_member(task):
+    folder, name, member = task
+    result, digest = read_member(folder, name, member, ARCHIVES[name]["members"][member], summarize)
+    return member, dict(result, uncompressed_sha256=digest)
 
 
 def run(folder, workers):

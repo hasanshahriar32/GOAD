@@ -51,6 +51,12 @@ def plan():
             # Include enough bytes for the ZIP local header. Only the declared log is decoded.
             yield part_name(member), url, size, info["offset"], info["compressed"]+1024, info["range_sha256"]
 
+    for member, info in json.loads((HERE/"sl300_pairs.json").read_bytes()).items():
+        archive = info["archive"]
+        url = f"https://zenodo.org/records/17659656/files/{archive}?download=1"
+        yield (part_name(member), url, ARCHIVES[archive]["size"], info["offset"],
+               info["compressed"]+1024, info["range_sha256"])
+
 
 def fetch(folder, task):
     key, url, total, start, length, digest = task

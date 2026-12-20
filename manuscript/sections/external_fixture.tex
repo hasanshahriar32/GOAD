@@ -1,8 +1,8 @@
-\paragraph{What the public records can establish}
-Table~\ref{tab:public_scope} separates ticket volume from observable certificate use. We screened all 55,609,151 Windows records on day 1 of the 2017 Los Alamos National Laboratory (LANL) release by Turcotte, Kent and Hash~\cite{lanlMirror2026}. None of the 696,025 ticket records exposes the preauthentication type, issuer, serial or fingerprint. The number of certificate sign-ins is therefore unknown. Kent's separate 2015 LANL release contains 749 activity labels. Each records a time, a user and two computers. None identifies the certificate presented or the request that produced it.
+\paragraph{Coverage of the public logs}
+We screened the 55,609,151 Windows records from day 1 of the 2017 Los Alamos National Laboratory (LANL) release by Turcotte, Kent and Hash~\cite{lanlMirror2026}. All 696,025 ticket records omit the preauthentication type, issuer, serial and fingerprint (Table~\ref{tab:public_scope}). The number of certificate sign-ins is unknown. In Kent's separate 2015 release we checked the 749 activity labels and the first 16,687 complete authentication rows. The labels identify a time, a user and two computers. They give no certificate or request identifier.
 
 \begin{table}[tbp]\centering
-\caption{Windows records by source. The second and fourth columns count ticket and issuance events. Cert. counts successful tickets with preauthentication type 15, 16 or 17. A dash indicates that the release omits the field.}
+\caption{Windows records by source. Events 4768 and 4887 denote tickets and issuances. Cert. counts successful tickets with preauthentication type 15, 16 or 17. A dash indicates that the field is unavailable. Each SL300 ticket is counted once.}
 \label{tab:public_scope}\evidencetable
 \begin{tabularx}{\linewidth}{@{}Yrrr@{}}\toprule
 Source & 4768 & Cert. & 4887\\\midrule
@@ -13,10 +13,37 @@ GOAD laboratory & 1,436 & 66 & 72\\\bottomrule
 \end{tabularx}
 \end{table}
 
-We also screened 48 Windows logs across all eight published variants of the AInception SL300 simulation~\cite{ainception2025}. We included the domain controller and two certificate servers in both periods, excluding duplicate labelled copies. All 58,257 tickets were successful and reported type 2. Neither collection contained event 4887 in the records examined.
+We screened 48 Windows logs from the domain controller and two certificate servers in both periods of all eight published AInception SL300 simulations~\cite{ainception2025}. Each of the 58,257 tickets reported success and preauthentication type 2. Neither these streams nor LANL day 1 contained event 4887.
 
-We grouped successful tickets by domain, account and reported second. In LANL, 269,122 tickets (38.7\%) shared all three values with at least one other record. In SL300, 31,209 (53.6\%) did so within the same server, period and variant. These counts include possible retries. They measure ambiguity among ticket records. They cannot estimate the error rate of linking a certificate to its issuance.
+In LANL, 269,122 of 696,025 tickets (38.7\%) shared their domain, account and reported second with another record. In 76,800 of the 78,587 repeated groups, every released field was identical. Counting each distinct row once left 3,622 of 507,325 rows (0.71\%) in groups with more than one row. Both counts describe the release. Without a source record identifier we cannot distinguish repeated reporting from separate events that look identical.
 
-The Splunk exercise supplies six receipts, six issuances and one successful certificate sign-in~\cite{splunkFixture}. The issuance events give request numbers and subject key identifiers. The KDC gives the issuer, serial and fingerprint. On identity alone, both guards kept all six issuances and strong SQL returned none. Five issuances preceded the use by printed UTC time. Five contained a requested user principal name matching the complete target account after trimming and case folding. Four satisfied both tests. These filters illustrate ambiguity. The log supplies neither a clock-error bound nor an independent label for the true issuance.
+\paragraph{Matching two copies of a ticket}
+AInception also distributes labelled copies of the 16 domain-controller streams. Within each stream we matched each original ticket to its labelled copy by domain and account, varying time resolution, source address and port. We selected only unique matches. The host and Security record number served as the scoring key. Neither file order nor activity labels entered the join.
 
-The CrowdStrike report provides one issued-certificate entry for request 10 and two successful KDC authentications using the same issuer~\cite{crowdstrike2023forensics}. We took the issuance from the list and used the full database row for enrichment (Figs.~4, 5 and 10). The issuer and serial identify request 10 for the first authentication (Fig.~21) and rule it out for the second (Fig.~23). We held out the fingerprints, which corroborated both decisions. With the CA serial withheld, the guard deferred twice and per-use elimination picked request 10 twice. The second selection joins records for different certificates. The parent for that use remains unknown. The report illustrates event 4887 for requests 12 and 21. Evidence for request 10 comes from the CA database.
+Two parsers rejected the same count of labelled lines in each stream, 426,670 of 2,824,848 in total, under strict UTF-8 JSON decoding. We required consistent Security event codes, a successful type-2 ticket, a millisecond UTC timestamp and a usable key. Of 48,848 eligible copies, 48,817 shared an original key. We measured agreement with the published key, which may itself contain errors.
+
+\begin{table}[tbp]\centering
+\caption{Matching original SL300 tickets to labelled copies. Each row uses the same 58,257 queries. Agree and differ compare the sole candidate with the withheld record key. Tied means multiple candidates and empty means none.}
+\label{tab:ticket_copy}\evidencetable
+\begin{tabularx}{\linewidth}{@{}Yrrrr@{}}\toprule
+Time and fields & Agree & Differ & Tied & Empty\\\midrule
+Second & 24,339 & 1,774 & 24,443 & 7,701\\
+Second, IP & 25,003 & 1,768 & 23,779 & 7,707\\
+Second, IP, port & 48,769 & 8 & 0 & 9,480\\
+Millisecond & 48,770 & 11 & 0 & 9,476\\
+Millisecond, IP & 48,770 & 11 & 0 & 9,476\\
+Millisecond, IP, port & 48,769 & 8 & 0 & 9,480\\\bottomrule
+\end{tabularx}
+\end{table}
+
+Table~\ref{tab:ticket_copy} shows why a unique match can mislead. The labelled pool lacked a matching key for 1,768 of the 1,774 disagreements at second resolution and all 11 at millisecond resolution. Disagreements were confined to the four benign-period streams with decoding failures. In the other 12 streams all 33,957 keys agreed at millisecond resolution. Against the intact original pool, 31,209 queries tied at second resolution and none at millisecond resolution. These comparisons measure ticket identity only.
+
+\paragraph{When a nearby request is the wrong one}
+Splunk's exercise contains six receipts (4886) and six issuances (4887)~\cite{splunkFixture}. All named one requester. With request numbers hidden, the requester matched all 36 pairs. Requiring receipt at or before issuance left 21 pairs. We selected the latest such receipt for each issuance and checked the CA host and request number.
+
+Five choices agreed. The sixth joined issuance 2 to receipt 1, recorded just 91~ms earlier. The release contains no receipt for request 2 and no issuance for request 1. Equal counts concealed a missing counterpart.
+
+The same log contains one successful certificate sign-in. The CA gives request numbers and subject key identifiers, while the KDC gives the issuer, serial and fingerprint. Both guards retained six issuances on identity alone. Strong SQL returned none. Five issuances contained a requested user principal name matching the full target account after trimming and case folding. Four of those preceded the sign-in by printed UTC time. Allowing the clocks to differ by up to ten minutes left three certainly earlier and all five possibly earlier. The bound is a sensitivity setting. The log supplies neither a measured clock bound nor a verified parent for the sign-in.
+
+\paragraph{Testing the certificate association in both directions}
+CrowdStrike documents one issued certificate under request 10 and two successful sign-ins at the same issuer~\cite{crowdstrike2023forensics}. We used the CA list and database row (Figs.~4, 5 and 10). The illustrated 4887 events concern other requests. With fingerprints held out, issuer and serial linked request 10 to the first sign-in (Fig.~21) and excluded it for the second (Fig.~23). Reversing the test, all three methods reached the same decisions from fingerprints with serials held out. These are two checks on the same pair of sign-ins. With neither identifier available on the CA side, the guard deferred twice and per-use elimination chose request 10 twice. The second choice was wrong. The actual parent of that use remains unknown.

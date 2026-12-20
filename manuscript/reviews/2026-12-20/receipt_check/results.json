@@ -1,0 +1,388 @@
+{
+  "collection": {
+    "by_arm": {
+      "p01_idle": {
+        "seen_in_polls": 0,
+        "seen_in_verification": 8,
+        "uses": 8
+      },
+      "p01_polling": {
+        "seen_in_polls": 7,
+        "seen_in_verification": 8,
+        "uses": 8
+      },
+      "p02_idle": {
+        "seen_in_polls": 0,
+        "seen_in_verification": 8,
+        "uses": 8
+      },
+      "p02_polling": {
+        "seen_in_polls": 7,
+        "seen_in_verification": 8,
+        "uses": 8
+      },
+      "p03_idle": {
+        "seen_in_polls": 0,
+        "seen_in_verification": 8,
+        "uses": 8
+      },
+      "p03_polling": {
+        "seen_in_polls": 7,
+        "seen_in_verification": 8,
+        "uses": 8
+      }
+    },
+    "conditions": {
+      "export_without_issuance": {
+        "guarded_sql": {
+          "correct": 0,
+          "deferred": 48,
+          "wrong": 0
+        },
+        "reference": {
+          "correct": 0,
+          "deferred": 48,
+          "wrong": 0
+        },
+        "strong_sql": {
+          "correct": 0,
+          "deferred": 48,
+          "wrong": 0
+        }
+      },
+      "native_seed": {
+        "guarded_sql": {
+          "correct": 48,
+          "deferred": 0,
+          "wrong": 0
+        },
+        "reference": {
+          "correct": 48,
+          "deferred": 0,
+          "wrong": 0
+        },
+        "strong_sql": {
+          "correct": 48,
+          "deferred": 0,
+          "wrong": 0
+        }
+      },
+      "seed_and_export": {
+        "guarded_sql": {
+          "correct": 48,
+          "deferred": 0,
+          "wrong": 0
+        },
+        "reference": {
+          "correct": 48,
+          "deferred": 0,
+          "wrong": 0
+        },
+        "strong_sql": {
+          "correct": 48,
+          "deferred": 0,
+          "wrong": 0
+        }
+      }
+    },
+    "distinct_certificates": 1,
+    "inventory_rows": 27,
+    "poll_exports": 33,
+    "seed_uses_excluded": 2
+  },
+  "hidden_reuse": {
+    "counts": {
+      "repeat_histories": 72,
+      "same_inputs": 72,
+      "unique_assignments": 24,
+      "visible_inputs": 24
+    },
+    "scores": {
+      "clean": {
+        "assumed_joint": {
+          "correct": 96,
+          "deferred": 0,
+          "wrong": 0
+        },
+        "guarded_sql": {
+          "correct": 72,
+          "deferred": 24,
+          "wrong": 0
+        },
+        "reference": {
+          "correct": 72,
+          "deferred": 24,
+          "wrong": 0
+        },
+        "reviewed_joint": {
+          "correct": 0,
+          "deferred": 96,
+          "wrong": 0
+        },
+        "strong_sql": {
+          "correct": 72,
+          "deferred": 24,
+          "wrong": 0
+        }
+      },
+      "repeat": {
+        "assumed_joint": {
+          "correct": 216,
+          "deferred": 0,
+          "wrong": 72
+        },
+        "guarded_sql": {
+          "correct": 216,
+          "deferred": 72,
+          "wrong": 0
+        },
+        "reference": {
+          "correct": 216,
+          "deferred": 72,
+          "wrong": 0
+        },
+        "reviewed_joint": {
+          "correct": 0,
+          "deferred": 288,
+          "wrong": 0
+        },
+        "strong_sql": {
+          "correct": 216,
+          "deferred": 72,
+          "wrong": 0
+        }
+      }
+    }
+  },
+  "primary": {
+    "counts": {
+      "csr_groups": 28,
+      "csr_sha1": 12,
+      "csr_sha256": 60,
+      "csr_shared": 60,
+      "issuances": 72,
+      "key_groups": 26,
+      "key_shared": 60,
+      "receipts": 72,
+      "request_audits": 72,
+      "successful_uses": 66,
+      "without_success": 6
+    },
+    "keys": {
+      "current_patch_sid_01": {
+        "csr": {
+          "distinct": 6,
+          "largest_group": 3,
+          "shared": 9
+        },
+        "key": {
+          "distinct": 6,
+          "largest_group": 3,
+          "shared": 9
+        }
+      },
+      "current_patch_upn_01": {
+        "csr": {
+          "distinct": 6,
+          "largest_group": 3,
+          "shared": 9
+        },
+        "key": {
+          "distinct": 6,
+          "largest_group": 3,
+          "shared": 9
+        }
+      },
+      "independent_2019_matrix_02": {
+        "csr": {
+          "distinct": 6,
+          "largest_group": 3,
+          "shared": 9
+        },
+        "key": {
+          "distinct": 6,
+          "largest_group": 3,
+          "shared": 9
+        }
+      },
+      "paired_policy_matrix_02": {
+        "csr": {
+          "distinct": 6,
+          "largest_group": 3,
+          "shared": 9
+        },
+        "key": {
+          "distinct": 6,
+          "largest_group": 3,
+          "shared": 9
+        }
+      },
+      "transfer_workload_01": {
+        "csr": {
+          "distinct": 4,
+          "largest_group": 6,
+          "shared": 24
+        },
+        "key": {
+          "distinct": 2,
+          "largest_group": 12,
+          "shared": 24
+        }
+      }
+    },
+    "previous_labels": {
+      "agree": 66,
+      "compared": 66,
+      "disagree": 0
+    },
+    "serial_only": {
+      "version_0": {
+        "guarded_sql": {
+          "correct": 0,
+          "deferred": 24,
+          "wrong": 0
+        },
+        "reference": {
+          "correct": 0,
+          "deferred": 24,
+          "wrong": 0
+        },
+        "strong_sql": {
+          "correct": 0,
+          "deferred": 24,
+          "wrong": 0
+        }
+      },
+      "version_1": {
+        "guarded_sql": {
+          "correct": 42,
+          "deferred": 0,
+          "wrong": 0
+        },
+        "reference": {
+          "correct": 42,
+          "deferred": 0,
+          "wrong": 0
+        },
+        "strong_sql": {
+          "correct": 42,
+          "deferred": 0,
+          "wrong": 0
+        }
+      }
+    }
+  },
+  "same_request_swaps": {
+    "version_0": {
+      "changed_2_labels": 18,
+      "detected_by_serial": 0,
+      "pairs": 18
+    },
+    "version_1": {
+      "changed_1_labels": 6,
+      "changed_2_labels": 72,
+      "detected_by_serial": 78,
+      "pairs": 78
+    }
+  },
+  "windows": {
+    "conditions": {
+      "both_available": {
+        "guarded_sql": {
+          "correct": 66,
+          "deferred": 0,
+          "wrong": 0
+        },
+        "reference": {
+          "correct": 66,
+          "deferred": 0,
+          "wrong": 0
+        },
+        "strong_sql": {
+          "correct": 66,
+          "deferred": 0,
+          "wrong": 0
+        }
+      },
+      "export_only": {
+        "guarded_sql": {
+          "correct": 48,
+          "deferred": 18,
+          "wrong": 0
+        },
+        "reference": {
+          "correct": 48,
+          "deferred": 18,
+          "wrong": 0
+        },
+        "strong_sql": {
+          "correct": 48,
+          "deferred": 18,
+          "wrong": 0
+        }
+      },
+      "native_only": {
+        "guarded_sql": {
+          "correct": 42,
+          "deferred": 24,
+          "wrong": 0
+        },
+        "reference": {
+          "correct": 42,
+          "deferred": 24,
+          "wrong": 0
+        },
+        "strong_sql": {
+          "correct": 42,
+          "deferred": 24,
+          "wrong": 0
+        }
+      },
+      "neither": {
+        "guarded_sql": {
+          "correct": 0,
+          "deferred": 66,
+          "wrong": 0
+        },
+        "reference": {
+          "correct": 0,
+          "deferred": 66,
+          "wrong": 0
+        },
+        "strong_sql": {
+          "correct": 0,
+          "deferred": 66,
+          "wrong": 0
+        }
+      }
+    },
+    "counts": {
+      "issuances": 72,
+      "no_export_windows": 18,
+      "uses": 66,
+      "uses_without_export": 18,
+      "windows": 54,
+      "windows_without_success": 6
+    },
+    "overlap": {
+      "guarded_sql": {
+        "both": 24,
+        "event_only": 18,
+        "export_only": 24,
+        "neither": 0
+      },
+      "reference": {
+        "both": 24,
+        "event_only": 18,
+        "export_only": 24,
+        "neither": 0
+      },
+      "strong_sql": {
+        "both": 24,
+        "event_only": 18,
+        "export_only": 24,
+        "neither": 0
+      }
+    }
+  }
+}

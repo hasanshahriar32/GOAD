@@ -18,11 +18,66 @@ The public sources answer three different questions. The enterprise releases sho
 | Splunk Security XML | Six 4886, six 4887 with no native serial and one successful type-16 ticket. Five requests match the full account, five precede use by printed time and four satisfy both. | Both guards retain six on identity alone. Strong SQL selects none. The time-aware reference retains five using exact clocks. The correct parent is unknown. |
 | CrowdStrike, selected report figures | For the one issued entry shown, the first authentication matches request 10 and the second excludes it. Withheld fingerprints corroborate both decisions. | Illustrative evidence. The parent of the second use remains unknown. Request 10 comes from the issued list and database, not either illustrated 4887. |
 
-The [LANL 2017 counts](lanl_result.json) cover the first chronological day only. Days 2–90 and network flow files were outside this screen. Account and time refer to exact released domain, user and second values. We found 505,490 groups. Of those, 78,587 contained multiple records and 1,376 contained multiple distinct nonempty reported sources. In total 269,122 of 696,025 tickets (38.7%) belonged to a nonsingleton group. An independent second count sorted the targeted records by the grouping fields and reproduced these totals. The [2015 label check](lanl_labels.json) uses a different release and denominator.
+The [LANL 2017 counts](lanl_result.json) cover the first chronological day only. Days 2–90 and network flow files were outside this screen. Account and time refer to exact released domain, user and second values. We found 505,490 groups. Of those, 78,587 contained multiple records and 1,376 contained multiple distinct nonempty reported sources. In total 269,122 of 696,025 tickets (38.7%) belonged to a nonsingleton group. An independent second count sorted the targeted records by the grouping fields and reproduced these totals. A second sensitivity check collapsed rows identical across every published field, including reporting host and the presence or absence of Source. Of the 78,587 nonsingleton groups, 76,800 held a single distinct row. After 188,700 repeated rows were collapsed, 1,787 groups still had multiple distinct rows. They contained 3,622 of 507,325 distinct rows (0.71%). The two denominators answer different questions. No Windows record number was available to distinguish repeated reporting from separate identical-looking events. The [2015 label check](lanl_labels.json) uses a different release and denominator.
 
-The [SL300 counts](sl300_result.json) cover variants 2, 4, 5, 6, 7, 8, 9 and 10, each with two periods and three hosts (dc, ca, rootca). We used the original Windows ECS streams. The parallel labelled directories were excluded to avoid counting a second representation of the same logs. All 58,257 ticket records were on domain controllers, with 49,422 in the benign periods and 8,835 on exercise days. No targeted host and record number repeated within a stream. Of 42,620 domain, user and UTC-second groups formed separately within each stream, 15,572 contained multiple tickets. They account for 31,209 records (53.6%). Both studies count records, which may include retries or repeated reporting. Neither percentage measures false links, distinct people, unique sign-ins or certificate prevalence. The scopes differ, so the difference between percentages has no causal interpretation.
+The [SL300 counts](sl300_result.json) cover variants 2, 4, 5, 6, 7, 8, 9 and 10, each with two periods and three hosts (dc, ca, rootca). We used the original Windows ECS streams. We excluded the parallel labelled directories from the census. A separate test below uses all 16 labelled domain-controller streams for matching. All 58,257 ticket records were on domain controllers, with 49,422 in the benign periods and 8,835 on exercise days. No targeted host and record number repeated within a stream. Of 42,620 domain, user and UTC-second groups formed separately within each stream, 15,572 contained multiple tickets. They account for 31,209 records (53.6%). Both studies count records, which may include retries or repeated reporting. Neither percentage measures false links, distinct people, unique sign-ins or certificate prevalence. The scopes differ, so the difference between percentages has no causal interpretation.
 
 The [account comparison](../check_public_candidates.py) uses the full requested UPN after trimming and case folding, preserving any domain. The time check is strict and assumes exact printed UTC. Neither establishes the physical parent. This diagnostic is separate from running a vendor alert. For the [published pair](../../2026-11-30/external_case/README.md), the script checks the report digest and replays a manually transcribed example. It does not infer a new label from the report's illustrations. The [Microsoft 4768 examples](https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-4768) provided a separate parser check. The current type-2 example was excluded and the previous type-15 example had a complete triple. Documentation examples are outside the counts.
+
+## Follow-up tests using public records
+
+The [design and changes](PUBLIC_TEST_DESIGN.md) record the retrospective design and changes prompted by the records. The [exercise results](example_results.json) are recomputed from an [anonymous timing projection](exercise.json) of the public log and the published case transcription. The raw XML check re-extracts the projection. Timestamps are represented as integer nanoseconds from the sign-in. No absolute time, host, account or original request ID enters the distributed timing file.
+
+### Matching released copies of a ticket
+
+The follow-up uses every original domain-controller stream and its labelled copy in the same SL300 variant and period. The 58,257 original queries are fixed across all six rules. A copy is a second representation of an event. It adds no new authentication. Neither the activity annotation nor the host and record number determines which of the candidates to select. The latter two fields form the withheld comparison key inside each stream, restricted to the Security channel. File order never selects a record. The first 48-stream census remains unchanged.
+
+**Coverage.** Python and a second implementation using Node.js agreed on total lines, lines rejected under strict UTF-8 JSON decoding and decodable Windows 4768 counts in each of the 16 labelled streams. Across 2,824,848 lines, the decoders rejected 426,670 in four benign-period streams. These are all kinds of log lines. They cannot be counted as missing tickets. A preliminary decoder with replacement characters accepted 81 additional lines. Both strict decoders explicitly test decoding errors and do not repair malformed records. We retained the published bytes and verified their ZIP CRCs and SHA-256 digests.
+
+Of 49,349 decoded rows carrying Windows event ID 4768, 52 failed the Security channel check, 356 lacked a matching normalized code, 52 failed the status or type check, 40 failed the timestamp format check and one lacked a usable record key. Each exclusion is counted at the first failed test. No remaining key repeated within a stream. We retained 48,848 copies. There were 48,817 keys on both sides, 9,440 original-only keys and 31 copy-only keys. Of the shared keys, 48 differed in at least one of the fields in the six matching rules. Only 36,018 shared keys occupied the same line position. Matching by row number would therefore give a misleading answer. We cannot attribute a particular missing event to a particular malformed line.
+
+| Domain and account plus | Same key | Different key | Tie | No candidate | Different key with no eligible counterpart |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Second | 24,339 | 1,774 | 24,443 | 7,701 | 1,768 |
+| Second and IP | 25,003 | 1,768 | 23,779 | 7,707 | 1,762 |
+| Second, IP and port | 48,769 | 8 | 0 | 9,480 | 8 |
+| Millisecond | 48,770 | 11 | 0 | 9,476 | 11 |
+| Millisecond and IP | 48,770 | 11 | 0 | 9,476 | 11 |
+| Millisecond, IP and port | 48,769 | 8 | 0 | 9,480 | 8 |
+
+Seconds are truncated from the reported UTC timestamp. Exact source address and port are additional keys only when requested. All query records had their required fields. In the labelled pool, 11 eligible copies lacked a usable address and 13 lacked the address or port. A tie means more than one candidate and yields no selection. The first four outcome columns sum to 58,257 for each rule. The final column is a subset of the different-key column. "Correct" and "wrong" in [the result file](ticket_results.json) refer only to agreement with the published key. These measures depend on whether that key survived intact. They cannot score the certificate used.
+
+| Stream group | Original queries | Different keys at one second | Different keys at one millisecond | No millisecond match |
+| --- | ---: | ---: | ---: | ---: |
+| 12 streams without decoding failures | 33,957 | 0 | 0 | 0 |
+| 4 streams with decoding failures | 24,300 | 1,774 | 11 | 9,476 |
+
+The four streams were the benign periods of variants 7, 8, 9 and 10. Their respective second-level disagreement counts were 482, 434, 419 and 439. Their millisecond counts were 7, 1, 1 and 2. This grouping follows inspection of the files. The streams share scenario design and were neither randomly sampled nor assigned to corruption. No causal comparison or deployment-wide significance test follows.
+
+**What the controls show.** Using the intact roster as its own lookup pool, the second-level rule had 27,048 unique agreements and 31,209 ties. All 58,257 keys agreed at millisecond resolution. Against the released copies, all 11 millisecond disagreements lacked a same-key counterpart in the eligible pool. The extra address and port reduced disagreements by three, lost one agreement and increased empty results by four. Thus the ability to reject a match and the cost of failing to match must be reported together. The experiment establishes an observable failure mode for matching records across copies. It leaves production certificate linkage unmeasured.
+
+### Distinguishing a receipt from an issuance
+
+The Splunk file has six receipts and six issuances, all with the same requester on one CA host. Only five host and request keys occur in both sets. We hid the keys until each candidate set was fixed, then scored membership and unique choices. All six issuances remain in the denominator. A mismatch means the two published events refer to different request numbers.
+
+| Information used | Candidate pairs | Agreed | Disagreed | Tied |
+| --- | ---: | ---: | ---: | ---: |
+| Requester | 36 | 0 | 0 | 6 |
+| Same requester, receipt no later than issuance | 21 | 0 | 1 | 5 |
+| Latest such receipt if unique | 6 | 5 | 1 | 0 |
+
+For issuance 2 the latest preceding receipt was for request 1, just 91.2378 milliseconds earlier. No receipt for request 2 was visible. The test checks ID consistency in the release. There is no evidence about where or why the receipt is missing. Scoring only the five matched keys would remove precisely the failure of the nearest-time rule. An independent SQLite ranking by time reproduced all five agreements and the one mismatch.
+
+For the separate issuance-to-use question, the target account matched five requested names. For each relative error bound we allowed the printed CA minus KDC time to vary in either direction by that amount. A record is certainly earlier if the upper endpoint is strictly negative and possibly earlier if the lower endpoint is strictly negative. These are sensitivity settings, without a measured clock guarantee.
+
+| Bound in seconds | All, certainly / possibly earlier | Matching account, certainly / possibly earlier |
+| ---: | ---: | ---: |
+| 0 | 5 / 5 | 4 / 4 |
+| 60 | 4 / 5 | 3 / 4 |
+| 300 | 4 / 5 | 3 / 4 |
+| 600 | 4 / 6 | 3 / 5 |
+
+Neither the 91 ms mismatch nor the clock analysis identifies the certificate used. For the separate CrowdStrike example we reversed the withheld identifier. With serials hidden, fingerprints yielded one match and one exclusion for the reference and both SQL methods. With fingerprints hidden the serials supported the same decisions. Both identifiers describe the same certificate. There are only two comparisons, and the second has no independently established alternative parent.
 
 ## Same-certificate comparison
 
@@ -56,17 +111,20 @@ python3 -B manuscript/reviews/2026-12-01/verify_replay.py
 python3 -B -m unittest discover -s "$D" -v
 ~~~
 
-For a fresh public-data run, use a private empty cache outside the checkout. The fetcher uses curl over HTTPS. Allow about 0.8 GB of downloaded files and a filesystem supporting sparse temporary files for ZIP64 member access. Only the necessary byte ranges of the SL300 archives are retrieved. The [manifest](sl300_files.json) records the published archive metadata, range hashes, offsets, lengths and CRCs. Complete Zenodo ZIPs were not downloaded or hashed. Each selected stream is read to EOF for a CRC check and an uncompressed SHA-256 digest. The results include those digests. The example replays import the project's cryptography dependency. Use a Python environment with that package installed for the cache audit and the original evidence check.
+For a fresh public-data run, use a private empty cache outside the checkout. The fetcher uses curl over HTTPS. Allow about 1.1 GB of downloaded files and a filesystem supporting sparse temporary files for ZIP64 member access. Only the necessary byte ranges of the SL300 archives are retrieved. The [original manifest](sl300_files.json) and [labelled member list](sl300_pairs.json) record the published archive metadata, range hashes, offsets, lengths and CRCs. Complete Zenodo ZIPs were not downloaded or hashed. Each selected stream is read to EOF for a CRC check and an uncompressed SHA-256 digest. The results include those digests. The example replays import the project's cryptography dependency. Use a Python environment with that package installed for the cache audit and the original evidence check.
 
 ~~~sh
 set -eo pipefail
 D=manuscript/reviews/2026-12-20/public_sources
 CACHE=$(mktemp -d)
 python3 -B "$D/fetch_sources.py" "$CACHE"
-python3 -B "$D/audit_public.py" --cache "$CACHE"
-python3 -B "$D/lanl_labels.py" "$CACHE" | cmp "$D/lanl_labels.json" -
-python3 -B "$D/lanl_day.py" "$CACHE/wls_day-01.bz2" | cmp "$D/lanl_result.json" -
-python3 -B "$D/sl300_screen.py" "$CACHE" --workers 4 | cmp "$D/sl300_result.json" -
+python3 -B "$D/audit_public.py" --cache "$CACHE" --recompute --workers 4
+~~~
+
+Omit --recompute for an input digest check, aggregate reconciliation and small example replays. The full option decompresses the Windows day, the 48 original streams and the 16 pairs and checks each result against the shipped JSON. A separate optional parser comparison uses Node.js and Python on the 16 labelled streams.
+
+~~~sh
+python3 -B "$D/check_label_parser.py" "$CACHE"
 ~~~
 
 The following optional commands require the original local laboratory captures and selected evidence. Those inputs are excluded from the replay ZIP. Use the same cache for the Splunk comparison.

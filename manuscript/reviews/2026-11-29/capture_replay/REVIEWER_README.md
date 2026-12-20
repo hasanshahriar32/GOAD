@@ -6,6 +6,8 @@ The original reduced replay compares three methods for linking an authentication
 
 When the event serial and one CA export row per batch are withheld, CertGraph and guarded SQL retain all 24 true issuances among the candidates and defer all 24 definite links. The strong SQL join resolves 18 correctly and defers six. With the full selected evidence, all three methods resolve all 24 links. The decision rows preserve the batch structure, alternative candidates and published scoring labels.
 
+The public follow-up tests treat three units separately. AInception tests whether a ticket record can be identified across released copies. Splunk supplies five shared request keys for six issuances and an unlabelled sign-in. The CrowdStrike report supports checking a specific certificate against two sign-ins. See the design, decoder rules and measured denominators in manuscript/reviews/2026-12-20/public_sources. The offline check uses the shipped summaries for large datasets. The --recompute option in that directory's README runs the large public inputs again.
+
 ## Reproduce the principal comparisons offline
 
 From the extracted supplement root, run the following with Python 3.10 or later.
@@ -106,3 +108,11 @@ The new check_joint.py test compares the field batch scorer to 192 saved laborat
 The separate collection_checks.json reports a source-versus-release projection check and a retrospective inventory search. Of 66 successful uses, 48 matched their own original CA export, six more matched another original trial export in the same cohort, and 12 had no match in that cohort's original exports. These are laboratory observations. A later snapshot supplied the 18 missing own-trial mappings for verification. The exports give no proof of initial analyst availability.
 
 Recomputing check_collection.py requires the GOAD repository with its original captures in thesis_research/data/lineage_live/2026-11-10 and its selected records in manuscript/release/2026-11-14/public_live. Pass the local copy of the pinned Splunk Security XML described in external_data_screen/SCREEN.md as its only argument. The data are not embedded in this supplement. The field packet is empty and may be tested offline without the original records.
+
+## Enrollment receipts, original windows and repeated use
+
+The [receipt checks](manuscript/reviews/2026-12-20/receipt_check/README.md) reconstruct the 66 successful request labels from scoped client and certificate codes. The one-command replay verifies the four conditions on 54 original capture windows, the separate one-certificate pilot, the same-request file exchanges and the indistinguishable repeat histories. Inspecting source records requires the original capture tree. For the additional regression tests run the following command.
+
+~~~sh
+python3 -B -m unittest discover -s manuscript/reviews/2026-12-20/receipt_check -q
+~~~

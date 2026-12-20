@@ -13,8 +13,8 @@ from thesis_research.src.lineage_constraints.engine import LineageEngine, Observ
 from thesis_research.src.lineage_constraints.sql_lineage import SQLiteLineage
 
 
-def score(records, gold):
-    """Evaluate independently, then compare against the held-out observed parent."""
+def predict(records):
+    """Return per-use decisions without receiving the answer key."""
     engine = LineageEngine()
     engine.records = {r.record_id: r for r in records}
     if len(engine.records) != len(records):
@@ -33,7 +33,12 @@ def score(records, gold):
             db.close()
     if decisions["reference"] != decisions["guarded_sql"]:
         raise ValueError("Guard implementations disagree")
-    for name, choices in decisions.items():
+    return decisions
+
+
+def score(records, gold):
+    """Evaluate independently, then compare against the held-out observed parent."""
+    for name, choices in predict(records).items():
         if choices.keys() != gold.keys():
             raise ValueError("Target roster changed")
         counts = Counter()
