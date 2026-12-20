@@ -13,7 +13,7 @@ A tool such as Certipy identifies risky configuration~\cite{lyak2021certipy}. Wh
 \subsection{Our Contributions}
 \begin{itemize}
 \item \textbf{Certificate lineage.} We state what certificate fields, time bounds and source assumptions justify an issuance-to-use link. A guarded SQL query reproduces the identity decisions on the evaluated projection, giving a second implementation of the evidence rules. We use directory changes separately to test whether the issuance overlapped an observed policy change.
-\item \textbf{Windows comparisons.} The study checks 72 certificate cases. On the 24 concurrent uses, we measure what each method can still identify when records are withheld. We count correct definite links, cases left unresolved and alternatives retained for review. The count of alternatives quantifies review-set size.
+\item \textbf{Windows comparisons.} The study checks 72 certificate cases. We compare two observed versions of the issuance event. For the 24 concurrent uses, we isolate the effect of discarding a recorded serial before withholding database rows. We count correct definite links, cases left unresolved and alternatives retained for review. The count of alternatives quantifies review-set size.
 \item \textbf{Sensitivity and cost.} The constructed histories vary export integrity and temporal uncertainty. We test which links require a closed batch, whether simple elimination suffices and how a wrong CA mapping propagates to an unidentified use. Retained-history runs measure the cost of recomputing decisions as observations accumulate. A loss sensitivity analysis shows which relative costs favor a conservative overlap decision.
 \end{itemize}
 

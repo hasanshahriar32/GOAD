@@ -78,3 +78,27 @@ class ScreenTest(unittest.TestCase):
                       "changed_nonempty_identifier", "forwarded_only_screen_successes", "status_or_preauth_changed",
                       "issuances_lost_request_id"):
             self.assertEqual(counts[field], 1)
+
+    def test_native_issuance_serial(self):
+        def issue(i, serial):
+            return event(i, EventID="4887", SerialNumber=serial, RequestId=str(i))
+        raw = self.data(*(issue(i, "0x00:ab") for i in range(4)))
+        view = self.data(issue(0, "ab"), issue(1, ""), issue(2, "cd"))
+        self.assertEqual(fs.summarize(*raw)["issuances_with_request_and_serial"], 4)
+        counts = fs.compare(raw[0], view[0])
+        self.assertEqual(counts["issuances_comparable_with_source_serial"], 3)
+        for key in ("issuances_lost_serial", "issuances_changed_serial", "issuances_absent_in_forwarded"):
+            self.assertEqual(counts[key], 1)
+
+    def test_legacy_header_is_unknown(self):
+        raw = self.data(event(1, EventID="4887", SerialNumber="ab"))
+        path = self.root/"legacy.csv"
+        with path.open("w", newline="") as f:
+            writer = csv.DictWriter(f, fs.COLUMNS[:-1])
+            writer.writeheader()
+            writer.writerow(event(1, EventID="4887"))
+        other = fs.read_files([path])
+        self.assertEqual(fs.summarize(*other)["issuances_serial_unobserved"], 1)
+        counts = fs.compare(raw[0], other[0])
+        self.assertEqual(counts["issuances_lost_serial"], 0)
+        self.assertEqual(counts["issuances_serial_unobserved_in_pair"], 1)

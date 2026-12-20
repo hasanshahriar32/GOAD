@@ -10,7 +10,7 @@ The focused article is the recommended research manuscript for Computers & Secur
 | Prepare the editor-facing materials | [Title page draft](title_page_draft.txt), [cover letter](cover_letter.txt), [highlights](highlights.txt) and [author declarations draft](declarations.txt) |
 | Consult the complete study | [Complete PDF](../main.pdf), [Word](../main.docx) and [LaTeX source](CertGraph_IEEE_Professor_Revision.zip) |
 
-The current bibliography uses publications from 2022 onward. The focused edition cites 11 journal articles among 16 references. The complete edition cites 21 among 33 and has one standalone conference citation. Both editions cite two journal supplement articles linked to conferences. Each source ZIP contains its own `main.tex` and build script. The manuscript PDFs are the LaTeX layout references. Word pagination varies by renderer. [Word previews](../docx/README.md)
+The current research bibliography uses publications from 2022 onward. The public data citation credits the original LANL releases from 2015 and 2017 and identifies the 2026 mirror. The focused edition cites 11 journal articles among 18 references. The complete edition cites 21 among 35 and has one standalone conference citation. Both editions cite two journal supplement articles linked to conferences. Each source ZIP contains its own `main.tex` and build script. The manuscript PDFs are the LaTeX layout references. Word pagination varies by renderer. [Word previews](../docx/README.md)
 
 Extract the reviewer supplement and run this command from its root with Python 3.10 or later.
 
@@ -18,7 +18,7 @@ Extract the reviewer supplement and run this command from its root with Python 3
 python3 manuscript/reviews/2026-12-01/verify_replay.py
 ```
 
-This checks the included decision records, masks and control totals offline. Regenerating the underlying certificate labels requires authorized access to the selected evidence. The supplement README gives that procedure. The [independent-site packet](CertGraph_Independent_Validation.zip) contains a local feasibility screen, blank forms and staged per-use and batch scorers. See the [field study plan](../reviews/2026-12-20/FIELD_STUDY_PLAN.md), [one-page partner invitation](../reviews/2026-12-20/PARTNER_BRIEF.pdf) and [collection audit](../reviews/2026-12-20/DATASET_SCREEN.md). No external study cases are enrolled. Keep the recruitment materials separate from the journal manuscript.
+This checks the included decision records, masks, native issuance serial comparison and aggregate source counts offline. The [public data reproduction guide](../reviews/2026-12-20/public_sources/README.md) explains the separate raw-data checks. Regenerating the underlying certificate labels requires authorized access to the selected evidence. The supplement README gives that procedure. The [independent-site packet](CertGraph_Independent_Validation.zip) contains a local feasibility screen, blank forms and staged per-use and batch scorers. See the [field study plan](../reviews/2026-12-20/FIELD_STUDY_PLAN.md), [one-page partner invitation](../reviews/2026-12-20/PARTNER_BRIEF.pdf) and [collection audit](../reviews/2026-12-20/DATASET_SCREEN.md). No external study cases are enrolled. Keep the recruitment materials separate from the journal manuscript.
 
 ## Journal-specific checks
 

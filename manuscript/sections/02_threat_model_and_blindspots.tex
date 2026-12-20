@@ -63,7 +63,7 @@ The selected issuance fields shown in Listing~\ref{lst:ca_event} are
 The certificate-bearing KDC record exposes
 \[\fitmath{\begin{gathered}\pi_{\mathrm{KDC}}=\{\mathrm{TargetUserName},\mathrm{PreAuthType},\\
 \mathrm{CertIssuerName},\mathrm{CertSerialNumber},\mathrm{CertThumbprint}\}.\end{gathered}}\]
-SKID and Disposition are not demonstrated in the selected issuance payload. Optional CA-database enrichment supplies the certificate identifiers used below. The important limitation is the lack of a shared certificate key in these captured fields, not the disjointness of arbitrarily selected field names.
+The listing is an excerpt. In the original XML, version-0 events lacked a serial, whereas version-1 events carried \texttt{SerialNumber} and a separate SAN field. The four-field projection above discards that distinction. We compare it with the recorded serial retained and use CA exports to test the effect of enrichment.
 
 \paragraph{Request content and the issuance audit}
 A subject alternative name (SAN) in a signed certificate request need not appear in the text of the issuance event. In one Server 2019 case we compared the signed request, the issued certificate and the matching audit records. Listing~\ref{lst:ca_event} shows the relevant fields from event 4887.

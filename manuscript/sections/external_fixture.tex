@@ -1,4 +1,22 @@
-\paragraph{Replay of an independent Windows log}
-The public Splunk Security log has six completed CA issuances, six receipt events and one successful certificate authentication~\cite{splunkFixture}. The CA events expose request numbers and subject key identifiers. The KDC event exposes the issuer, serial and fingerprint. We gave each method only the fields present in the log. Without temporal constraints, the two guarded methods kept all six candidates and strong SQL returned none. Treating the printed UTC times as exact let the time-aware reference exclude one issuance logged after the use. The benchmark supplies no cross-host clock-error bound or independently adjudicated parent. We can compare candidate sets and abstention on this fixture. We cannot score whether the five- or six-candidate set contains the true parent.
+\paragraph{What the public records can establish}
+Table~\ref{tab:public_scope} separates ticket volume from observable certificate use. We screened all 55,609,151 Windows records on day 1 of the 2017 Los Alamos National Laboratory (LANL) release by Turcotte, Kent and Hash~\cite{lanlMirror2026}. None of the 696,025 ticket records exposes the preauthentication type, issuer, serial or fingerprint. The number of certificate sign-ins is therefore unknown. Kent's separate 2015 LANL release contains 749 activity labels. Each records a time, a user and two computers. None identifies the certificate presented or the request that produced it.
+
+\begin{table}[tbp]\centering
+\caption{Windows records by source. The second and fourth columns count ticket and issuance events. Cert. counts successful tickets with preauthentication type 15, 16 or 17. A dash indicates that the release omits the field.}
+\label{tab:public_scope}\evidencetable
+\begin{tabularx}{\linewidth}{@{}Yrrr@{}}\toprule
+Source & 4768 & Cert. & 4887\\\midrule
+LANL, day 1 & 696,025 & --- & 0\\
+AInception, SL300 & 58,257 & 0 & 0\\
+Splunk exercise & 1 & 1 & 6\\
+GOAD laboratory & 1,436 & 66 & 72\\\bottomrule
+\end{tabularx}
+\end{table}
+
+We also screened 48 Windows logs across all eight published variants of the AInception SL300 simulation~\cite{ainception2025}. We included the domain controller and two certificate servers in both periods, excluding duplicate labelled copies. All 58,257 tickets were successful and reported type 2. Neither collection contained event 4887 in the records examined.
+
+We grouped successful tickets by domain, account and reported second. In LANL, 269,122 tickets (38.7\%) shared all three values with at least one other record. In SL300, 31,209 (53.6\%) did so within the same server, period and variant. These counts include possible retries. They measure ambiguity among ticket records. They cannot estimate the error rate of linking a certificate to its issuance.
+
+The Splunk exercise supplies six receipts, six issuances and one successful certificate sign-in~\cite{splunkFixture}. The issuance events give request numbers and subject key identifiers. The KDC gives the issuer, serial and fingerprint. On identity alone, both guards kept all six issuances and strong SQL returned none. Five issuances preceded the use by printed UTC time. Five contained a requested user principal name matching the complete target account after trimming and case folding. Four satisfied both tests. These filters illustrate ambiguity. The log supplies neither a clock-error bound nor an independent label for the true issuance.
 
 The CrowdStrike report provides one issued-certificate entry for request 10 and two successful KDC authentications using the same issuer~\cite{crowdstrike2023forensics}. We took the issuance from the list and used the full database row for enrichment (Figs.~4, 5 and 10). The issuer and serial identify request 10 for the first authentication (Fig.~21) and rule it out for the second (Fig.~23). We held out the fingerprints, which corroborated both decisions. With the CA serial withheld, the guard deferred twice and per-use elimination picked request 10 twice. The second selection joins records for different certificates. The parent for that use remains unknown. The report illustrates event 4887 for requests 12 and 21. Evidence for request 10 comes from the CA database.

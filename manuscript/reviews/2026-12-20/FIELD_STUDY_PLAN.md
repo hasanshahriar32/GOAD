@@ -6,6 +6,8 @@
 
 ## First findings
 
+- Check the original 4887 version and SerialNumber before requesting a CA database export. Independently document the issuer mapping. Compare original and investigator views first, then add the export and report how often it supplies the first usable identifier, corroborates an existing one or disagrees. The [paired comparison](public_sources/README.md) found serials in 48 original issuances and zero in their selected copies. Treat that loss as a property of the research projection. Measure field loss at each site independently.
+
 - The [Windows event dictionary](https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-4768) and the [CA audit list](https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/audit-certification-services) distinguish ticket requests, enrollment requests and issued certificates. A complete ticket event can still be impossible to link if the CA request-to-leaf mapping is absent.
 - A worthwhile first experiment compares original domain-controller events to the records investigators actually receive through their log pipeline. Test missing events, loss of fields and loss of CA mappings separately. A gap in the investigator view can occur even if the original is complete.
 - Neither the existing [public-log screen](../2026-11-29/external_data_screen/SCREEN.md) nor the [published pair](../2026-11-30/external_case/README.md) supplies an independent consecutive series. Assess the collection process and keep the physical key separate.

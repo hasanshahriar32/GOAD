@@ -1,8 +1,10 @@
 # CertGraph capture replay
 
-The replay compares three methods for linking an authentication to a certificate issuance. It uses 24 previously outcome-checked certificate uses, grouped into six batches from one Windows forest. Each method receives the same inputs in each of seven conditions. The conditions represent deliberate omissions from recorded evidence. The full replay yields 504 decisions.
+**Which evidence was available?** The released case projection omitted the serial from every issuance. All 24 original transfer events included a serial. With that field and the issuer mapping, all three methods recovered the 24 links even without database rows. The offline verifier checks both views. Read manuscript/reviews/2026-12-20/public_sources/README.md for the paired comparison, the two LANL releases, AInception and the two worked examples.
 
-When one CA export row per batch is withheld, CertGraph and guarded SQL retain all 24 true issuances among the candidates and defer all 24 definite links. The strong SQL join resolves 18 correctly and defers six. With the full selected evidence, all three methods resolve all 24 links. The decision rows preserve the batch structure, alternative candidates and published scoring labels.
+The original reduced replay compares three methods for linking an authentication to a certificate issuance. It uses 24 previously outcome-checked certificate uses, grouped into six batches from one Windows forest. Each method receives the same inputs in each of seven conditions. The conditions represent deliberate omissions from recorded evidence. The full replay yields 504 decisions.
+
+When the event serial and one CA export row per batch are withheld, CertGraph and guarded SQL retain all 24 true issuances among the candidates and defer all 24 definite links. The strong SQL join resolves 18 correctly and defers six. With the full selected evidence, all three methods resolve all 24 links. The decision rows preserve the batch structure, alternative candidates and published scoring labels.
 
 ## Reproduce the principal comparisons offline
 

@@ -54,9 +54,12 @@ def projections(data, evidence):
 
 
 def run(evidence=None):
+    return evaluate(projections(json.loads(INPUT.read_text()), evidence))
+
+
+def evaluate(batches):
     totals = defaultdict(Counter)
-    data = json.loads(INPUT.read_text())
-    for issued, bridges, uses, truth in projections(data, evidence):
+    for issued, bridges, uses, truth in batches:
         for i in range(4):
             start = uses + [r for j in range(4) if j != i for r in (issued[j], bridges[j])]
             for order, sequence in [('issuance_first', (issued[i], bridges[i])),

@@ -10,7 +10,7 @@ import re
 from xml.etree import ElementTree as ET
 
 COLUMNS = ("Computer", "Channel", "EventRecordID", "SystemTime", "EventID", "Status",
-           "PreAuthType", "CertIssuerName", "CertSerialNumber", "CertThumbprint", "RequestId")
+           "PreAuthType", "CertIssuerName", "CertSerialNumber", "CertThumbprint", "RequestId", "SerialNumber")
 TYPES = (15, 16, 17)
 TARGETS = (4768, 4886, 4887)
 
@@ -86,7 +86,7 @@ def read_files(paths):
             stream = io.TextIOWrapper(raw, encoding=enc, newline="")
             if path.suffix.lower() == ".csv":
                 source = csv.DictReader(stream, strict=True)
-                if source.fieldnames != list(COLUMNS):
+                if source.fieldnames not in (list(COLUMNS), list(COLUMNS[:-1])):
                     raise ValueError("Use the exact screen_columns.csv header")
             else:
                 source = xml_rows(stream)
@@ -103,6 +103,9 @@ def read_files(paths):
                     raise ValueError("Missing original source event key or timestamp")
                 key = (host, slot)
                 record = (eid, row["SystemTime"].strip(), *(row.get(k, "").strip() for k in COLUMNS[5:]))
+                # An older CSV projection gives no information about an issuance serial.
+                if eid == 4887 and path.suffix.lower() == ".csv" and "SerialNumber" not in row:
+                    record = (*record[:-1], None)
                 if key in rows:
                     if rows[key] != record:
                         raise ValueError("Different payloads at one source slot. Separate epochs or correct the export")
@@ -125,6 +128,7 @@ def signal(record):
 def summarize(rows, duplicates):
     out = Counter(dict.fromkeys((
         "events_4768", "events_4886", "events_4887", "issuances_with_request_id",
+        "issuances_with_serial", "issuances_with_request_and_serial", "issuances_serial_unobserved",
         "unknown_status_4768", "failed_4768", "successful_other_preauth", "other_success_with_cert_fields",
         "screen_successes", "type_15", "type_16", "type_17", "complete_triple", "missing_or_invalid_issuer",
         "missing_or_invalid_serial", "missing_or_invalid_thumbprint", "issuer_serial_only",
@@ -133,10 +137,14 @@ def summarize(rows, duplicates):
     out["duplicate_projections"] = duplicates
     prints = Counter()
     for record in rows.values():
-        eid, _, status, preauth, issuer, serial, thumb, request = record
+        eid, _, status, preauth, issuer, serial, thumb, request, native = record
         out[f"events_{eid}"] += 1
         if eid == 4887:
             out["issuances_with_request_id"] += present(request)
+            out["issuances_serial_unobserved"] += native is None
+            valid = bool(native and hex_id(native))
+            out["issuances_with_serial"] += valid
+            out["issuances_with_request_and_serial"] += valid and present(request)
         if eid != 4768:
             continue
         if number(status) is None:
@@ -167,7 +175,9 @@ def compare(original, forwarded):
     out = Counter(dict.fromkeys(("source_screen_successes", "absent_in_forwarded", "in_both",
         "status_or_preauth_changed", "source_with_direct_key", "lost_all_direct_keys_in_matched",
         "lost_some_identifier_in_matched", "changed_nonempty_identifier", "forwarded_only_screen_successes",
-        "source_issuances", "issuances_absent_in_forwarded", "issuances_lost_request_id"), 0))
+        "source_issuances", "issuances_absent_in_forwarded", "issuances_lost_request_id",
+        "issuances_comparable_with_source_serial", "issuances_lost_serial", "issuances_changed_serial",
+        "issuances_serial_unobserved_in_pair"), 0))
     for k in original.keys() & forwarded.keys():
         if original[k][:2] != forwarded[k][:2]:
             raise ValueError("Incompatible original event identity. Check source clocks, projections and log epochs")
@@ -177,6 +187,14 @@ def compare(original, forwarded):
             out["source_issuances"] += 1
             out["issuances_absent_in_forwarded"] += other is None
             out["issuances_lost_request_id"] += bool(other and present(row[7]) and not present(other[7]))
+            if other is not None:
+                if row[8] is None or other[8] is None:
+                    out["issuances_serial_unobserved_in_pair"] += 1
+                elif original_serial := hex_id(row[8]):
+                    out["issuances_comparable_with_source_serial"] += 1
+                    retained = hex_id(other[8])
+                    out["issuances_lost_serial"] += not retained
+                    out["issuances_changed_serial"] += bool(retained and retained != original_serial)
         if not signal(row):
             continue
         out["source_screen_successes"] += 1

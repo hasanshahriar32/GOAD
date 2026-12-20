@@ -16,6 +16,7 @@ Use source Windows Security Event XML, a single Event, an Events wrapper, or adj
 | Status, PreAuthType | The original 4768 result and type in decimal or 0x notation. Leave unknown fields blank. |
 | CertIssuerName, CertSerialNumber, CertThumbprint | Original 4768 certificate values. A serial is hexadecimal. The screen expects a 40-hex-digit Windows fingerprint. Blank, malformed or differently encoded values require local review. |
 | RequestId | The CA's request reference on 4886 or 4887. The ID is scoped to its issuing authority. A 4886 receipt does not establish issuance. |
+| SerialNumber | The serial in the original 4887 event or the corresponding field in the investigator view. Keep it separate from CertSerialNumber on 4768. Leave it empty if the record lacks the field. Never fill it from the CA database. |
 
 Use one invocation per site and log epoch. Split restored machines or reset logs into separate intervals. Preserve the same source event identity in the forwarded copy. When identifiers are replaced or timestamps are rounded, report separate counts and **do not pair**. The script collapses equal projected rows at a source host and Security record number. Differences at the same slot in one view stop processing. Cross-view timestamps and event types must match for common keys. A source key absent from the second file is an unmatched record, which may arise from collection scope, latency, field mapping or loss. The screen cannot determine which explanation applies.
 
@@ -34,6 +35,8 @@ The screen splits eligible signals into complete triples, usable issuer–serial
 
 ### What the screen cannot decide
 
-A 4887 request number does not tie a certificate to a use. Independently inventory the availability of request-to-leaf rows in the operational CA export at each cutoff. Record the number of observed issuances with a usable mapping, separately from the number of sign-ins with a usable KDC identifier. Document whether original event coverage can be checked. Keep true missingness, failed parsing, filtering, missing sources and unknown status separate. Do not substitute zeros for inaccessible sources.
+Inspect event 4887 in the original XML and the matched copy. Record the event version and the independent mapping of the CA host to the certificate issuer. A serial is meaningful within an issuer. Compare issuances_lost_serial and issuances_changed_serial against issuances_comparable_with_source_serial. A missing event is counted separately. The previous CSV header without SerialNumber is accepted as unobserved and excluded from this comparison. A syntactically valid value can still be incorrect.
+
+A 4887 request number by itself does not tie a certificate to a use. Independently inventory the availability of request-to-leaf rows in the operational CA export at each cutoff. Record the number of observed issuances with a usable mapping, separately from the number of sign-ins with a usable KDC identifier. Document whether original event coverage can be checked. Keep true missingness, failed parsing, filtering, missing sources and unknown status separate. Do not substitute zeros for inaccessible sources.
 
 A first reply can be the four yes/no/unknown answers alone. Suppress small cells and their inferable complements according to site policy. Never release raw logs, per-case scores, physical labels, private keys, unique identifiers, file paths or customer names. The supplied code has no network or upload function. The site decides which summary, if any, may leave.

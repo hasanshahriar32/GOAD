@@ -190,7 +190,13 @@ def format_word(raw, output):
     cols.set(qn('w:space'), '350')
     sec._sectPr.get_or_add_type().set(qn('w:val'), 'continuous')
     for table in doc.tables:
-        fractions = ([.55,.15,.14,.16] if len(table.columns)==4 else [.08,.14,.19,.27,.32])
+        # Allocate a full word to each header, especially "Snapshots" and "Rejected".
+        fractions = {
+            "Cohort": [.47, .18, .16, .19],
+            "CA mappings": [.44, .20, .18, .18],
+            "Source": [.48, .20, .16, .16],
+        }.get(table.cell(0, 0).text.strip(), [.55, .15, .14, .16] if len(table.columns) == 4
+              else [.08, .14, .19, .27, .32])
         width = 3.5
         table.autofit = False
         table.alignment = WD_TABLE_ALIGNMENT.CENTER
@@ -202,6 +208,9 @@ def format_word(raw, output):
                 cell.width = Inches(width*fractions[ci])
                 for p in cell.paragraphs:
                     p.paragraph_format.left_indent = p.paragraph_format.first_line_indent = Inches(0)
+                    # Keep each of these small result tables in one column.
+                    p.paragraph_format.keep_with_next = ri + 1 < len(table.rows)
+                    p.paragraph_format.keep_together = True
                     p.paragraph_format.line_spacing = Pt(10)
                     p.paragraph_format.space_after = Pt(1)
                     p.alignment = WD_ALIGN_PARAGRAPH.LEFT if ci == 0 else WD_ALIGN_PARAGRAPH.CENTER
@@ -224,7 +233,7 @@ def main():
     args = cli.parse_args()
     with tempfile.TemporaryDirectory() as tmp:
         tmp = Path(tmp)
-        subprocess.run(['tectonic','--keep-intermediates','-o',str(tmp),'certificate_lineage.tex'], cwd=ROOT, check=True, stdout=subprocess.DEVNULL)
+        subprocess.run(['tectonic','--reruns','3','--keep-intermediates','-o',str(tmp),'certificate_lineage.tex'], cwd=ROOT, check=True, stdout=subprocess.DEVNULL)
         tex = tmp / 'focused.tex'
         tex.write_text(word_source(tmp/'certificate_lineage.aux'))
         raw = tmp/'raw.docx'

@@ -1,0 +1,1522 @@
+{
+  "by_file": {
+    "variant10/logs/attack_day/ca.ecslogs": {
+      "counts": {
+        "any_certificate_value": 0,
+        "events_4768": 0,
+        "events_4886": 0,
+        "events_4887": 0,
+        "failed_4768": 0,
+        "lines": 5732,
+        "multiple_record_groups": 0,
+        "records_in_multiple_record_groups": 0,
+        "repeated_target_record_ids": 0,
+        "security": 4691,
+        "success_domain_user_seconds": 0,
+        "success_with_certificate_value": 0,
+        "successful_4768": 0,
+        "successful_type15_16_17": 0,
+        "successful_type2": 0,
+        "unavailable_grouping_fields": 0,
+        "unknown_status": 0
+      },
+      "field_keys_4768": {
+        "CertIssuerName": 0,
+        "CertSerialNumber": 0,
+        "CertThumbprint": 0,
+        "PreAuthType": 0
+      },
+      "status_and_preauth": {},
+      "uncompressed_sha256": "1ff2a9b11b77bc012fe7fa1425e5d44e4c38c27b515cef366c1fb63f10fe2fbc"
+    },
+    "variant10/logs/attack_day/dc.ecslogs": {
+      "counts": {
+        "any_certificate_value": 0,
+        "events_4768": 1126,
+        "events_4886": 0,
+        "events_4887": 0,
+        "failed_4768": 0,
+        "lines": 54868,
+        "multiple_record_groups": 302,
+        "records_in_multiple_record_groups": 613,
+        "repeated_target_record_ids": 0,
+        "security": 53106,
+        "success_domain_user_seconds": 815,
+        "success_with_certificate_value": 0,
+        "successful_4768": 1126,
+        "successful_type15_16_17": 0,
+        "successful_type2": 1126,
+        "unavailable_grouping_fields": 0,
+        "unknown_status": 0
+      },
+      "field_keys_4768": {
+        "CertIssuerName": 0,
+        "CertSerialNumber": 0,
+        "CertThumbprint": 0,
+        "PreAuthType": 1126
+      },
+      "status_and_preauth": {
+        "0/2": 1126
+      },
+      "uncompressed_sha256": "b9f52a40fb8ce7fccd021ec3e431264ccc2daa2f7c56fb7c7894684c6b76b89d"
+    },
+    "variant10/logs/attack_day/rootca.ecslogs": {
+      "counts": {
+        "any_certificate_value": 0,
+        "events_4768": 0,
+        "events_4886": 0,
+        "events_4887": 0,
+        "failed_4768": 0,
+        "lines": 5824,
+        "multiple_record_groups": 0,
+        "records_in_multiple_record_groups": 0,
+        "repeated_target_record_ids": 0,
+        "security": 4611,
+        "success_domain_user_seconds": 0,
+        "success_with_certificate_value": 0,
+        "successful_4768": 0,
+        "successful_type15_16_17": 0,
+        "successful_type2": 0,
+        "unavailable_grouping_fields": 0,
+        "unknown_status": 0
+      },
+      "field_keys_4768": {
+        "CertIssuerName": 0,
+        "CertSerialNumber": 0,
+        "CertThumbprint": 0,
+        "PreAuthType": 0
+      },
+      "status_and_preauth": {},
+      "uncompressed_sha256": "336fb6b62e8fb7ab738486c49176cc824f87a393633799509d703091a1ba8313"
+    },
+    "variant10/logs/benign_days/ca.ecslogs": {
+      "counts": {
+        "any_certificate_value": 0,
+        "events_4768": 0,
+        "events_4886": 0,
+        "events_4887": 0,
+        "failed_4768": 0,
+        "lines": 32116,
+        "multiple_record_groups": 0,
+        "records_in_multiple_record_groups": 0,
+        "repeated_target_record_ids": 0,
+        "security": 26317,
+        "success_domain_user_seconds": 0,
+        "success_with_certificate_value": 0,
+        "successful_4768": 0,
+        "successful_type15_16_17": 0,
+        "successful_type2": 0,
+        "unavailable_grouping_fields": 0,
+        "unknown_status": 0
+      },
+      "field_keys_4768": {
+        "CertIssuerName": 0,
+        "CertSerialNumber": 0,
+        "CertThumbprint": 0,
+        "PreAuthType": 0
+      },
+      "status_and_preauth": {},
+      "uncompressed_sha256": "265d801b764abc6ca5dd5f896d99feaabecb0b0249ecbb71e0d511f48a660182"
+    },
+    "variant10/logs/benign_days/dc.ecslogs": {
+      "counts": {
+        "any_certificate_value": 0,
+        "events_4768": 6032,
+        "events_4886": 0,
+        "events_4887": 0,
+        "failed_4768": 0,
+        "lines": 283024,
+        "multiple_record_groups": 1637,
+        "records_in_multiple_record_groups": 3286,
+        "repeated_target_record_ids": 0,
+        "security": 276062,
+        "success_domain_user_seconds": 4383,
+        "success_with_certificate_value": 0,
+        "successful_4768": 6032,
+        "successful_type15_16_17": 0,
+        "successful_type2": 6032,
+        "unavailable_grouping_fields": 0,
+        "unknown_status": 0
+      },
+      "field_keys_4768": {
+        "CertIssuerName": 0,
+        "CertSerialNumber": 0,
+        "CertThumbprint": 0,
+        "PreAuthType": 6032
+      },
+      "status_and_preauth": {
+        "0/2": 6032
+      },
+      "uncompressed_sha256": "02e6b898afff752d52d738b3457720408679dbc7f4c60708273d5a1cdbe3da5c"
+    },
+    "variant10/logs/benign_days/rootca.ecslogs": {
+      "counts": {
+        "any_certificate_value": 0,
+        "events_4768": 0,
+        "events_4886": 0,
+        "events_4887": 0,
+        "failed_4768": 0,
+        "lines": 32346,
+        "multiple_record_groups": 0,
+        "records_in_multiple_record_groups": 0,
+        "repeated_target_record_ids": 0,
+        "security": 25891,
+        "success_domain_user_seconds": 0,
+        "success_with_certificate_value": 0,
+        "successful_4768": 0,
+        "successful_type15_16_17": 0,
+        "successful_type2": 0,
+        "unavailable_grouping_fields": 0,
+        "unknown_status": 0
+      },
+      "field_keys_4768": {
+        "CertIssuerName": 0,
+        "CertSerialNumber": 0,
+        "CertThumbprint": 0,
+        "PreAuthType": 0
+      },
+      "status_and_preauth": {},
+      "uncompressed_sha256": "660f9576051a36c23ffa706aab874fdd2d76a57a683baf873e001b0bcd1d51e6"
+    },
+    "variant2/logs/attack_day/ca.ecslogs": {
+      "counts": {
+        "any_certificate_value": 0,
+        "events_4768": 0,
+        "events_4886": 0,
+        "events_4887": 0,
+        "failed_4768": 0,
+        "lines": 5830,
+        "multiple_record_groups": 0,
+        "records_in_multiple_record_groups": 0,
+        "repeated_target_record_ids": 0,
+        "security": 4679,
+        "success_domain_user_seconds": 0,
+        "success_with_certificate_value": 0,
+        "successful_4768": 0,
+        "successful_type15_16_17": 0,
+        "successful_type2": 0,
+        "unavailable_grouping_fields": 0,
+        "unknown_status": 0
+      },
+      "field_keys_4768": {
+        "CertIssuerName": 0,
+        "CertSerialNumber": 0,
+        "CertThumbprint": 0,
+        "PreAuthType": 0
+      },
+      "status_and_preauth": {},
+      "uncompressed_sha256": "a2f47bdd2bb6f4d116b7016429301309b6721e3e47085125a75ce4adc4b84cc4"
+    },
+    "variant2/logs/attack_day/dc.ecslogs": {
+      "counts": {
+        "any_certificate_value": 0,
+        "events_4768": 1090,
+        "events_4886": 0,
+        "events_4887": 0,
+        "failed_4768": 0,
+        "lines": 50077,
+        "multiple_record_groups": 277,
+        "records_in_multiple_record_groups": 554,
+        "repeated_target_record_ids": 0,
+        "security": 48200,
+        "success_domain_user_seconds": 813,
+        "success_with_certificate_value": 0,
+        "successful_4768": 1090,
+        "successful_type15_16_17": 0,
+        "successful_type2": 1090,
+        "unavailable_grouping_fields": 0,
+        "unknown_status": 0
+      },
+      "field_keys_4768": {
+        "CertIssuerName": 0,
+        "CertSerialNumber": 0,
+        "CertThumbprint": 0,
+        "PreAuthType": 1090
+      },
+      "status_and_preauth": {
+        "0/2": 1090
+      },
+      "uncompressed_sha256": "3361539f7fb24428423258239372e04cd18008890e0d3c4a3c058f5f5f2c7468"
+    },
+    "variant2/logs/attack_day/rootca.ecslogs": {
+      "counts": {
+        "any_certificate_value": 0,
+        "events_4768": 0,
+        "events_4886": 0,
+        "events_4887": 0,
+        "failed_4768": 0,
+        "lines": 5772,
+        "multiple_record_groups": 0,
+        "records_in_multiple_record_groups": 0,
+        "repeated_target_record_ids": 0,
+        "security": 4612,
+        "success_domain_user_seconds": 0,
+        "success_with_certificate_value": 0,
+        "successful_4768": 0,
+        "successful_type15_16_17": 0,
+        "successful_type2": 0,
+        "unavailable_grouping_fields": 0,
+        "unknown_status": 0
+      },
+      "field_keys_4768": {
+        "CertIssuerName": 0,
+        "CertSerialNumber": 0,
+        "CertThumbprint": 0,
+        "PreAuthType": 0
+      },
+      "status_and_preauth": {},
+      "uncompressed_sha256": "af0239af275f214c9e95d604d0346c88821204b987b0e290dbfb18af48558008"
+    },
+    "variant2/logs/benign_days/ca.ecslogs": {
+      "counts": {
+        "any_certificate_value": 0,
+        "events_4768": 0,
+        "events_4886": 0,
+        "events_4887": 0,
+        "failed_4768": 0,
+        "lines": 32687,
+        "multiple_record_groups": 0,
+        "records_in_multiple_record_groups": 0,
+        "repeated_target_record_ids": 0,
+        "security": 26334,
+        "success_domain_user_seconds": 0,
+        "success_with_certificate_value": 0,
+        "successful_4768": 0,
+        "successful_type15_16_17": 0,
+        "successful_type2": 0,
+        "unavailable_grouping_fields": 0,
+        "unknown_status": 0
+      },
+      "field_keys_4768": {
+        "CertIssuerName": 0,
+        "CertSerialNumber": 0,
+        "CertThumbprint": 0,
+        "PreAuthType": 0
+      },
+      "status_and_preauth": {},
+      "uncompressed_sha256": "0a59ac3b4eb6008539643212d9b4b66361528bf1110757ab9b3c0948adcf2ff1"
+    },
+    "variant2/logs/benign_days/dc.ecslogs": {
+      "counts": {
+        "any_certificate_value": 0,
+        "events_4768": 6855,
+        "events_4886": 0,
+        "events_4887": 0,
+        "failed_4768": 0,
+        "lines": 274280,
+        "multiple_record_groups": 1842,
+        "records_in_multiple_record_groups": 3684,
+        "repeated_target_record_ids": 0,
+        "security": 269613,
+        "success_domain_user_seconds": 5013,
+        "success_with_certificate_value": 0,
+        "successful_4768": 6855,
+        "successful_type15_16_17": 0,
+        "successful_type2": 6855,
+        "unavailable_grouping_fields": 0,
+        "unknown_status": 0
+      },
+      "field_keys_4768": {
+        "CertIssuerName": 0,
+        "CertSerialNumber": 0,
+        "CertThumbprint": 0,
+        "PreAuthType": 6855
+      },
+      "status_and_preauth": {
+        "0/2": 6855
+      },
+      "uncompressed_sha256": "20a0042bd8c8950fc00ee31ea0e539fe6f81ebce242c5c54a2dd066cfdceaead"
+    },
+    "variant2/logs/benign_days/rootca.ecslogs": {
+      "counts": {
+        "any_certificate_value": 0,
+        "events_4768": 0,
+        "events_4886": 0,
+        "events_4887": 0,
+        "failed_4768": 0,
+        "lines": 32995,
+        "multiple_record_groups": 0,
+        "records_in_multiple_record_groups": 0,
+        "repeated_target_record_ids": 0,
+        "security": 25890,
+        "success_domain_user_seconds": 0,
+        "success_with_certificate_value": 0,
+        "successful_4768": 0,
+        "successful_type15_16_17": 0,
+        "successful_type2": 0,
+        "unavailable_grouping_fields": 0,
+        "unknown_status": 0
+      },
+      "field_keys_4768": {
+        "CertIssuerName": 0,
+        "CertSerialNumber": 0,
+        "CertThumbprint": 0,
+        "PreAuthType": 0
+      },
+      "status_and_preauth": {},
+      "uncompressed_sha256": "d559d159751ba0838ce6312c69294ae004e46849a1ce167b8d2760143a07b6be"
+    },
+    "variant4/logs/attack_day/ca.ecslogs": {
+      "counts": {
+        "any_certificate_value": 0,
+        "events_4768": 0,
+        "events_4886": 0,
+        "events_4887": 0,
+        "failed_4768": 0,
+        "lines": 5755,
+        "multiple_record_groups": 0,
+        "records_in_multiple_record_groups": 0,
+        "repeated_target_record_ids": 0,
+        "security": 4662,
+        "success_domain_user_seconds": 0,
+        "success_with_certificate_value": 0,
+        "successful_4768": 0,
+        "successful_type15_16_17": 0,
+        "successful_type2": 0,
+        "unavailable_grouping_fields": 0,
+        "unknown_status": 0
+      },
+      "field_keys_4768": {
+        "CertIssuerName": 0,
+        "CertSerialNumber": 0,
+        "CertThumbprint": 0,
+        "PreAuthType": 0
+      },
+      "status_and_preauth": {},
+      "uncompressed_sha256": "97bff34315eee93f5df2dd7bbd70b90a114b8cbf251d6d2b95c06f8e63cd9658"
+    },
+    "variant4/logs/attack_day/dc.ecslogs": {
+      "counts": {
+        "any_certificate_value": 0,
+        "events_4768": 1101,
+        "events_4886": 0,
+        "events_4887": 0,
+        "failed_4768": 0,
+        "lines": 60237,
+        "multiple_record_groups": 277,
+        "records_in_multiple_record_groups": 554,
+        "repeated_target_record_ids": 0,
+        "security": 58061,
+        "success_domain_user_seconds": 824,
+        "success_with_certificate_value": 0,
+        "successful_4768": 1101,
+        "successful_type15_16_17": 0,
+        "successful_type2": 1101,
+        "unavailable_grouping_fields": 0,
+        "unknown_status": 0
+      },
+      "field_keys_4768": {
+        "CertIssuerName": 0,
+        "CertSerialNumber": 0,
+        "CertThumbprint": 0,
+        "PreAuthType": 1101
+      },
+      "status_and_preauth": {
+        "0/2": 1101
+      },
+      "uncompressed_sha256": "5ff3a68d52a3b80f0c9ca4e0f52a4fda90332ca0018c625328f19500840330f6"
+    },
+    "variant4/logs/attack_day/rootca.ecslogs": {
+      "counts": {
+        "any_certificate_value": 0,
+        "events_4768": 0,
+        "events_4886": 0,
+        "events_4887": 0,
+        "failed_4768": 0,
+        "lines": 5813,
+        "multiple_record_groups": 0,
+        "records_in_multiple_record_groups": 0,
+        "repeated_target_record_ids": 0,
+        "security": 4605,
+        "success_domain_user_seconds": 0,
+        "success_with_certificate_value": 0,
+        "successful_4768": 0,
+        "successful_type15_16_17": 0,
+        "successful_type2": 0,
+        "unavailable_grouping_fields": 0,
+        "unknown_status": 0
+      },
+      "field_keys_4768": {
+        "CertIssuerName": 0,
+        "CertSerialNumber": 0,
+        "CertThumbprint": 0,
+        "PreAuthType": 0
+      },
+      "status_and_preauth": {},
+      "uncompressed_sha256": "a0e41411d4e4a2c0c0f86505f00b307ae51699b83ccd59819559c25caeaaa99b"
+    },
+    "variant4/logs/benign_days/ca.ecslogs": {
+      "counts": {
+        "any_certificate_value": 0,
+        "events_4768": 0,
+        "events_4886": 0,
+        "events_4887": 0,
+        "failed_4768": 0,
+        "lines": 32716,
+        "multiple_record_groups": 0,
+        "records_in_multiple_record_groups": 0,
+        "repeated_target_record_ids": 0,
+        "security": 26299,
+        "success_domain_user_seconds": 0,
+        "success_with_certificate_value": 0,
+        "successful_4768": 0,
+        "successful_type15_16_17": 0,
+        "successful_type2": 0,
+        "unavailable_grouping_fields": 0,
+        "unknown_status": 0
+      },
+      "field_keys_4768": {
+        "CertIssuerName": 0,
+        "CertSerialNumber": 0,
+        "CertThumbprint": 0,
+        "PreAuthType": 0
+      },
+      "status_and_preauth": {},
+      "uncompressed_sha256": "59e8fe2a9d8558120288ad353e72ccd578ac3fd996573d9c903683620c84916b"
+    },
+    "variant4/logs/benign_days/dc.ecslogs": {
+      "counts": {
+        "any_certificate_value": 0,
+        "events_4768": 6052,
+        "events_4886": 0,
+        "events_4887": 0,
+        "failed_4768": 0,
+        "lines": 315949,
+        "multiple_record_groups": 1551,
+        "records_in_multiple_record_groups": 3116,
+        "repeated_target_record_ids": 0,
+        "security": 306887,
+        "success_domain_user_seconds": 4487,
+        "success_with_certificate_value": 0,
+        "successful_4768": 6052,
+        "successful_type15_16_17": 0,
+        "successful_type2": 6052,
+        "unavailable_grouping_fields": 0,
+        "unknown_status": 0
+      },
+      "field_keys_4768": {
+        "CertIssuerName": 0,
+        "CertSerialNumber": 0,
+        "CertThumbprint": 0,
+        "PreAuthType": 6052
+      },
+      "status_and_preauth": {
+        "0/2": 6052
+      },
+      "uncompressed_sha256": "b0ce0469f86737595b1822f3f2de207df4965c7aefdebcdce295132a11dc271a"
+    },
+    "variant4/logs/benign_days/rootca.ecslogs": {
+      "counts": {
+        "any_certificate_value": 0,
+        "events_4768": 0,
+        "events_4886": 0,
+        "events_4887": 0,
+        "failed_4768": 0,
+        "lines": 33070,
+        "multiple_record_groups": 0,
+        "records_in_multiple_record_groups": 0,
+        "repeated_target_record_ids": 0,
+        "security": 25948,
+        "success_domain_user_seconds": 0,
+        "success_with_certificate_value": 0,
+        "successful_4768": 0,
+        "successful_type15_16_17": 0,
+        "successful_type2": 0,
+        "unavailable_grouping_fields": 0,
+        "unknown_status": 0
+      },
+      "field_keys_4768": {
+        "CertIssuerName": 0,
+        "CertSerialNumber": 0,
+        "CertThumbprint": 0,
+        "PreAuthType": 0
+      },
+      "status_and_preauth": {},
+      "uncompressed_sha256": "2993af5104cdbd9cf2bade156a3152db83e024c98478a2f4e0c070cd7673ebe6"
+    },
+    "variant5/logs/attack_day/ca.ecslogs": {
+      "counts": {
+        "any_certificate_value": 0,
+        "events_4768": 0,
+        "events_4886": 0,
+        "events_4887": 0,
+        "failed_4768": 0,
+        "lines": 5823,
+        "multiple_record_groups": 0,
+        "records_in_multiple_record_groups": 0,
+        "repeated_target_record_ids": 0,
+        "security": 4717,
+        "success_domain_user_seconds": 0,
+        "success_with_certificate_value": 0,
+        "successful_4768": 0,
+        "successful_type15_16_17": 0,
+        "successful_type2": 0,
+        "unavailable_grouping_fields": 0,
+        "unknown_status": 0
+      },
+      "field_keys_4768": {
+        "CertIssuerName": 0,
+        "CertSerialNumber": 0,
+        "CertThumbprint": 0,
+        "PreAuthType": 0
+      },
+      "status_and_preauth": {},
+      "uncompressed_sha256": "459cc061ff9c93319de9d7ef373b3b4c62d70b784d2fd570731d63aeabf5cfe3"
+    },
+    "variant5/logs/attack_day/dc.ecslogs": {
+      "counts": {
+        "any_certificate_value": 0,
+        "events_4768": 1102,
+        "events_4886": 0,
+        "events_4887": 0,
+        "failed_4768": 0,
+        "lines": 58993,
+        "multiple_record_groups": 297,
+        "records_in_multiple_record_groups": 594,
+        "repeated_target_record_ids": 0,
+        "security": 56160,
+        "success_domain_user_seconds": 805,
+        "success_with_certificate_value": 0,
+        "successful_4768": 1102,
+        "successful_type15_16_17": 0,
+        "successful_type2": 1102,
+        "unavailable_grouping_fields": 0,
+        "unknown_status": 0
+      },
+      "field_keys_4768": {
+        "CertIssuerName": 0,
+        "CertSerialNumber": 0,
+        "CertThumbprint": 0,
+        "PreAuthType": 1102
+      },
+      "status_and_preauth": {
+        "0/2": 1102
+      },
+      "uncompressed_sha256": "d2b26443ef73a78e7b90dc269c4b4d37ae4ba909b904d3942060ecba392f48df"
+    },
+    "variant5/logs/attack_day/rootca.ecslogs": {
+      "counts": {
+        "any_certificate_value": 0,
+        "events_4768": 0,
+        "events_4886": 0,
+        "events_4887": 0,
+        "failed_4768": 0,
+        "lines": 5755,
+        "multiple_record_groups": 0,
+        "records_in_multiple_record_groups": 0,
+        "repeated_target_record_ids": 0,
+        "security": 4594,
+        "success_domain_user_seconds": 0,
+        "success_with_certificate_value": 0,
+        "successful_4768": 0,
+        "successful_type15_16_17": 0,
+        "successful_type2": 0,
+        "unavailable_grouping_fields": 0,
+        "unknown_status": 0
+      },
+      "field_keys_4768": {
+        "CertIssuerName": 0,
+        "CertSerialNumber": 0,
+        "CertThumbprint": 0,
+        "PreAuthType": 0
+      },
+      "status_and_preauth": {},
+      "uncompressed_sha256": "c0ade2233bdd18ec485efd9fd9a228d1e13e9a140b46f48e0384a2bb25e81af2"
+    },
+    "variant5/logs/benign_days/ca.ecslogs": {
+      "counts": {
+        "any_certificate_value": 0,
+        "events_4768": 0,
+        "events_4886": 0,
+        "events_4887": 0,
+        "failed_4768": 0,
+        "lines": 31668,
+        "multiple_record_groups": 0,
+        "records_in_multiple_record_groups": 0,
+        "repeated_target_record_ids": 0,
+        "security": 26360,
+        "success_domain_user_seconds": 0,
+        "success_with_certificate_value": 0,
+        "successful_4768": 0,
+        "successful_type15_16_17": 0,
+        "successful_type2": 0,
+        "unavailable_grouping_fields": 0,
+        "unknown_status": 0
+      },
+      "field_keys_4768": {
+        "CertIssuerName": 0,
+        "CertSerialNumber": 0,
+        "CertThumbprint": 0,
+        "PreAuthType": 0
+      },
+      "status_and_preauth": {},
+      "uncompressed_sha256": "23821b4a325f13156bc774bef5f4fe386e994a1a2916c5ff70fd002b9ca55729"
+    },
+    "variant5/logs/benign_days/dc.ecslogs": {
+      "counts": {
+        "any_certificate_value": 0,
+        "events_4768": 6165,
+        "events_4886": 0,
+        "events_4887": 0,
+        "failed_4768": 0,
+        "lines": 317328,
+        "multiple_record_groups": 1652,
+        "records_in_multiple_record_groups": 3320,
+        "repeated_target_record_ids": 0,
+        "security": 307402,
+        "success_domain_user_seconds": 4497,
+        "success_with_certificate_value": 0,
+        "successful_4768": 6165,
+        "successful_type15_16_17": 0,
+        "successful_type2": 6165,
+        "unavailable_grouping_fields": 0,
+        "unknown_status": 0
+      },
+      "field_keys_4768": {
+        "CertIssuerName": 0,
+        "CertSerialNumber": 0,
+        "CertThumbprint": 0,
+        "PreAuthType": 6165
+      },
+      "status_and_preauth": {
+        "0/2": 6165
+      },
+      "uncompressed_sha256": "20d258bd1d64a15ae912054ae21fe1a4a8f0055522b1c3abc159c05c39721f31"
+    },
+    "variant5/logs/benign_days/rootca.ecslogs": {
+      "counts": {
+        "any_certificate_value": 0,
+        "events_4768": 0,
+        "events_4886": 0,
+        "events_4887": 0,
+        "failed_4768": 0,
+        "lines": 32001,
+        "multiple_record_groups": 0,
+        "records_in_multiple_record_groups": 0,
+        "repeated_target_record_ids": 0,
+        "security": 25931,
+        "success_domain_user_seconds": 0,
+        "success_with_certificate_value": 0,
+        "successful_4768": 0,
+        "successful_type15_16_17": 0,
+        "successful_type2": 0,
+        "unavailable_grouping_fields": 0,
+        "unknown_status": 0
+      },
+      "field_keys_4768": {
+        "CertIssuerName": 0,
+        "CertSerialNumber": 0,
+        "CertThumbprint": 0,
+        "PreAuthType": 0
+      },
+      "status_and_preauth": {},
+      "uncompressed_sha256": "fba4809b575961e3726ed997d254e07f225bef3aacc4a92b10def6323619ce8b"
+    },
+    "variant6/logs/attack_day/ca.ecslogs": {
+      "counts": {
+        "any_certificate_value": 0,
+        "events_4768": 0,
+        "events_4886": 0,
+        "events_4887": 0,
+        "failed_4768": 0,
+        "lines": 5478,
+        "multiple_record_groups": 0,
+        "records_in_multiple_record_groups": 0,
+        "repeated_target_record_ids": 0,
+        "security": 4713,
+        "success_domain_user_seconds": 0,
+        "success_with_certificate_value": 0,
+        "successful_4768": 0,
+        "successful_type15_16_17": 0,
+        "successful_type2": 0,
+        "unavailable_grouping_fields": 0,
+        "unknown_status": 0
+      },
+      "field_keys_4768": {
+        "CertIssuerName": 0,
+        "CertSerialNumber": 0,
+        "CertThumbprint": 0,
+        "PreAuthType": 0
+      },
+      "status_and_preauth": {},
+      "uncompressed_sha256": "0b0c91a49b325943df085b7d7b00d831823155e0c14892afc3ecda013ad8cf58"
+    },
+    "variant6/logs/attack_day/dc.ecslogs": {
+      "counts": {
+        "any_certificate_value": 0,
+        "events_4768": 1096,
+        "events_4886": 0,
+        "events_4887": 0,
+        "failed_4768": 0,
+        "lines": 58736,
+        "multiple_record_groups": 297,
+        "records_in_multiple_record_groups": 594,
+        "repeated_target_record_ids": 0,
+        "security": 57069,
+        "success_domain_user_seconds": 799,
+        "success_with_certificate_value": 0,
+        "successful_4768": 1096,
+        "successful_type15_16_17": 0,
+        "successful_type2": 1096,
+        "unavailable_grouping_fields": 0,
+        "unknown_status": 0
+      },
+      "field_keys_4768": {
+        "CertIssuerName": 0,
+        "CertSerialNumber": 0,
+        "CertThumbprint": 0,
+        "PreAuthType": 1096
+      },
+      "status_and_preauth": {
+        "0/2": 1096
+      },
+      "uncompressed_sha256": "029a054a0200bd567fde3cb67864d99a073a9719b21f8001877d76c7c3600513"
+    },
+    "variant6/logs/attack_day/rootca.ecslogs": {
+      "counts": {
+        "any_certificate_value": 0,
+        "events_4768": 0,
+        "events_4886": 0,
+        "events_4887": 0,
+        "failed_4768": 0,
+        "lines": 5579,
+        "multiple_record_groups": 0,
+        "records_in_multiple_record_groups": 0,
+        "repeated_target_record_ids": 0,
+        "security": 4681,
+        "success_domain_user_seconds": 0,
+        "success_with_certificate_value": 0,
+        "successful_4768": 0,
+        "successful_type15_16_17": 0,
+        "successful_type2": 0,
+        "unavailable_grouping_fields": 0,
+        "unknown_status": 0
+      },
+      "field_keys_4768": {
+        "CertIssuerName": 0,
+        "CertSerialNumber": 0,
+        "CertThumbprint": 0,
+        "PreAuthType": 0
+      },
+      "status_and_preauth": {},
+      "uncompressed_sha256": "66c6b07c40ef4207350e794caa3d27fab191439b7fdb8c7df3365dbcc0db7a7d"
+    },
+    "variant6/logs/benign_days/ca.ecslogs": {
+      "counts": {
+        "any_certificate_value": 0,
+        "events_4768": 0,
+        "events_4886": 0,
+        "events_4887": 0,
+        "failed_4768": 0,
+        "lines": 32463,
+        "multiple_record_groups": 0,
+        "records_in_multiple_record_groups": 0,
+        "repeated_target_record_ids": 0,
+        "security": 26311,
+        "success_domain_user_seconds": 0,
+        "success_with_certificate_value": 0,
+        "successful_4768": 0,
+        "successful_type15_16_17": 0,
+        "successful_type2": 0,
+        "unavailable_grouping_fields": 0,
+        "unknown_status": 0
+      },
+      "field_keys_4768": {
+        "CertIssuerName": 0,
+        "CertSerialNumber": 0,
+        "CertThumbprint": 0,
+        "PreAuthType": 0
+      },
+      "status_and_preauth": {},
+      "uncompressed_sha256": "42c9bb20a249f16a32dc5fa73dc09e163ff32afdd1dfc4c16fc05b85a943192c"
+    },
+    "variant6/logs/benign_days/dc.ecslogs": {
+      "counts": {
+        "any_certificate_value": 0,
+        "events_4768": 6050,
+        "events_4886": 0,
+        "events_4887": 0,
+        "failed_4768": 0,
+        "lines": 311626,
+        "multiple_record_groups": 1651,
+        "records_in_multiple_record_groups": 3302,
+        "repeated_target_record_ids": 0,
+        "security": 302682,
+        "success_domain_user_seconds": 4399,
+        "success_with_certificate_value": 0,
+        "successful_4768": 6050,
+        "successful_type15_16_17": 0,
+        "successful_type2": 6050,
+        "unavailable_grouping_fields": 0,
+        "unknown_status": 0
+      },
+      "field_keys_4768": {
+        "CertIssuerName": 0,
+        "CertSerialNumber": 0,
+        "CertThumbprint": 0,
+        "PreAuthType": 6050
+      },
+      "status_and_preauth": {
+        "0/2": 6050
+      },
+      "uncompressed_sha256": "9902ad6d435b0a00eacd1587ad4085709802d6485bfe90bf53084b145e92cce2"
+    },
+    "variant6/logs/benign_days/rootca.ecslogs": {
+      "counts": {
+        "any_certificate_value": 0,
+        "events_4768": 0,
+        "events_4886": 0,
+        "events_4887": 0,
+        "failed_4768": 0,
+        "lines": 32673,
+        "multiple_record_groups": 0,
+        "records_in_multiple_record_groups": 0,
+        "repeated_target_record_ids": 0,
+        "security": 25876,
+        "success_domain_user_seconds": 0,
+        "success_with_certificate_value": 0,
+        "successful_4768": 0,
+        "successful_type15_16_17": 0,
+        "successful_type2": 0,
+        "unavailable_grouping_fields": 0,
+        "unknown_status": 0
+      },
+      "field_keys_4768": {
+        "CertIssuerName": 0,
+        "CertSerialNumber": 0,
+        "CertThumbprint": 0,
+        "PreAuthType": 0
+      },
+      "status_and_preauth": {},
+      "uncompressed_sha256": "ee9a5517a9cbe3da69cb8e17245f68c55f8fc199cdb2f98aa21cf563cef58497"
+    },
+    "variant7/logs/attack_day/ca.ecslogs": {
+      "counts": {
+        "any_certificate_value": 0,
+        "events_4768": 0,
+        "events_4886": 0,
+        "events_4887": 0,
+        "failed_4768": 0,
+        "lines": 5762,
+        "multiple_record_groups": 0,
+        "records_in_multiple_record_groups": 0,
+        "repeated_target_record_ids": 0,
+        "security": 4680,
+        "success_domain_user_seconds": 0,
+        "success_with_certificate_value": 0,
+        "successful_4768": 0,
+        "successful_type15_16_17": 0,
+        "successful_type2": 0,
+        "unavailable_grouping_fields": 0,
+        "unknown_status": 0
+      },
+      "field_keys_4768": {
+        "CertIssuerName": 0,
+        "CertSerialNumber": 0,
+        "CertThumbprint": 0,
+        "PreAuthType": 0
+      },
+      "status_and_preauth": {},
+      "uncompressed_sha256": "fb776f7517fed20149b5ce87d5767c239ebb16ce725089d40cd3d5114dbd64af"
+    },
+    "variant7/logs/attack_day/dc.ecslogs": {
+      "counts": {
+        "any_certificate_value": 0,
+        "events_4768": 1096,
+        "events_4886": 0,
+        "events_4887": 0,
+        "failed_4768": 0,
+        "lines": 51442,
+        "multiple_record_groups": 302,
+        "records_in_multiple_record_groups": 604,
+        "repeated_target_record_ids": 0,
+        "security": 50096,
+        "success_domain_user_seconds": 794,
+        "success_with_certificate_value": 0,
+        "successful_4768": 1096,
+        "successful_type15_16_17": 0,
+        "successful_type2": 1096,
+        "unavailable_grouping_fields": 0,
+        "unknown_status": 0
+      },
+      "field_keys_4768": {
+        "CertIssuerName": 0,
+        "CertSerialNumber": 0,
+        "CertThumbprint": 0,
+        "PreAuthType": 1096
+      },
+      "status_and_preauth": {
+        "0/2": 1096
+      },
+      "uncompressed_sha256": "aebd798144ce8034792efabc4bda92fd8e080b472c683dbc840fb69778f32f0e"
+    },
+    "variant7/logs/attack_day/rootca.ecslogs": {
+      "counts": {
+        "any_certificate_value": 0,
+        "events_4768": 0,
+        "events_4886": 0,
+        "events_4887": 0,
+        "failed_4768": 0,
+        "lines": 5824,
+        "multiple_record_groups": 0,
+        "records_in_multiple_record_groups": 0,
+        "repeated_target_record_ids": 0,
+        "security": 4611,
+        "success_domain_user_seconds": 0,
+        "success_with_certificate_value": 0,
+        "successful_4768": 0,
+        "successful_type15_16_17": 0,
+        "successful_type2": 0,
+        "unavailable_grouping_fields": 0,
+        "unknown_status": 0
+      },
+      "field_keys_4768": {
+        "CertIssuerName": 0,
+        "CertSerialNumber": 0,
+        "CertThumbprint": 0,
+        "PreAuthType": 0
+      },
+      "status_and_preauth": {},
+      "uncompressed_sha256": "a32c38cb6469ef98426432f243ebe37d47b5fea804ccfbabddb7b99d3c61b4ba"
+    },
+    "variant7/logs/benign_days/ca.ecslogs": {
+      "counts": {
+        "any_certificate_value": 0,
+        "events_4768": 0,
+        "events_4886": 0,
+        "events_4887": 0,
+        "failed_4768": 0,
+        "lines": 32260,
+        "multiple_record_groups": 0,
+        "records_in_multiple_record_groups": 0,
+        "repeated_target_record_ids": 0,
+        "security": 26388,
+        "success_domain_user_seconds": 0,
+        "success_with_certificate_value": 0,
+        "successful_4768": 0,
+        "successful_type15_16_17": 0,
+        "successful_type2": 0,
+        "unavailable_grouping_fields": 0,
+        "unknown_status": 0
+      },
+      "field_keys_4768": {
+        "CertIssuerName": 0,
+        "CertSerialNumber": 0,
+        "CertThumbprint": 0,
+        "PreAuthType": 0
+      },
+      "status_and_preauth": {},
+      "uncompressed_sha256": "747b2c3f755a49b3932ad167f0e4221dee5afe1521fe1f7ffa12e10f250825ae"
+    },
+    "variant7/logs/benign_days/dc.ecslogs": {
+      "counts": {
+        "any_certificate_value": 0,
+        "events_4768": 6056,
+        "events_4886": 0,
+        "events_4887": 0,
+        "failed_4768": 0,
+        "lines": 270023,
+        "multiple_record_groups": 1630,
+        "records_in_multiple_record_groups": 3260,
+        "repeated_target_record_ids": 0,
+        "security": 264633,
+        "success_domain_user_seconds": 4426,
+        "success_with_certificate_value": 0,
+        "successful_4768": 6056,
+        "successful_type15_16_17": 0,
+        "successful_type2": 6056,
+        "unavailable_grouping_fields": 0,
+        "unknown_status": 0
+      },
+      "field_keys_4768": {
+        "CertIssuerName": 0,
+        "CertSerialNumber": 0,
+        "CertThumbprint": 0,
+        "PreAuthType": 6056
+      },
+      "status_and_preauth": {
+        "0/2": 6056
+      },
+      "uncompressed_sha256": "99bdf763a9ed37cce7b1bf7fe0f3bda12c2eefaa603539bbfe4b93752d7fbefa"
+    },
+    "variant7/logs/benign_days/rootca.ecslogs": {
+      "counts": {
+        "any_certificate_value": 0,
+        "events_4768": 0,
+        "events_4886": 0,
+        "events_4887": 0,
+        "failed_4768": 0,
+        "lines": 32647,
+        "multiple_record_groups": 0,
+        "records_in_multiple_record_groups": 0,
+        "repeated_target_record_ids": 0,
+        "security": 25872,
+        "success_domain_user_seconds": 0,
+        "success_with_certificate_value": 0,
+        "successful_4768": 0,
+        "successful_type15_16_17": 0,
+        "successful_type2": 0,
+        "unavailable_grouping_fields": 0,
+        "unknown_status": 0
+      },
+      "field_keys_4768": {
+        "CertIssuerName": 0,
+        "CertSerialNumber": 0,
+        "CertThumbprint": 0,
+        "PreAuthType": 0
+      },
+      "status_and_preauth": {},
+      "uncompressed_sha256": "fd4614c4131ee71ba6b9b28420058aa82dc4354b6cfbda42c87a95403dccad55"
+    },
+    "variant8/logs/attack_day/ca.ecslogs": {
+      "counts": {
+        "any_certificate_value": 0,
+        "events_4768": 0,
+        "events_4886": 0,
+        "events_4887": 0,
+        "failed_4768": 0,
+        "lines": 5707,
+        "multiple_record_groups": 0,
+        "records_in_multiple_record_groups": 0,
+        "repeated_target_record_ids": 0,
+        "security": 4653,
+        "success_domain_user_seconds": 0,
+        "success_with_certificate_value": 0,
+        "successful_4768": 0,
+        "successful_type15_16_17": 0,
+        "successful_type2": 0,
+        "unavailable_grouping_fields": 0,
+        "unknown_status": 0
+      },
+      "field_keys_4768": {
+        "CertIssuerName": 0,
+        "CertSerialNumber": 0,
+        "CertThumbprint": 0,
+        "PreAuthType": 0
+      },
+      "status_and_preauth": {},
+      "uncompressed_sha256": "5e9e5391b86f41e4ecdf8a9b4c94e953ed19520cd7d72507d44f3408bae0ceab"
+    },
+    "variant8/logs/attack_day/dc.ecslogs": {
+      "counts": {
+        "any_certificate_value": 0,
+        "events_4768": 1114,
+        "events_4886": 0,
+        "events_4887": 0,
+        "failed_4768": 0,
+        "lines": 59097,
+        "multiple_record_groups": 296,
+        "records_in_multiple_record_groups": 592,
+        "repeated_target_record_ids": 0,
+        "security": 56824,
+        "success_domain_user_seconds": 818,
+        "success_with_certificate_value": 0,
+        "successful_4768": 1114,
+        "successful_type15_16_17": 0,
+        "successful_type2": 1114,
+        "unavailable_grouping_fields": 0,
+        "unknown_status": 0
+      },
+      "field_keys_4768": {
+        "CertIssuerName": 0,
+        "CertSerialNumber": 0,
+        "CertThumbprint": 0,
+        "PreAuthType": 1114
+      },
+      "status_and_preauth": {
+        "0/2": 1114
+      },
+      "uncompressed_sha256": "ed5826969e44f2b325d990d93ed156c39a5bec465c2d74443266eaf47f99679e"
+    },
+    "variant8/logs/attack_day/rootca.ecslogs": {
+      "counts": {
+        "any_certificate_value": 0,
+        "events_4768": 0,
+        "events_4886": 0,
+        "events_4887": 0,
+        "failed_4768": 0,
+        "lines": 5787,
+        "multiple_record_groups": 0,
+        "records_in_multiple_record_groups": 0,
+        "repeated_target_record_ids": 0,
+        "security": 4619,
+        "success_domain_user_seconds": 0,
+        "success_with_certificate_value": 0,
+        "successful_4768": 0,
+        "successful_type15_16_17": 0,
+        "successful_type2": 0,
+        "unavailable_grouping_fields": 0,
+        "unknown_status": 0
+      },
+      "field_keys_4768": {
+        "CertIssuerName": 0,
+        "CertSerialNumber": 0,
+        "CertThumbprint": 0,
+        "PreAuthType": 0
+      },
+      "status_and_preauth": {},
+      "uncompressed_sha256": "b3f5ace551e525410b90bf5d871055d5107d3d05d06dab615bc6c0e1fbf91afb"
+    },
+    "variant8/logs/benign_days/ca.ecslogs": {
+      "counts": {
+        "any_certificate_value": 0,
+        "events_4768": 0,
+        "events_4886": 0,
+        "events_4887": 0,
+        "failed_4768": 0,
+        "lines": 32116,
+        "multiple_record_groups": 0,
+        "records_in_multiple_record_groups": 0,
+        "repeated_target_record_ids": 0,
+        "security": 26182,
+        "success_domain_user_seconds": 0,
+        "success_with_certificate_value": 0,
+        "successful_4768": 0,
+        "successful_type15_16_17": 0,
+        "successful_type2": 0,
+        "unavailable_grouping_fields": 0,
+        "unknown_status": 0
+      },
+      "field_keys_4768": {
+        "CertIssuerName": 0,
+        "CertSerialNumber": 0,
+        "CertThumbprint": 0,
+        "PreAuthType": 0
+      },
+      "status_and_preauth": {},
+      "uncompressed_sha256": "4a3ea6bf60462adf8a38d2f667e159cc06619ac4cfc06d324d905cc878e318f0"
+    },
+    "variant8/logs/benign_days/dc.ecslogs": {
+      "counts": {
+        "any_certificate_value": 0,
+        "events_4768": 6151,
+        "events_4886": 0,
+        "events_4887": 0,
+        "failed_4768": 0,
+        "lines": 312109,
+        "multiple_record_groups": 1639,
+        "records_in_multiple_record_groups": 3278,
+        "repeated_target_record_ids": 0,
+        "security": 302292,
+        "success_domain_user_seconds": 4512,
+        "success_with_certificate_value": 0,
+        "successful_4768": 6151,
+        "successful_type15_16_17": 0,
+        "successful_type2": 6151,
+        "unavailable_grouping_fields": 0,
+        "unknown_status": 0
+      },
+      "field_keys_4768": {
+        "CertIssuerName": 0,
+        "CertSerialNumber": 0,
+        "CertThumbprint": 0,
+        "PreAuthType": 6151
+      },
+      "status_and_preauth": {
+        "0/2": 6151
+      },
+      "uncompressed_sha256": "b6f5b66daaa4804779492c26f28393999d755468924be55f397343d31b1f818e"
+    },
+    "variant8/logs/benign_days/rootca.ecslogs": {
+      "counts": {
+        "any_certificate_value": 0,
+        "events_4768": 0,
+        "events_4886": 0,
+        "events_4887": 0,
+        "failed_4768": 0,
+        "lines": 32642,
+        "multiple_record_groups": 0,
+        "records_in_multiple_record_groups": 0,
+        "repeated_target_record_ids": 0,
+        "security": 25847,
+        "success_domain_user_seconds": 0,
+        "success_with_certificate_value": 0,
+        "successful_4768": 0,
+        "successful_type15_16_17": 0,
+        "successful_type2": 0,
+        "unavailable_grouping_fields": 0,
+        "unknown_status": 0
+      },
+      "field_keys_4768": {
+        "CertIssuerName": 0,
+        "CertSerialNumber": 0,
+        "CertThumbprint": 0,
+        "PreAuthType": 0
+      },
+      "status_and_preauth": {},
+      "uncompressed_sha256": "ecf856a23b03c982760ed395b152827cd304210d883496bf9e6dbe80efa6f084"
+    },
+    "variant9/logs/attack_day/ca.ecslogs": {
+      "counts": {
+        "any_certificate_value": 0,
+        "events_4768": 0,
+        "events_4886": 0,
+        "events_4887": 0,
+        "failed_4768": 0,
+        "lines": 5736,
+        "multiple_record_groups": 0,
+        "records_in_multiple_record_groups": 0,
+        "repeated_target_record_ids": 0,
+        "security": 4681,
+        "success_domain_user_seconds": 0,
+        "success_with_certificate_value": 0,
+        "successful_4768": 0,
+        "successful_type15_16_17": 0,
+        "successful_type2": 0,
+        "unavailable_grouping_fields": 0,
+        "unknown_status": 0
+      },
+      "field_keys_4768": {
+        "CertIssuerName": 0,
+        "CertSerialNumber": 0,
+        "CertThumbprint": 0,
+        "PreAuthType": 0
+      },
+      "status_and_preauth": {},
+      "uncompressed_sha256": "5d26e9722bf639731d4ba238534956340df46684c1ffa2b01ec041860c048f1d"
+    },
+    "variant9/logs/attack_day/dc.ecslogs": {
+      "counts": {
+        "any_certificate_value": 0,
+        "events_4768": 1110,
+        "events_4886": 0,
+        "events_4887": 0,
+        "failed_4768": 0,
+        "lines": 58349,
+        "multiple_record_groups": 298,
+        "records_in_multiple_record_groups": 596,
+        "repeated_target_record_ids": 0,
+        "security": 56297,
+        "success_domain_user_seconds": 812,
+        "success_with_certificate_value": 0,
+        "successful_4768": 1110,
+        "successful_type15_16_17": 0,
+        "successful_type2": 1110,
+        "unavailable_grouping_fields": 0,
+        "unknown_status": 0
+      },
+      "field_keys_4768": {
+        "CertIssuerName": 0,
+        "CertSerialNumber": 0,
+        "CertThumbprint": 0,
+        "PreAuthType": 1110
+      },
+      "status_and_preauth": {
+        "0/2": 1110
+      },
+      "uncompressed_sha256": "fb81479acb6a60b55f92309b9b0cd0ca095439af6f331930b249181b1c9ffd8d"
+    },
+    "variant9/logs/attack_day/rootca.ecslogs": {
+      "counts": {
+        "any_certificate_value": 0,
+        "events_4768": 0,
+        "events_4886": 0,
+        "events_4887": 0,
+        "failed_4768": 0,
+        "lines": 5804,
+        "multiple_record_groups": 0,
+        "records_in_multiple_record_groups": 0,
+        "repeated_target_record_ids": 0,
+        "security": 4593,
+        "success_domain_user_seconds": 0,
+        "success_with_certificate_value": 0,
+        "successful_4768": 0,
+        "successful_type15_16_17": 0,
+        "successful_type2": 0,
+        "unavailable_grouping_fields": 0,
+        "unknown_status": 0
+      },
+      "field_keys_4768": {
+        "CertIssuerName": 0,
+        "CertSerialNumber": 0,
+        "CertThumbprint": 0,
+        "PreAuthType": 0
+      },
+      "status_and_preauth": {},
+      "uncompressed_sha256": "e147cd5465158f04eca287975e82c95acce9a3e3ad420eb4f18c8d1f1f818ae6"
+    },
+    "variant9/logs/benign_days/ca.ecslogs": {
+      "counts": {
+        "any_certificate_value": 0,
+        "events_4768": 0,
+        "events_4886": 0,
+        "events_4887": 0,
+        "failed_4768": 0,
+        "lines": 32257,
+        "multiple_record_groups": 0,
+        "records_in_multiple_record_groups": 0,
+        "repeated_target_record_ids": 0,
+        "security": 26306,
+        "success_domain_user_seconds": 0,
+        "success_with_certificate_value": 0,
+        "successful_4768": 0,
+        "successful_type15_16_17": 0,
+        "successful_type2": 0,
+        "unavailable_grouping_fields": 0,
+        "unknown_status": 0
+      },
+      "field_keys_4768": {
+        "CertIssuerName": 0,
+        "CertSerialNumber": 0,
+        "CertThumbprint": 0,
+        "PreAuthType": 0
+      },
+      "status_and_preauth": {},
+      "uncompressed_sha256": "22a03ac75c284c8f84ded756284a056876da3b2488497d50850dabe63b27f378"
+    },
+    "variant9/logs/benign_days/dc.ecslogs": {
+      "counts": {
+        "any_certificate_value": 0,
+        "events_4768": 6061,
+        "events_4886": 0,
+        "events_4887": 0,
+        "failed_4768": 0,
+        "lines": 288710,
+        "multiple_record_groups": 1624,
+        "records_in_multiple_record_groups": 3262,
+        "repeated_target_record_ids": 0,
+        "security": 281628,
+        "success_domain_user_seconds": 4423,
+        "success_with_certificate_value": 0,
+        "successful_4768": 6061,
+        "successful_type15_16_17": 0,
+        "successful_type2": 6061,
+        "unavailable_grouping_fields": 0,
+        "unknown_status": 0
+      },
+      "field_keys_4768": {
+        "CertIssuerName": 0,
+        "CertSerialNumber": 0,
+        "CertThumbprint": 0,
+        "PreAuthType": 6061
+      },
+      "status_and_preauth": {
+        "0/2": 6061
+      },
+      "uncompressed_sha256": "be4c23d2c275765f8ba9ad9967a9c22262097a92f8bcffea1b2ef953b1a5e9ed"
+    },
+    "variant9/logs/benign_days/rootca.ecslogs": {
+      "counts": {
+        "any_certificate_value": 0,
+        "events_4768": 0,
+        "events_4886": 0,
+        "events_4887": 0,
+        "failed_4768": 0,
+        "lines": 32658,
+        "multiple_record_groups": 0,
+        "records_in_multiple_record_groups": 0,
+        "repeated_target_record_ids": 0,
+        "security": 25855,
+        "success_domain_user_seconds": 0,
+        "success_with_certificate_value": 0,
+        "successful_4768": 0,
+        "successful_type15_16_17": 0,
+        "successful_type2": 0,
+        "unavailable_grouping_fields": 0,
+        "unknown_status": 0
+      },
+      "field_keys_4768": {
+        "CertIssuerName": 0,
+        "CertSerialNumber": 0,
+        "CertThumbprint": 0,
+        "PreAuthType": 0
+      },
+      "status_and_preauth": {},
+      "uncompressed_sha256": "54d34b5f12d0a2a552e870c84a79f33ca577d250bd384da6f305465af8d9eae9"
+    }
+  },
+  "by_period": {
+    "all": {
+      "counts": {
+        "any_certificate_value": 0,
+        "events_4768": 58257,
+        "events_4886": 0,
+        "events_4887": 0,
+        "failed_4768": 0,
+        "lines": 3436144,
+        "multiple_record_groups": 15572,
+        "records_in_multiple_record_groups": 31209,
+        "repeated_target_record_ids": 0,
+        "security": 3239021,
+        "success_domain_user_seconds": 42620,
+        "success_with_certificate_value": 0,
+        "successful_4768": 58257,
+        "successful_type15_16_17": 0,
+        "successful_type2": 58257,
+        "unavailable_grouping_fields": 0,
+        "unknown_status": 0
+      },
+      "field_keys_4768": {
+        "CertIssuerName": 0,
+        "CertSerialNumber": 0,
+        "CertThumbprint": 0,
+        "PreAuthType": 58257
+      },
+      "status_and_preauth": {
+        "0/2": 58257
+      }
+    },
+    "attack_day": {
+      "counts": {
+        "any_certificate_value": 0,
+        "events_4768": 8835,
+        "events_4886": 0,
+        "events_4887": 0,
+        "failed_4768": 0,
+        "lines": 543780,
+        "multiple_record_groups": 2346,
+        "records_in_multiple_record_groups": 4701,
+        "repeated_target_record_ids": 0,
+        "security": 510215,
+        "success_domain_user_seconds": 6480,
+        "success_with_certificate_value": 0,
+        "successful_4768": 8835,
+        "successful_type15_16_17": 0,
+        "successful_type2": 8835,
+        "unavailable_grouping_fields": 0,
+        "unknown_status": 0
+      },
+      "field_keys_4768": {
+        "CertIssuerName": 0,
+        "CertSerialNumber": 0,
+        "CertThumbprint": 0,
+        "PreAuthType": 8835
+      },
+      "status_and_preauth": {
+        "0/2": 8835
+      }
+    },
+    "benign_days": {
+      "counts": {
+        "any_certificate_value": 0,
+        "events_4768": 49422,
+        "events_4886": 0,
+        "events_4887": 0,
+        "failed_4768": 0,
+        "lines": 2892364,
+        "multiple_record_groups": 13226,
+        "records_in_multiple_record_groups": 26508,
+        "repeated_target_record_ids": 0,
+        "security": 2728806,
+        "success_domain_user_seconds": 36140,
+        "success_with_certificate_value": 0,
+        "successful_4768": 49422,
+        "successful_type15_16_17": 0,
+        "successful_type2": 49422,
+        "unavailable_grouping_fields": 0,
+        "unknown_status": 0
+      },
+      "field_keys_4768": {
+        "CertIssuerName": 0,
+        "CertSerialNumber": 0,
+        "CertThumbprint": 0,
+        "PreAuthType": 49422
+      },
+      "status_and_preauth": {
+        "0/2": 49422
+      }
+    }
+  },
+  "files": 48,
+  "variants": 8
+}

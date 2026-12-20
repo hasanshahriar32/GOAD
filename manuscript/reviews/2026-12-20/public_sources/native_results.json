@@ -1,0 +1,564 @@
+{
+  "delivery": {
+    "serial_omitted": {
+      "export_first/reference/delayed": {
+        "correct_stage_0": 0,
+        "correct_stage_1": 0,
+        "correct_stage_2": 24,
+        "trajectories": 24,
+        "withdrawals": 0,
+        "wrong_across_stages": 0
+      },
+      "export_first/reference/other": {
+        "correct_stage_0": 72,
+        "correct_stage_1": 72,
+        "correct_stage_2": 72,
+        "trajectories": 72,
+        "withdrawals": 0,
+        "wrong_across_stages": 0
+      },
+      "export_first/strong_sql/delayed": {
+        "correct_stage_0": 0,
+        "correct_stage_1": 0,
+        "correct_stage_2": 24,
+        "trajectories": 24,
+        "withdrawals": 0,
+        "wrong_across_stages": 0
+      },
+      "export_first/strong_sql/other": {
+        "correct_stage_0": 72,
+        "correct_stage_1": 72,
+        "correct_stage_2": 72,
+        "trajectories": 72,
+        "withdrawals": 0,
+        "wrong_across_stages": 0
+      },
+      "issuance_first/reference/delayed": {
+        "correct_stage_0": 0,
+        "correct_stage_1": 0,
+        "correct_stage_2": 24,
+        "trajectories": 24,
+        "withdrawals": 0,
+        "wrong_across_stages": 0
+      },
+      "issuance_first/reference/other": {
+        "correct_stage_0": 72,
+        "correct_stage_1": 0,
+        "correct_stage_2": 72,
+        "trajectories": 72,
+        "withdrawals": 72,
+        "wrong_across_stages": 0
+      },
+      "issuance_first/strong_sql/delayed": {
+        "correct_stage_0": 0,
+        "correct_stage_1": 0,
+        "correct_stage_2": 24,
+        "trajectories": 24,
+        "withdrawals": 0,
+        "wrong_across_stages": 0
+      },
+      "issuance_first/strong_sql/other": {
+        "correct_stage_0": 72,
+        "correct_stage_1": 72,
+        "correct_stage_2": 72,
+        "trajectories": 72,
+        "withdrawals": 0,
+        "wrong_across_stages": 0
+      }
+    },
+    "serial_retained": {
+      "export_first/reference/delayed": {
+        "correct_stage_0": 0,
+        "correct_stage_1": 0,
+        "correct_stage_2": 24,
+        "trajectories": 24,
+        "withdrawals": 0,
+        "wrong_across_stages": 0
+      },
+      "export_first/reference/other": {
+        "correct_stage_0": 72,
+        "correct_stage_1": 72,
+        "correct_stage_2": 72,
+        "trajectories": 72,
+        "withdrawals": 0,
+        "wrong_across_stages": 0
+      },
+      "export_first/strong_sql/delayed": {
+        "correct_stage_0": 0,
+        "correct_stage_1": 0,
+        "correct_stage_2": 24,
+        "trajectories": 24,
+        "withdrawals": 0,
+        "wrong_across_stages": 0
+      },
+      "export_first/strong_sql/other": {
+        "correct_stage_0": 72,
+        "correct_stage_1": 72,
+        "correct_stage_2": 72,
+        "trajectories": 72,
+        "withdrawals": 0,
+        "wrong_across_stages": 0
+      },
+      "issuance_first/reference/delayed": {
+        "correct_stage_0": 0,
+        "correct_stage_1": 24,
+        "correct_stage_2": 24,
+        "trajectories": 24,
+        "withdrawals": 0,
+        "wrong_across_stages": 0
+      },
+      "issuance_first/reference/other": {
+        "correct_stage_0": 72,
+        "correct_stage_1": 72,
+        "correct_stage_2": 72,
+        "trajectories": 72,
+        "withdrawals": 0,
+        "wrong_across_stages": 0
+      },
+      "issuance_first/strong_sql/delayed": {
+        "correct_stage_0": 0,
+        "correct_stage_1": 24,
+        "correct_stage_2": 24,
+        "trajectories": 24,
+        "withdrawals": 0,
+        "wrong_across_stages": 0
+      },
+      "issuance_first/strong_sql/other": {
+        "correct_stage_0": 72,
+        "correct_stage_1": 72,
+        "correct_stage_2": 72,
+        "trajectories": 72,
+        "withdrawals": 0,
+        "wrong_across_stages": 0
+      }
+    }
+  },
+  "outcomes": {
+    "serial_omitted/full_export": {
+      "guarded_sql": {
+        "conflict": 0,
+        "correct": 24,
+        "deferred": 0,
+        "pairs": 24,
+        "retained": 24,
+        "uses": 24,
+        "wrong": 0
+      },
+      "reference": {
+        "conflict": 0,
+        "correct": 24,
+        "deferred": 0,
+        "pairs": 24,
+        "retained": 24,
+        "uses": 24,
+        "wrong": 0
+      },
+      "strong_sql": {
+        "conflict": 0,
+        "correct": 24,
+        "deferred": 0,
+        "pairs": 24,
+        "retained": 24,
+        "uses": 24,
+        "wrong": 0
+      }
+    },
+    "serial_omitted/no_export": {
+      "guarded_sql": {
+        "conflict": 0,
+        "correct": 0,
+        "deferred": 24,
+        "pairs": 96,
+        "retained": 24,
+        "uses": 24,
+        "wrong": 0
+      },
+      "reference": {
+        "conflict": 0,
+        "correct": 0,
+        "deferred": 24,
+        "pairs": 96,
+        "retained": 24,
+        "uses": 24,
+        "wrong": 0
+      },
+      "strong_sql": {
+        "conflict": 0,
+        "correct": 0,
+        "deferred": 24,
+        "pairs": 0,
+        "retained": 0,
+        "uses": 24,
+        "wrong": 0
+      }
+    },
+    "serial_omitted/one_export_omission": {
+      "guarded_sql": {
+        "conflict": 0,
+        "correct": 0,
+        "deferred": 96,
+        "pairs": 168,
+        "retained": 96,
+        "uses": 96,
+        "wrong": 0
+      },
+      "reference": {
+        "conflict": 0,
+        "correct": 0,
+        "deferred": 96,
+        "pairs": 168,
+        "retained": 96,
+        "uses": 96,
+        "wrong": 0
+      },
+      "strong_sql": {
+        "conflict": 0,
+        "correct": 72,
+        "deferred": 24,
+        "pairs": 72,
+        "retained": 72,
+        "uses": 96,
+        "wrong": 0
+      }
+    },
+    "serial_omitted/swap_affected": {
+      "guarded_sql": {
+        "conflict": 0,
+        "correct": 144,
+        "deferred": 72,
+        "pairs": 504,
+        "retained": 216,
+        "uses": 288,
+        "wrong": 72
+      },
+      "reference": {
+        "conflict": 0,
+        "correct": 144,
+        "deferred": 72,
+        "pairs": 504,
+        "retained": 216,
+        "uses": 288,
+        "wrong": 72
+      },
+      "strong_sql": {
+        "conflict": 0,
+        "correct": 144,
+        "deferred": 72,
+        "pairs": 216,
+        "retained": 144,
+        "uses": 288,
+        "wrong": 72
+      }
+    },
+    "serial_omitted/swap_unaffected": {
+      "guarded_sql": {
+        "conflict": 0,
+        "correct": 72,
+        "deferred": 72,
+        "pairs": 504,
+        "retained": 144,
+        "uses": 288,
+        "wrong": 144
+      },
+      "reference": {
+        "conflict": 0,
+        "correct": 72,
+        "deferred": 72,
+        "pairs": 504,
+        "retained": 144,
+        "uses": 288,
+        "wrong": 144
+      },
+      "strong_sql": {
+        "conflict": 0,
+        "correct": 72,
+        "deferred": 72,
+        "pairs": 216,
+        "retained": 72,
+        "uses": 288,
+        "wrong": 144
+      }
+    },
+    "serial_retained/full_export": {
+      "guarded_sql": {
+        "conflict": 0,
+        "correct": 24,
+        "deferred": 0,
+        "pairs": 24,
+        "retained": 24,
+        "uses": 24,
+        "wrong": 0
+      },
+      "reference": {
+        "conflict": 0,
+        "correct": 24,
+        "deferred": 0,
+        "pairs": 24,
+        "retained": 24,
+        "uses": 24,
+        "wrong": 0
+      },
+      "strong_sql": {
+        "conflict": 0,
+        "correct": 24,
+        "deferred": 0,
+        "pairs": 24,
+        "retained": 24,
+        "uses": 24,
+        "wrong": 0
+      }
+    },
+    "serial_retained/no_export": {
+      "guarded_sql": {
+        "conflict": 0,
+        "correct": 24,
+        "deferred": 0,
+        "pairs": 24,
+        "retained": 24,
+        "uses": 24,
+        "wrong": 0
+      },
+      "reference": {
+        "conflict": 0,
+        "correct": 24,
+        "deferred": 0,
+        "pairs": 24,
+        "retained": 24,
+        "uses": 24,
+        "wrong": 0
+      },
+      "strong_sql": {
+        "conflict": 0,
+        "correct": 24,
+        "deferred": 0,
+        "pairs": 24,
+        "retained": 24,
+        "uses": 24,
+        "wrong": 0
+      }
+    },
+    "serial_retained/one_export_omission": {
+      "guarded_sql": {
+        "conflict": 0,
+        "correct": 96,
+        "deferred": 0,
+        "pairs": 96,
+        "retained": 96,
+        "uses": 96,
+        "wrong": 0
+      },
+      "reference": {
+        "conflict": 0,
+        "correct": 96,
+        "deferred": 0,
+        "pairs": 96,
+        "retained": 96,
+        "uses": 96,
+        "wrong": 0
+      },
+      "strong_sql": {
+        "conflict": 0,
+        "correct": 96,
+        "deferred": 0,
+        "pairs": 96,
+        "retained": 96,
+        "uses": 96,
+        "wrong": 0
+      }
+    },
+    "serial_retained/swap_affected": {
+      "guarded_sql": {
+        "conflict": 144,
+        "correct": 144,
+        "deferred": 144,
+        "pairs": 576,
+        "retained": 288,
+        "uses": 288,
+        "wrong": 0
+      },
+      "reference": {
+        "conflict": 144,
+        "correct": 144,
+        "deferred": 144,
+        "pairs": 576,
+        "retained": 288,
+        "uses": 288,
+        "wrong": 0
+      },
+      "strong_sql": {
+        "conflict": 0,
+        "correct": 144,
+        "deferred": 144,
+        "pairs": 144,
+        "retained": 144,
+        "uses": 288,
+        "wrong": 0
+      }
+    },
+    "serial_retained/swap_unaffected": {
+      "guarded_sql": {
+        "conflict": 216,
+        "correct": 72,
+        "deferred": 216,
+        "pairs": 648,
+        "retained": 288,
+        "uses": 288,
+        "wrong": 0
+      },
+      "reference": {
+        "conflict": 216,
+        "correct": 72,
+        "deferred": 216,
+        "pairs": 648,
+        "retained": 288,
+        "uses": 288,
+        "wrong": 0
+      },
+      "strong_sql": {
+        "conflict": 0,
+        "correct": 72,
+        "deferred": 216,
+        "pairs": 72,
+        "retained": 72,
+        "uses": 288,
+        "wrong": 0
+      }
+    },
+    "v0/native_full_export": {
+      "guarded_sql": {
+        "conflict": 0,
+        "correct": 24,
+        "deferred": 0,
+        "pairs": 24,
+        "retained": 24,
+        "uses": 24,
+        "wrong": 0
+      },
+      "reference": {
+        "conflict": 0,
+        "correct": 24,
+        "deferred": 0,
+        "pairs": 24,
+        "retained": 24,
+        "uses": 24,
+        "wrong": 0
+      },
+      "strong_sql": {
+        "conflict": 0,
+        "correct": 24,
+        "deferred": 0,
+        "pairs": 24,
+        "retained": 24,
+        "uses": 24,
+        "wrong": 0
+      }
+    },
+    "v0/native_no_export": {
+      "guarded_sql": {
+        "conflict": 0,
+        "correct": 0,
+        "deferred": 24,
+        "pairs": 288,
+        "retained": 24,
+        "uses": 24,
+        "wrong": 0
+      },
+      "reference": {
+        "conflict": 0,
+        "correct": 0,
+        "deferred": 24,
+        "pairs": 288,
+        "retained": 24,
+        "uses": 24,
+        "wrong": 0
+      },
+      "strong_sql": {
+        "conflict": 0,
+        "correct": 0,
+        "deferred": 24,
+        "pairs": 0,
+        "retained": 0,
+        "uses": 24,
+        "wrong": 0
+      }
+    },
+    "v1/native_full_export": {
+      "guarded_sql": {
+        "conflict": 0,
+        "correct": 42,
+        "deferred": 0,
+        "pairs": 42,
+        "retained": 42,
+        "uses": 42,
+        "wrong": 0
+      },
+      "reference": {
+        "conflict": 0,
+        "correct": 42,
+        "deferred": 0,
+        "pairs": 42,
+        "retained": 42,
+        "uses": 42,
+        "wrong": 0
+      },
+      "strong_sql": {
+        "conflict": 0,
+        "correct": 42,
+        "deferred": 0,
+        "pairs": 42,
+        "retained": 42,
+        "uses": 42,
+        "wrong": 0
+      }
+    },
+    "v1/native_no_export": {
+      "guarded_sql": {
+        "conflict": 0,
+        "correct": 42,
+        "deferred": 0,
+        "pairs": 42,
+        "retained": 42,
+        "uses": 42,
+        "wrong": 0
+      },
+      "reference": {
+        "conflict": 0,
+        "correct": 42,
+        "deferred": 0,
+        "pairs": 42,
+        "retained": 42,
+        "uses": 42,
+        "wrong": 0
+      },
+      "strong_sql": {
+        "conflict": 0,
+        "correct": 42,
+        "deferred": 0,
+        "pairs": 42,
+        "retained": 42,
+        "uses": 42,
+        "wrong": 0
+      }
+    }
+  },
+  "schema": {
+    "v0": {
+      "attributes_contain_upn": 0,
+      "issuances": 24,
+      "selected_serial": 0,
+      "separate_san": 0,
+      "serial": 0,
+      "serial_agrees": 0,
+      "successful_uses": 24
+    },
+    "v1": {
+      "attributes_contain_upn": 0,
+      "issuances": 48,
+      "selected_serial": 0,
+      "separate_san": 48,
+      "serial": 48,
+      "serial_agrees": 48,
+      "successful_uses": 42
+    }
+  }
+}
