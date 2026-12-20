@@ -1,7 +1,7 @@
 \section{Introduction}
 \label{sec:introduction}
 
-In Active Directory Certificate Services (AD CS), a restored certificate template shows its current settings. It may omit a change that was in effect when an earlier certificate was issued. The certificate authority (CA) records that it completed a request. The key distribution center (KDC) records the subsequent Kerberos certificate authentication~\cite{microsoft2025pkinit}. Neither record answers the question on its own: which request produced the certificate used in that authentication?
+In Active Directory Certificate Services (AD CS), a restored certificate template shows its current settings. It may omit a change that was in effect when an earlier certificate was issued. The certificate authority (CA) records that it completed a request. The key distribution center (KDC) records the subsequent Kerberos certificate authentication~\cite{microsoft2025pkinit}. An investigator must connect the two records to determine which request produced the certificate that was used.
 
 Joint defensive guidance recommends collecting both sources~\cite{acsc2024ad}. Windows certificate mapping adds another distinction because it governs which account the KDC accepts for a certificate~\cite{microsoft2025strongbinding}. We ask what can be inferred about the issuance and its timing when fields are missing, records arrive late, or the two sources disagree.
 
@@ -14,7 +14,7 @@ A tool such as Certipy identifies risky configuration~\cite{lyak2021certipy}. Wh
 \begin{itemize}
 \item \textbf{Certificate lineage.} We state what certificate fields, time bounds and source assumptions justify an issuance-to-use link. A guarded SQL query reproduces the identity decisions on the evaluated projection, giving a second implementation of the evidence rules. We use directory changes separately to test whether the issuance overlapped an observed policy change.
 \item \textbf{Windows comparisons.} The study checks 72 certificate cases. On the 24 concurrent uses, we measure what each method can still identify when records are withheld. We count correct definite links, cases left unresolved and alternatives retained for review. The count of alternatives quantifies review-set size.
-\item \textbf{Sensitivity and cost.} The constructed histories vary export integrity and temporal uncertainty. The closed-batch replay tests when matching uses jointly adds a link and when an erroneous CA row propagates an error. Retained-history runs measure the cost of recomputing decisions as observations accumulate. A loss sensitivity analysis shows which relative costs favor a conservative overlap decision.
+\item \textbf{Sensitivity and cost.} The constructed histories vary export integrity and temporal uncertainty. We test which links require a closed batch, whether simple elimination suffices and how a wrong CA mapping propagates to an unidentified use. Retained-history runs measure the cost of recomputing decisions as observations accumulate. A loss sensitivity analysis shows which relative costs favor a conservative overlap decision.
 \end{itemize}
 
 \subsection{Paper Organization}

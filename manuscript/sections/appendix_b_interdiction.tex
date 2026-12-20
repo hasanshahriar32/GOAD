@@ -12,7 +12,7 @@ This study tests preventive permission revocation under assigned disruption cost
 We model the defensive interaction on the identity multigraph $\mathcal{G} = (\mathcal{V}, \mathcal{E})$ as a non-cooperative Stackelberg game:
 \begin{enumerate}
     \item \textbf{Leader (Defender):} Moves first by selecting a subset of permission edges $E_{\text{cut}} \subseteq \mathcal{E}$ to revoke, subject to a maximum operational disruption budget $B_{\text{ops}} \in \mathbb{R}^+$.
-    \item \textbf{Follower (Attacker):} Fully observes the pruned graph $\mathcal{G}' = (\mathcal{V}, \mathcal{E} \setminus E_{\text{cut}})$ and executes an optimal, cost-minimizing attack path $p^* \in \mathcal{P}(\mathcal{G}')$ connecting an unprivileged foothold $u_{\text{source}}$ to high-value target assets $\mathcal{T}_{\text{target}}$.
+    \item \textbf{Follower.} For each still-connected pair $(s_i,t_i)$ the follower can choose a least-cost surviving route. A disconnected pair has no such route.
 \end{enumerate}
 
 \paragraph{Heterogeneous Operational Revocation Costs}
@@ -27,9 +27,9 @@ In enterprise Active Directory environments, revoking different permission types
 The assigned disruption labels are high for changes to user-role workflows, medium for changes to administrative synchronization, and low for template-enrollment reconfiguration.
 
 
-Let $\mathcal G_{\mathrm{cut}}=(\mathcal V,\mathcal E\setminus E_{\mathrm{cut}})$ denote the residual graph. The defender's optimization problem is:
+Let $\mathcal G_{\mathrm{cut}}=(\mathcal V,\mathcal E\setminus E_{\mathrm{cut}})$ denote the residual graph. Let $E_b$ contain the immutable edges and $(s_i,t_i)$ the $k$ queried pairs. The defender maximizes the following utility over $E_{\text{cut}}\subseteq\mathcal E\setminus E_b$
 \begin{equation}
-\fitmath{\begin{gathered}\max_{E_{\text{cut}} \subseteq \mathcal{E}}\mathcal{U}_{\text{def}}(E_{\text{cut}}, p^*(E_{\text{cut}})) = \\
+\fitmath{\begin{gathered}\mathcal{U}_{\text{def}}(E_{\text{cut}}) = \\
 \sum_{i=1}^k \mathbb{I}\left[\text{Path}(s_i\rightsquigarrow t_i)=\emptyset\text{ in }\mathcal G_{\mathrm{cut}}\right]\\
 -\lambda\sum_{e\in E_{\text{cut}}}c(e)\end{gathered}}
 \end{equation}
@@ -37,17 +37,17 @@ Let $\mathcal G_{\mathrm{cut}}=(\mathcal V,\mathcal E\setminus E_{\mathrm{cut}})
 \fitmath{\begin{gathered}\text{subject to} \quad  \sum_{e \in E_{\text{cut}}} c(e) \le B_{\text{ops}}\end{gathered}}
 \label{eq:budget_constraint}
 \end{equation}
-where $\mathbb{I}[\cdot]$ is the indicator function, $\lambda \ge 0$ is a regularizing trade-off parameter, and the follower's best response is:
+where $\mathbb{I}[\cdot]$ is the indicator function. The penalty weight satisfies $\lambda\ge 0$. The evaluation sets $\lambda=0$ and reports the fraction of disconnected pairs. For a pair with a surviving route, the follower's best response is:
 \begin{equation}
-\fitmath{p^*(E_{\text{cut}}) = \arg\min_{p \in \mathcal{P}(\mathcal G_{\mathrm{cut}})} \sum_{e \in p} w_{\text{attack}}(e)}
+\fitmath{p_i^*(E_{\text{cut}}) \in \arg\min_{p \in \mathcal{P}_{s_i,t_i}(\mathcal G_{\mathrm{cut}})} \sum_{e \in p} w_{\text{attack}}(e)}
 \end{equation}
 
 \subsection{Computational Complexity: NP-Hardness of Multi-Principal Access Interdiction}
-We now prove that finding the optimal edge revocation strategy to neutralize multiple compromise paths under budget constraints is intractable.
+For the general pair problem we allow arbitrary ordered pairs and rational costs. At $\lambda=0$, asking whether the objective reaches $k$ asks whether every pair can be disconnected within budget. This is a directed multicut decision problem. The reduction below permits unrestricted graph structure and costs beyond the experimental ranges. It establishes no hardness result for a fixed AD schema. In particular, separating all sources from a common target reduces to a minimum cut by adding a super-source with arcs costing more than the budget.
 
 \begin{theorem}[NP-Hardness of Multi-Principal Access Interdiction]
 \label{thm:nphardness}
-Let $\mathcal{G} = (\mathcal{V}, \mathcal{E})$ be a directed identity multigraph with positive binary-encoded rational edge revocation costs and budget, and let $\mathcal{P}_{\text{forbidden}} = \{(s_1, t_1), \dots, (s_k, t_k)\}$ be $k \ge 3$ source-target compromise pairs, with $k$ part of the input. Pairs may share endpoints; no endpoint-disjoint restriction is asserted. The Multi-Principal Access Interdiction (MPAI) problem, which decides whether there exists $E_{\text{cut}} \subseteq \mathcal{E}$ with $\sum_{e \in E_{\text{cut}}} c(e) \le B_{\text{ops}}$ such that all paths in $\mathcal{P}_{\text{forbidden}}$ are severed, is NP-complete.
+Let $\mathcal{G} = (\mathcal{V}, \mathcal{E})$ be a directed multigraph with positive binary-encoded rational revocation costs and a nonnegative rational budget, and let $\mathcal{P}_{\text{forbidden}} = \{(s_1, t_1), \dots, (s_k, t_k)\}$ be $k \ge 3$ source-target compromise pairs, with $k$ part of the input. Pairs may share endpoints; no endpoint-disjoint restriction is asserted. The Multi-Principal Access Interdiction (MPAI) problem, which decides whether there exists $E_{\text{cut}} \subseteq \mathcal{E}$ with $\sum_{e \in E_{\text{cut}}} c(e) \le B_{\text{ops}}$ such that all paths in $\mathcal{P}_{\text{forbidden}}$ are severed, is NP-complete.
 \end{theorem}
 
 \begin{proof}
@@ -56,41 +56,24 @@ We establish membership in NP and provide a polynomial-time reduction from the N
 \paragraph{Part 1: Membership in NP.}
 Given a candidate cut set $E_{\text{cut}} \subseteq \mathcal{E}$:
 \begin{enumerate}
-    \item We compute $\sum_{e \in E_{\text{cut}}} c(e)$ in $\mathcal{O}(|E_{\text{cut}}|)$ time and verify the budget condition (\ref{eq:budget_constraint}).
+    \item We sum the selected rational costs and check (\ref{eq:budget_constraint}). A common denominator obtained by multiplying the input denominators has bit length at most their total bit length, so exact comparison takes polynomial time.
     \item We construct the residual graph $\mathcal{G}' = (\mathcal{V}, \mathcal{E} \setminus E_{\text{cut}})$ in $\mathcal{O}(|\mathcal{V}| + |\mathcal{E}|)$ time.
-    \item For each $(s_i, t_i) \in \mathcal{P}_{\text{forbidden}}$, we run Breadth-First Search (BFS) in $\mathcal{G}'$ starting from $s_i$ to verify that $t_i$ is unreachable in $\mathcal{O}(k \cdot (|\mathcal{V}| + |\mathcal{E}|))$ time.
+    \item For each $(s_i, t_i) \in \mathcal{P}_{\text{forbidden}}$, we run Breadth-First Search (BFS) in $\mathcal{G}'$ starting from $s_i$ to verify that $t_i$ is unreachable in $\mathcal{O}(k \cdot (|\mathcal{V}| + |\mathcal{E}|))$ total graph operations.
 \end{enumerate}
 Because all checks execute in deterministic polynomial time, $\text{MPAI} \in \text{NP}$.
 
 \paragraph{Part 2: Reduction from Directed Multiway Cut.}
-The source problem asks whether deleting at most $W$ nonterminal vertices of a directed graph $H$ disconnects every ordered pair of distinct terminals. We may assume $W$ is at most the number of nonterminals and that there are at least two terminals.
+In the reduction $E_b$ is empty. The source problem asks whether deleting at most $W$ nonterminal vertices of a directed graph $H$ disconnects every ordered pair of distinct terminals. We may assume $W$ is at most the number of nonterminals and that there are at least two terminals.
 
 Replace each nonterminal $v$ by an input copy $v_{\mathrm{in}}$ and an output copy $v_{\mathrm{out}}$ with one edge of cost $1$ from input to output. Retain each terminal as a single vertex. Represent each original arc by an edge from the output of its tail to the input of its head, using the terminal itself when either endpoint is a terminal. Give every such edge cost $W+1$. Add a new isolated source and target, include their ordered pair, and take every ordered pair of distinct original terminals as the other forbidden pairs. The isolated pair ensures at least three pairs even for two terminals. Set the edge revocation budget to $W$.
 
 Any budget-feasible cut can remove only the unit-cost edges. A terminal-to-terminal path exists in the transformed graph exactly when one exists after deleting the corresponding nonterminals in $H$. The isolated pair is disconnected for every cut. A vertex deletion set and its corresponding edge cut therefore have equal cost and satisfy equivalent feasibility conditions. The construction uses at most twice as many vertices as $H$ plus two, one added internal edge per nonterminal, and a quadratic number of terminal pairs. Together with polynomial verification this proves NP-completeness of the stated pair problem.
 \end{proof}
 
-\subsection{Co-Adaptive Stackelberg vs. Static Greedy Interdiction}
-The degree-based baseline ranks edges by local connectivity. Static cost-aware greedy ranks edges once by initial shortest-path participation divided by assigned cost. A selected cut can make a later edge redundant or expose a new shortest path, so that ranking can become stale. The adaptive policy recomputes the ranking after every cut. We evaluate the resulting methods as research comparators on the same instances.
+\subsection{Remediation evaluation}
+We compared four policies on the same 30 generated identity graphs. Random cut selects eligible edges within budget. Degree centrality favors edges incident to high-degree vertices. Static greedy ranks candidates once by shortest-path participation per unit cost. The adaptive heuristic recomputes paths and disconnection gains after each cut. The objective counts disconnected pairs regardless of which surviving route a follower would choose. The heuristic supplies no certificate of optimality.
 
-The \textbf{Co-Adaptive Stackelberg policy} recomputes surviving shortest paths and the marginal number of disconnected pairs after each cut. Its assigned low-cost candidates include \texttt{Enroll} and \texttt{EnablesEnrollment} edges at the CA boundary ($c = 1.0$). It chooses edges sequentially and has no exact optimum certificate. We score the number of disconnected pairs, which is independent of which surviving shortest path a follower would take.
-
-\subsection{Operational Edge Immutability ($E_b \subsetneq E$) and Provenance-Cone Scalability}
-AD graph-hardening research recognizes that access dependencies can constrain feasible changes~\cite{goel2024hardening}. We model those dependencies by requiring $e \notin E_b$ (\texttt{blockable = False}). In the metadata-preserving rerun the adaptive policy disconnects $98.5 \pm 4.0\%$ of pairs at $B_{\text{ops}}=24$, compared with $97.6 \pm 6.5\%$ for static greedy. The historical paired $t$-test gives $p=0.0635$, and the historical asymptotic Wilcoxon test gives $p=0.0431$. Exact signed-rank enumeration gives $p=0.0625$. Section~\ref{sec:evaluation} reports adjusted $p=0.25$ for both procedures after the correction, leaving the budget-24 difference above the threshold. The mean remaining fraction of connected pairs is about $1.5\%$ on the tested instances.
-
-The historical cone timing and the whole-graph timing evaluated different numbers of source--target queries. Section~\ref{sec:evaluation} compares identical queries using a path-preserving projection. We retain each endpoint and all vertices on queried source--target paths with their original edge attributes. The two methods therefore test the same reachability objective. The comparison includes the cost of building the projection.
-
-\paragraph{Exact small-instance audit and metadata preservation}
-We audited 60 cases over 30 graphs with seven nodes and twelve edges. The comparison includes exhaustive enumeration, the historical adaptive policy, its metadata-preserving correction and static greedy. During candidate scoring, the old implementation restored only the removed edge's cost and lost its relation metadata. The corrected policy restores all attributes and attains the optimal pair count in 43/60 cases, compared with 46/60 for the historical version and 21/60 for static greedy. The corrected policy's largest gap is two pairs. The large-instance figures still describe the historical implementation.
-
-\subsection{Remediation Evaluation}
-We evaluated our Co-Adaptive Stackelberg policy against three standard remediation baselines across 30 generated identity graphs:
-\begin{enumerate}
-    \item \textbf{Random Cut:} Selects arbitrary reachable edges within budget.
-    \item \textbf{Degree Centrality:} Selects edges incident to the highest-degree nodes.
-    \item \textbf{Static Greedy:} Ranks participation in initially selected shortest paths once, divided by assigned revocation cost, then cuts feasible edges in that order.
-    \item \textbf{Co-Adaptive Stackelberg (Ours):} Applies the sequential reachability heuristic to the interdiction formulation under heterogeneous operational disruption costs and operational edge immutability ($E_b \subsetneq E$).
-\end{enumerate}
+Some dependencies preclude revocation~\cite{goel2024hardening}. We therefore exclude every edge marked immutable. During candidate scoring the historical implementation restored an edge's cost but lost its other attributes. The corrected policy restores all attributes. Table~\ref{tab:stackelberg_results} and Figure~\ref{fig:stackelberg_convergence} use the corrected comparison.
 
 \input{generated/interdiction_recheck_evidence}
 
@@ -101,20 +84,19 @@ We evaluated our Co-Adaptive Stackelberg policy against three standard remediati
 \label{fig:stackelberg_convergence}
 \end{figure}
 
-\paragraph{Operational Immutability Plateau and the Runtime Defense Residual}
-The modeled instances hold some operational dependencies fixed ($E_b \subsetneq E$). In Table~\ref{tab:stackelberg_results} and Figure~\ref{fig:stackelberg_convergence}, the adaptive policy disconnects \textbf{$98.5 \pm 4.0\%$} of pairs at $B_{\text{ops}}=24$ against $97.6 \pm 6.5\%$ for static greedy.
-The mean residual for these instances, costs and immutable edges is approximately $1.5\%$. The measured value depends on the selected graphs and policy. Runtime monitoring can help investigate activity that remains possible after applying a preventive policy.
+\paragraph{Residual connectivity}
+At budget 24 the corrected policy disconnected $98.5 \pm 4.0\%$ of queried pairs, compared with $97.6 \pm 6.5\%$ for static greedy. The remaining $1.5\%$ is an average for these instances and assigned costs.
 
 \paragraph{Exact paired sensitivity and multiple comparisons}
 At budget 24, the saved analysis has five nonzero paired differences out of 30, all favoring the adaptive rule, with mean gain 0.94 percentage points. Enumerating $2^5=32$ sign flips gives the two-sided exact signed-rank result $p=0.0625$. The earlier asymptotic Wilcoxon result was $p=0.0431$ and the paired $t$-test gave $p=0.0635$. In the original eight-test family, Holm adjustment~\cite{dey2024stepwise} left only budget 6 below 0.05. We reran the 30 graphs at four budgets and restored complete edge attributes after scoring each candidate. The independent traversal checks 120 outcomes and 11,100 reachability queries, reproducing all 120 historical adaptive and 120 static-greedy percentages. The correction changes nine disconnection outcomes and 24 cut counts. Table~\ref{tab:stackelberg_results} reports the new eight-test family. Budget 6 meets the threshold by both procedures. Budget 18 meets it by exact signed rank only (adjusted $p=0.02344$, paired-$t$ adjusted $p=0.05138$). Budget 24 exceeds it by both (adjusted $p=0.25$). The ranks use exact fractions and exclude zero differences. These tests describe the saved synthetic graphs.
 
 \paragraph{Corrected Revoked-Edge Count}
-At $B_{\text{ops}} = 24$, static greedy revokes \textbf{10.9 edges} on average ($10.9 \pm 0.9$). The corrected adaptive rerun averages \textbf{5.7 edges} ($5.7 \pm 2.3$), a \textbf{47.7\% reduction in revoked-edge count}. The historical policy averaged 6.0 edges and still appears separately in the archived source, results and figure. The reported costs are assigned model weights. Assessing actual administrator effort and disruption requires deployment observations.
+At $B_{\text{ops}} = 24$, static greedy revokes \textbf{10.9 edges} on average ($10.9 \pm 0.9$). The corrected adaptive rerun averages \textbf{5.7 edges} ($5.7 \pm 2.3$), a \textbf{47.7\% reduction in revoked-edge count}. The earlier implementation averaged 6.0 edges. Edge counts cannot establish administrator effort or service disruption.
 
 \input{generated/projection_evidence}
 
 \paragraph{Stronger dynamic baselines on exact instances}
-We added two dynamic gain-per-cost comparators on the same 60 exact instances. One considers each feasible edge and the other also considers pairs. Both recompute gain after making a cut and apply declared cost, set size and lexicographic tie breaks. Independent exhaustive traversal reproduced every optimum and checked cost and immutability constraints. Single-edge dynamic greedy attained the optimum in 45/60 cases, two-edge lookahead in 56/60 and the corrected adaptive policy in 43/60. Each has a maximum gap of two pairs. Static greedy reaches the optimum in 21/60 and has a maximum gap of four. The two-edge method searches more subsets, so the comparison concerns solution quality on these cases.
+A separate comparison used 30 graphs with seven vertices and twelve edges at two budgets each. We compared two dynamic gain-per-cost rules with exhaustive enumeration over these 60 instances. One considers each feasible edge and the other also considers pairs. Both recompute gain after making a cut and apply declared cost, set size and lexicographic tie breaks. Independent exhaustive traversal reproduced every optimum and checked cost and immutability constraints. Single-edge dynamic greedy attained the optimum in 45/60 cases, two-edge lookahead in 56/60 and the corrected adaptive policy in 43/60. Each has a maximum gap of two pairs. Static greedy reaches the optimum in 21/60 and has a maximum gap of four. The two-edge method searches more subsets. The historical adaptive policy matched 46 optima before the metadata correction.
 
 \paragraph{Scalability via Provenance-Cone Guidance}
 The historical depth-limited cone benchmark drops some queried source--target pairs. Its nominal $N=5,000$ graph actually contains 4,551 nodes, and its $1,246.3\times$ timing ratio compares different pair tasks. It therefore does not establish equal-task solver acceleration or online response latency.

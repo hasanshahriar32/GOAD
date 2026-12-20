@@ -25,3 +25,8 @@ if __name__ == '__main__':
     check_output(ORDER / 'score.py', ORDER / 'results.tsv')
     check_output(HERE / 'crossed_masks.py', HERE / 'results.tsv', CLOSED / 'decisions.json')
     subprocess.run([sys.executable, '-B', HERE / 'check_bridge_integrity.py'], check=True)
+    diagnostics = REVIEWS / '2026-12-19'
+    for name in ('forced_links', 'delivery_order', 'direct_match'):
+        check_output(diagnostics / (name + '.py'), diagnostics / (name + '.json'))
+    checks = REVIEWS / '2026-12-20'
+    check_output(checks / 'check_joint.py', checks / 'joint_checks.json')

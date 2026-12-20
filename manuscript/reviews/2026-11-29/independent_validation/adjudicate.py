@@ -19,7 +19,7 @@ from local_certificate_decision import local_decision
 from thesis_research.src.lineage_constraints.engine import LineageEngine, Observation, TimeRange
 from thesis_research.src.lineage_constraints.sql_lineage import SQLiteLineage
 
-METHODS = ("reference", "guarded_sql", "strong_sql", "local_exclusion")
+METHODS = ("reference", "guarded_sql", "strong_sql", "local_exclusion", "direct_match")
 ROSTER = ("case_id", "site", "block", "disposition", "reason", "auth_id", "followup")
 SUPPORT = ("case_id", "stage", "verdict", "supported_issuance", "rationale", "source_locator")
 PHYSICAL = ("case_id", "verdict", "physical_issuance", "rationale", "source_locator")
@@ -186,8 +186,7 @@ def frozen(kind, roster, evidence, rows):
                 implementation={p.name: digest(p.read_bytes()) for p in SOURCE_FILES}, rows=rows)
 
 
-def predict(roster, evidence, path):
-    cases, stages = load_inputs(roster, evidence)
+def predict_rows(cases, stages):
     decisions = []
     for (case, stage), records in sorted(stages.items()):
         observations = [observation(r) for r in records.values()]
@@ -209,7 +208,15 @@ def predict(roster, evidence, path):
         status, _, candidates = methods["reference"]
         methods["local_exclusion"] = local_decision(
             methods["strong_sql"][2], candidates, conflict=status == "conflicting_evidence")
+        local = methods["local_exclusion"]
+        methods["direct_match"] = (local if local[0] == "strong_match" else
+                                   (status if status == "conflicting_evidence" else "defer", None, candidates))
         decisions.append(dict(case_id=case, stage=stage, methods=methods))
+    return decisions
+
+
+def predict(roster, evidence, path):
+    decisions = predict_rows(*load_inputs(roster, evidence))
     output(path, frozen("predictions", roster, evidence, decisions))
 
 

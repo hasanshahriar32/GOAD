@@ -2,9 +2,11 @@ Dear Editor,
 
 Please consider “CertGraph: Revisable Certificate Lineage for Active Directory Certificate Services under Incomplete Evidence” as a research article for Computers & Security. It addresses a decision that arises in a certificate investigation. Given incomplete issuance and authentication records, when can an investigator name the request that supplied the certificate?
 
-We verified 66 successful authentications and six rejections in controlled Windows environments. On the 24 concurrent uses, a latest-issuance heuristic identified six correctly. A more informative comparison emerged when four issuances and four uses were present but one use lacked its certificate identifiers. A one-to-one assignment recovered the fourth parent when the CA mappings were accurate. When the hidden certificate belonged to one of two deliberately transposed CA rows, the same rule propagated a wrong attribution to that use in each of 72 constructed snapshots. This distinction matters to a reviewer deciding whether to report a definite link or seek more evidence.
+We verified 66 successful certificate authentications and six rejections in controlled Windows workloads. Every successful use carried both a serial and a fingerprint. We then replayed the 24 concurrent uses in six batches to separate missing issuance evidence from missing authentication identifiers. With one export row missing, accepting three direct matches and deferring the fourth use retained all four true pairs while reducing the review set from seven pairs to four.
 
-The accompanying supplement reproduces the reported linkage comparisons from deidentified decision data. The versioned archive of selected evidence has public metadata and restricted files (https://doi.org/10.5281/zenodo.24221331). Rechecking the underlying certificate labels requires authorized access.
+When one authentication was deliberately redacted, a closed batch allowed the remaining link to be inferred. The same inference propagated an error when a CA row identified the wrong certificate. We show why simple elimination suffices for every forced link in a feasible four-use batch and verify that result exhaustively. These findings identify which assumptions an investigator should check before reporting a link.
+
+The supplement includes the decision data, code and replay checks. Selected certificate evidence is also tracked in the study repository. The versioned Zenodo deposit has restricted files (https://doi.org/10.5281/zenodo.24221331). The later comparative analyses accompany the manuscript separately.
 
 Sincerely,
 Md. Hasan Shahriar, hasanshahriar32@gmail.com

@@ -1,0 +1,47 @@
+{
+  "all_4_by_4": {
+    "feasible": 37823,
+    "forced": 78864,
+    "graphs": 65536,
+    "graphs_with_excess_candidates": 540,
+    "graphs_with_forced_disagreement": 0,
+    "infeasible": 27713
+  },
+  "five_by_five_witness": {
+    "feasible": 1,
+    "forced": 1,
+    "graphs": 1,
+    "graphs_with_excess_candidates": 1,
+    "graphs_with_forced_disagreement": 1
+  },
+  "guarded": {
+    "correct": 1032,
+    "deferred": 5112,
+    "feasible": 1536,
+    "forced": 1032,
+    "graphs": 1536,
+    "graphs_with_excess_candidates": 36,
+    "graphs_with_forced_disagreement": 0,
+    "wrong": 0
+  },
+  "strong_first": {
+    "correct": 1944,
+    "deferred": 4200,
+    "feasible": 1536,
+    "forced": 1944,
+    "graphs": 1536,
+    "graphs_with_excess_candidates": 36,
+    "graphs_with_forced_disagreement": 0,
+    "wrong": 0
+  },
+  "transposed": {
+    "correct": 288,
+    "deferred": 0,
+    "feasible": 144,
+    "forced": 576,
+    "graphs": 144,
+    "graphs_with_excess_candidates": 0,
+    "graphs_with_forced_disagreement": 0,
+    "wrong": 288
+  }
+}

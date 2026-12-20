@@ -1,6 +1,6 @@
 # Independent certificate-lineage adjudication
 
-This kit compares four frozen per-use methods on the same independently supplied, previously recorded evidence. The roster and snapshots shipped with it are empty. The software fixture in `test_adjudicate.py` contains invented records for testing. Neither file set contributes external validation cases to the paper.
+This kit compares five frozen per-use methods on the same independently supplied, previously recorded evidence. The roster and snapshots shipped with it are empty. The software fixture in `test_adjudicate.py` contains invented records for testing. Neither file set contributes external validation cases to the paper.
 
 ## Question and population
 
@@ -20,7 +20,7 @@ Each JSONL object has case_id, integer stage (1 or 2) and a records array. Stage
 
 ## Freeze order and blinding
 
-Use Python 3.10 or newer from within the GOAD checkout. All commands below run in this kit directory. WORK stands for an existing private working directory containing the two populated input files.
+Use Python 3.10 or newer in the extracted kit or GOAD checkout. All commands below run in this kit directory. WORK stands for an existing private working directory containing the two populated input files.
 
 ```sh
 python3 adjudicate.py prepare WORK/roster.csv WORK/evidence.jsonl WORK/packets
@@ -51,7 +51,7 @@ Prespecify stage 1 as the primary comparison. For each method report unsupported
 
 Report stage 2 independently with its follow-up coverage. Show the screening flow and block-level results, reference versus guarded SQL discrepancies, and changes in chosen or retained issuance for each paired follow-up. Use the frozen per-case predictions and labels to inspect unexpected results. Report physical-known and support-assessed denominators by site, block and stage. Account for clustering by site, block and repeated use before reporting uncertainty; repeated method evaluations are paired. With one or few sites, emphasize descriptive paired counts and avoid population prevalence claims. This retrospective case evaluation measures method decisions. Investigator time or decision benefit requires actual investigator observations under a separately assigned study.
 
-Run the self-test with `python3 -m unittest -v test_adjudicate.py`.
+Run the self-test with `python3 -B -m unittest discover -v`.
 
 The additional local-elimination comparator accepts a unique strong match or, when no strong match exists, a sole compatible issuance. It records which branch supplied its answer. Conflicting evidence triggers abstention. Its support and physical outcomes are scored on the same cases and at the same cutoffs as the other methods. Leave a physically known outside-pool parent in the physical scoring sheet even when the local comparator selects an observed substitute. The primary paired contrast remains reference versus strong SQL. The joint assignment requires a separate batch-level completeness and distinct-use assessment.
 
@@ -77,4 +77,28 @@ The custodian keeps a mapping from each opaque batch code to its four case IDs a
 
 In each basis field, record the evidence locator and what it establishes, or the reason the judgment is unknown. Keep the follow-up and the physical answer key separate from the initial support packets. Freeze each reviewer's original batch sheet with its accompanying stage support sheet. Reconcile differences and record the reason without consulting predictions or the physical labels.
 
-Score joint assignment in two ways. For the primary policy, permit forced links when all three premises are supported at that stage and a feasible assignment exists. Record a deferred decision for an unsupported premise or when feasible assignments disagree. Report the reason. For the exploratory comparison, show what the same rule would have returned if it assumed the batch was closed. Report those outputs separately. Use the same staged candidate sets and physical scoring key as the per-use comparison. Report screened batches and their eligibility, per-method correct and wrong definite links, unresolved uses, true-candidate retention, and changes after follow-up. Report by batch and site. Keep all of the screened but unsupported groups in the eligibility denominator. The existing command-line scorer covers the per-use outcomes. The batch sheet records additional judgments for this extension. The repeat-use, missing-parent and transposition results already in the manuscript come from constructed controls on the lab records.
+Score joint assignment in two ways. For the primary policy, permit forced links when all three premises are supported at that stage and a feasible assignment exists. Record a deferred decision for an unsupported premise or when feasible assignments disagree. Report the reason. For the exploratory comparison, show what the same rule would have returned if it assumed the batch was closed. Report those outputs separately. Use the same staged candidate sets and physical scoring key as the per-use comparison. Report screened batches and their eligibility, per-method correct and wrong definite links, unresolved uses, true-candidate retention, and changes after follow-up. Report by batch and site. Keep all of the screened but unsupported groups in the eligibility denominator. The per-use scorer and the batch scorer use the same frozen physical labels. The batch scorer reports physical outcomes separately from judgments of per-use support. The repeat-use, missing-parent and transposition results already in the manuscript come from constructed controls on the lab records.
+
+## Operational details for the field comparison
+
+The five per-use methods are the reference guard, its guarded SQL implementation, strong SQL, local exclusion and direct match with deferral. Direct match accepts a single strong match in the absence of conflicting evidence. Otherwise it defers and retains the compatible set. Local exclusion can also select a sole weak candidate. Keep the direct-match comparison even if its results are unfavorable. Record whether the method comparison produces any incremental correct links, additional wrong links or only changes the number of candidates.
+
+Use the [screening guide](FIELD_SCREEN.md) before any follow-up extraction. The screener never populates method inputs or outcomes automatically. A custodian must establish the enrollment scope, chain of custody, real availability and time bounds, and maintain a key separate from the evidence. A complete record of each method's observations and a complete inventory of real certificates are different requirements.
+
+### Joint decisions at two cutoffs
+
+For each stage copy the two blank CSV forms into the private study folder. Use one row in groups1.csv per **natural** group screened. Site, block and batch together form the stable identifier. Set stage to 1. Use disposition **excluded**, a reason code and empty case_ids for any group outside the four-use design. For **assess**, leave reason empty and enter the four case IDs separated by a vertical bar, for example C1|C2|C3|C4. The observations must be for the same block, share the identical non-authentication records and include exactly four successful issuances from one identified authority. Use stable, unique, issuer-scoped request codes when available. Do not restrict a larger inventory to four. Record observed reuse as an assessed group with distinct_certificate_uses set to no when the four-by-four shape applies.
+
+For reviews1.csv use the reconciled batch_review.csv sheet, one row per assessed group. Each basis field needs a local evidence locator and explanation. The original independent reviews and their dated receipts stay with the custodian. Reconcile support before seeing method output or the physical key. After freezing stage 1, repeat at stage 2 with the same groups, codes and members. A group no longer assessable gets an excluded row with the reason and no review. Keep initial exclusions excluded. A wholly unavailable follow-up still needs the exclusion rows and a review file containing its header. With zero screened batches, report zero and skip both batch commands. Per-use analysis continues.
+
+Run the first command while follow-up and physical labels are sealed. Run the second only after stage-2 review. Keep each file and its printed hash in separate custody. Use the per-use label procedure above after both reviews. Verify the two stage hashes and labels against the independently retained receipts with adjudicate.py check-receipt before the last command. All files here are local, including the score, which contains case codes and reasons.
+
+~~~sh
+python3 -B batch_score.py freeze WORK/roster.csv WORK/evidence.jsonl 1 WORK/groups1.csv WORK/reviews1.csv WORK/b1.json
+python3 -B batch_score.py freeze WORK/roster.csv WORK/evidence.jsonl 2 WORK/groups2.csv WORK/reviews2.csv WORK/b2.json
+python3 -B batch_score.py score WORK/roster.csv WORK/evidence.jsonl WORK/b1.json WORK/b2.json WORK/labels.json WORK/batch-score.json
+~~~
+
+The scorer enumerates bijections of the four **guarded** sets, exactly as in the article. For a feasible batch it keeps each use's union of feasible parents and selects only singletons. The reviewed rule requires three yes judgments. The assumed rule ignores the judgments for sensitivity analysis. Both defer on conflicting inputs or infeasibility. A blocked decision retains the per-use guarded candidates for review. An infeasible assignment therefore has zero solutions and may still have local candidates. A positive distinct-use review contradicting a repeated fingerprint or issuer–serial stops the freeze for reconciliation.
+
+For each stage report screened, excluded by reason, assessed, eligible, infeasible and uncertain groups. The summary reason gives precedence to conflicts, then infeasibility, then no and unknown judgments. Count the individual premise failures separately in the frozen sheets because these can overlap. An eligible group can remain ambiguous. Site null in estimates means all sites combined. A group with no evaluated uses has empty method counts. Known and unknown physical keys stay separate. Deferrals include unknown cases. Report correct, wrong and retained over known keys and unknown definite links separately. Use the per-group and change records for paired analysis, keeping both stages paired within a case. A joint conclusion has additional premises, so per-use support judgments alone cannot label it as justified. No opinion about malicious intent follows from the linkage.

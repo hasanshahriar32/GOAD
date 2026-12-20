@@ -37,45 +37,24 @@ In an ADCS privilege escalation, the path traverses intermediate membership and 
 \label{fig:adcs_schema}
 \end{figure}
 
-\paragraph{ADCS ESC1--ESC15 Taxonomy Scoping Rationale}
-Current defensive guidance and tool documentation identify certificate configurations that require different kinds of evidence~\cite{acsc2024ad,lyak2021certipy}. The empirical results below concern the specific configurations exercised in the study. We distinguish two operating regimes:
-\begin{enumerate}
-    \item \textbf{Template-Centric Topological Vectors (Static Graph Evaluation):} Escalation archetypes ESC1 (enrollee supplies SAN), ESC2 (any-purpose EKU), ESC3 (certificate request agent), ESC4 (template DACL overwrite), ESC9 (certificate templates omitting the security extension), and ESC13 (issuance policy OID linkage to administrative groups) are governed by directory access control lists (ACLs), group nesting DAGs, and persistent LDAP configuration flags. These vectors motivate graph modeling; the matched learning experiment evaluates only its stated resolved-permission ESC1 abstraction, not every listed ESC category.
-    \item \textbf{Runtime Protocol and Environmental Vectors (Dynamic Invariant Tracking):} In contrast, ESC6 (\texttt{EDITF\_ATTRIBUTESUBJECTALTNAME2} CA registry flag), ESC7 (CA administrator compromise), ESC8 (HTTP certificate web enrollment NTLM relay), raw PKCS\#10 ASN.1 SAN concealment, and temporal mutation rollbacks (ephemeral ESC4/ESC9 modifications) manifest as server-level registry states, network-layer NTLM reflections, or transient directory modifications that vanish between audit snapshots. Protocol activity and server-side settings need not be visible in a scheduled LDAP projection. Runtime and CA evidence therefore complement directory snapshots; this distinction does not imply that every listed vector leaves no persistent artifact.
-\end{enumerate}
+\paragraph{Scope of the graph}
+The graph describes directory relationships and policy at a given observation time. Server settings and protocol activity may require additional records~\cite{acsc2024ad,lyak2021certipy}. The graph-learning study evaluates the resolved-permission abstraction of ESC1. The Windows study evaluates the recorded certificate requests and authentications. A path in the graph by itself establishes neither issuance nor use.
 
 \subsection{Template Rollback and Snapshot Evidence}
-A periodic directory extraction with tools such as BloodHound, SharpHound or Certipy observes configuration at its collection times. We assume an interval between snapshots during which a template can be changed and restored; no enterprise-wide polling schedule is assumed. Under temporal mutation-and-rollback attacks (such as ESC4 and ESC9), an attacker exploits transient write permissions to mutate a template, obtain a rogue certificate, and immediately roll back the attributes to their original configuration.
+A periodic extraction records the directory configuration at the times it runs. Consider a template changed and restored between two such observations.
 
-\begin{definition}[Static Snapshot Invariance under Rollback]
-Let $t_0 < t_1 < t_2 < t_3$ denote the sequence of discrete timestamps in an attack execution lifecycle:
-\begin{itemize}
-    \item $t_0$: Pristine baseline state of directory $\mathcal{G}_{t_0}$.
-    \item $t_1$: The attacker executes an LDAP modification adding \texttt{Enroll} permissions or setting \texttt{CT\_FLAG\_ENROLLEE\_SUPPLIES\_SUBJECT} on template $t$, yielding state $\mathcal{G}_{t_1}$.
-    \item $t_2$: The attacker submits a certificate request and receives an issued certificate $\text{Cert}_{\text{admin}}$ valid for 1 year.
-    \item $t_3$: The attacker rolls back the template modifications, restoring the directory attributes to their baseline state, yielding $\mathcal{G}_{t_3}$.
-\end{itemize}
+\begin{definition}[Restored configuration projection]
+Let $t_0<t_1<t_2<t_3$ denote a baseline, a policy change, an issuance and restoration, respectively. Let $P$ select just the template attributes restored to their original values, and write $S_i=P(\mathcal G_{t_i})$. Assume the intermediate change affects at least one selected attribute.
 \end{definition}
 
-\paragraph{Snapshot Indistinguishability and Evidence Scope}
-Restrict the digest comparison to configuration attributes restored by rollback. Write $h_0$ for their digest before the change and $h_1$ for the digest while the change was in effect.
+\paragraph{What the two snapshots establish}
+The selected values satisfy
 \begin{equation}
-\fitmath{\begin{gathered}\text{SHA-256}(\mathcal{G}_{t_0}) = h_0\end{gathered}}
+\fitmath{S_0=S_3,\qquad S_1\ne S_0.}
 \end{equation}
-\begin{equation}
-\fitmath{\begin{gathered}\text{SHA-256}(\mathcal{G}_{t_1}) = h_1\end{gathered}}
-\end{equation}
-\begin{equation}
-\fitmath{\begin{gathered}\text{SHA-256}(\mathcal{G}_{t_3}) = h_0\end{gathered}}
-\end{equation}
+A history with no change and one with the restored change therefore give the same pair of endpoint observations. Any decision function receiving only that pair must give the same answer for both histories. It cannot correctly distinguish them both. Directory metadata, audit records and CA state outside $P$ can distinguish the histories. A certificate may remain usable after restoration, depending on validity, revocation, trust and account mapping.
 
-This is a conditional indistinguishability argument for that projection, not evidence that the entire AD database is bit-identical. A reproducible digest comparison additionally requires retained canonical input bytes. Let $\operatorname{Obs}_{\mathrm{static}}$ be this restored-attribute projection. With no other historical evidence, its observations are identical:
-\begin{equation}
-\fitmath{\operatorname{Obs}_{\mathrm{static}}(\mathcal G_{t_0})=\operatorname{Obs}_{\mathrm{static}}(\mathcal G_{t_3})}
-\end{equation}
-The argument concerns what a snapshot reveals. Estimating detection recall would require a separate evaluation. A certificate may remain usable after the template is restored, depending on certificate validity, revocation, trust and account mapping. Other directory artifacts may also survive restoration. Section~\ref{sec:evaluation} reports a controlled result on virtual machines identified as Windows Server 2016.
-
-\subsection{Protocol Discontinuity: PKCS\#10 ASN.1 SAN Concealment and CA--KDC Logging Gap}
+\subsection{Certificate fields in the CA and KDC logs}
 Collecting both CA and KDC Security events does not necessarily supply a shared certificate key. The following projections describe selected observed fields, not a universal disjointness property of Windows event schemas.
 
 \paragraph{Selected Captured Fields}
@@ -86,15 +65,10 @@ The certificate-bearing KDC record exposes
 \mathrm{CertIssuerName},\mathrm{CertSerialNumber},\mathrm{CertThumbprint}\}.\end{gathered}}\]
 SKID and Disposition are not demonstrated in the selected issuance payload. Optional CA-database enrichment supplies the certificate identifiers used below. The important limitation is the lack of a shared certificate key in these captured fields, not the disjointness of arbitrarily selected field names.
 
-\paragraph{SAN fields in requests and audit records}
-When an attacker requests a certificate with a rogue Subject Alternative Name (e.g., impersonating the Domain Administrator), the SAN attribute can be supplied through two distinct mechanisms:
-\begin{enumerate}
-    \item \textbf{Explicit RPC Attribute String:} Passed via the \texttt{Attributes} string parameter of \texttt{ICertRequest::Submit} (e.g., \texttt{"SAN:upn=Administrator@domain.local"}). In this configuration, the CA security log explicitly populates the \texttt{Attributes} field in Event ID 4887.
-    \item \textbf{Raw PKCS\#10 ASN.1 Binary Extension:} Embedded directly within the cryptographic Certificate Signing Request (CSR) under the \texttt{szOID\_SUBJECT\_ALT\_NAME2} (\texttt{2.5.29.17}) extension attribute.
-\end{enumerate}
+\paragraph{Request content and the issuance audit}
+A subject alternative name (SAN) in a signed certificate request need not appear in the text of the issuance event. In one Server 2019 case we compared the signed request, the issued certificate and the matching audit records. Listing~\ref{lst:ca_event} shows the relevant fields from event 4887.
 
-Our forensic investigation of live archived GOAD event streams reveals that when an attacker employs the PKCS\#10 ASN.1 CSR extension (as executed natively by modern exploit tooling), the CA event log omits the SAN string entirely from the XML event payload:
-\begin{lstlisting}[language=XML,float=tbp,captionpos=b,abovecaptionskip=8pt,caption={Selected fields from the independent 2019 enabled-condition capture: Security record 20539. The raw XML is retained in the artifact.},label=lst:ca_event]
+\begin{lstlisting}[language=XML,numbersep=4pt,float=tbp,captionpos=b,abovecaptionskip=8pt,caption={Selected fields from the independent 2019 enabled-condition capture: Security record 20539. The original Security export supplies the XML.},label=lst:ca_event]
 <Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
   <System>
     <Provider Name="Microsoft-Windows-Security-Auditing"/>
@@ -113,4 +87,4 @@ ccm:WIN-NA2FC16NO63.q1lab.test</Data>
 </Event>
 \end{lstlisting}
 
-Listing~\ref{lst:ca_event} contains a template and client-machine attribute, but no textual SAN UPN. The issued public certificate does contain the requested administrative SAN, and an exact-certificate successful KDC event independently checks its use. A query requiring a textual administrative SAN in this issuance event has no such input here; this is a concrete missing-field case, not a measured universal SIEM false-negative rate. The selected issuance event supplies a Request ID, while optional CA-database enrichment supplies SKID. In contrast, the certificate-bearing KDC record supplies issuer, serial, and thumbprint. The CA database export supplies the issuer-scoped bridge evaluated in Section~\ref{sec:evaluation}.
+The issuance event lists the template and client machine. It contains no textual user principal name from the requested SAN. The issued certificate contains that name, and a successful KDC record identifies the same certificate. A query requiring the SAN text in this issuance event would lack its input. The CA database connects the request number to the certificate serial and fingerprint used in Section~\ref{sec:evaluation}.

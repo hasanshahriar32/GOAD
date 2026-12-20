@@ -1,4 +1,5 @@
-The latest issuance identified 42/42 sequential uses and 6/24 concurrent uses.
-With one CA row missing per batch, four true links remained among seven candidates.
-With accurate CA rows, one-to-one assignment recovered the unidentified fourth use.
-When the hidden use belonged to a swapped row, joint assignment added an error.
+All 66 successful Windows uses carried a certificate serial and fingerprint.
+With one CA row missing, three direct matches left one decision open per batch.
+Staged delivery temporarily withdrew three correct links per four-use batch.
+Simple elimination found every forced link in feasible four-by-four graphs.
+With an incorrect CA mapping, assignment could propagate a wrong link.

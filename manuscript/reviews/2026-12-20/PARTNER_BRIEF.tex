@@ -1,0 +1,40 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm]{geometry}
+\usepackage{fontspec}\setsansfont{Nimbus Sans}
+\usepackage{xcolor}
+\renewcommand{\familydefault}{\sfdefault}
+\pagestyle{empty}
+\setlength\parindent{0pt}
+\setlength\parskip{8pt}
+\linespread{1.10}
+\raggedright
+\definecolor{ink}{HTML}{132F45}
+\definecolor{accent}{HTML}{086665}
+\newcommand{\head}[1]{\par\vspace{6pt}{\color{accent}\large\bfseries #1}\par}
+\newcommand{\question}[2]{\noindent\hangindent=23pt\hangafter=1\makebox[23pt][l]{\color{accent}\bfseries #1.}#2\par}
+\begin{document}
+\color{ink}
+{\small\bfseries CERTGRAPH \hfill RESEARCH PARTNER INVITATION}\par\vspace{4pt}
+{\color{accent}\hrule height 1.4pt}
+\vspace{9pt}
+{\LARGE\bfseries Can an investigator trace a Windows sign-in\\[3pt] to the certificate request that supplied it?\par}
+We are seeking an independent IT, identity or security operations team that already supports Windows domain sign-ins with user certificates. We want to learn which evidence reaches investigators in routine operation and when the records justify a definite link.
+
+\head{Could your team answer four questions?}
+Please reply to the researcher who sent this page with \textbf{yes, no or unknown} for each question. A referral to the appropriate team is also welcome. No records or counts are requested in this first exchange.
+
+\question{1}{Does your organization use certificates issued to users for Windows domain sign-in, for example through smart cards, certificate trust or a virtual desktop service?}
+\question{2}{Can an authorized local custodian compare successful domain-controller ticket requests (Security event 4768) with the corresponding investigator view?}
+\question{3}{Does the issuing authority retain issued requests (event 4887 or an equivalent inventory) and a separate record connecting request numbers with issued certificates?}
+\question{4}{Could an independent reviewer check which certificate was actually issued and used, for example with an enrollment receipt and a separate sign-in record?}
+
+\head{What participation would involve}
+After institutional approval, the site could start with a local count over 30 days of existing records. We supply a small offline Python tool. A larger study would require separate agreement on the sampling window, local adjudication, retention and which aggregate results may be released. Zero eligible cases and inconclusive answers are informative.
+
+\head{What stays with your organization}
+Your staff control access and run any analysis locally. We request no remote access, configuration changes or security testing. Please do not send event logs, certificates, account names, credentials, private keys or case-level results. The site can decline any further work and review proposed aggregate disclosures for privacy.
+
+\vfill
+{\color{accent}\hrule height 0.7pt}
+{\small Feasibility inquiry only \hfill 20 December 2026}
+\end{document}

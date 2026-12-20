@@ -12,13 +12,13 @@ From the extracted supplement root, run the following with Python 3.10 or later.
 python3 manuscript/reviews/2026-12-01/verify_replay.py
 ```
 
-The command checks batch counts, closed assignments, per-use elimination, timestamp ordering, two-sided identifier omissions and the CA transposition controls. It uses the included deidentified projections and saved decisions. The [record-level replay instructions](manuscript/reviews/2026-12-01/REPLAY.md) describe independent regeneration from restricted certificate evidence.
+The command checks batch counts, closed assignments, per-use elimination, timestamp ordering, two-sided identifier omissions and the CA transposition controls. It uses the included deidentified projections and saved decisions. The [record-level replay instructions](manuscript/reviews/2026-12-01/REPLAY.md) describe independent regeneration from the selected certificate evidence.
 
 ## Input files
 
 The saved decisions in `manuscript/reviews/2026-11-29/capture_replay/results.json` and the included batch analysis can be read and checked without access to the Windows evidence archive.
 
-Recomputing the predictions and certificate labels requires the complete `public_live/` directory from the separately access-controlled study archive. The folder name refers to selected evidence, including public-key certificates. Archive files have restricted access. An authorized reviewer needs a separate copy of this directory from the deposit owner. The accompanying data record has identifying metadata.
+Recomputing the case-level predictions and certificate labels requires the complete selected evidence directory named public_live. A copy is tracked in the study repository at manuscript/release/2026-11-14/public_live in revision ca21896. The separately deposited Zenodo archive restricts its files. The selected evidence includes public certificates, signed requests and laboratory event fields. The supplement contains no original Windows capture files.
 
 With authorized access to archive version 0.2.0, locate `original/CertGraph_Artifact_v0.1.0.zip` inside it. Extract only the `public_live/` subtree from that inner archive to a separate directory. Version 0.1.0 also contains the same subtree directly. Its complete 72-case index is necessary because the evidence verifier checks all released cases before the 24 transfer cases are scored. The expected SHA-256 digest of `public_live/MANIFEST.json` is `b3ab9c2b6e47bddc6f62e0cd439661877d4cfceeefb96a750ed7fa7e6c009cce`.
 
@@ -83,8 +83,24 @@ python manuscript/scripts/replay_retained_issuances.py "$evidence_dir" > retaine
 cmp retained.tsv manuscript/reviews/2026-11-29/capture_replay/retained_issuances.tsv
 ```
 
-The timing_baseline directory under manuscript/reviews/2026-11-30 supplies the deidentified cohort-local event ordering, a standard-library scorer and results for all 66 successful uses. The closed_batch directory includes a per-use elimination comparator over the same saved candidates. Both analyses can be reproduced from this supplement without the restricted evidence. Each directory has its commands and assumptions in README.md.
+The timing_baseline directory under manuscript/reviews/2026-11-30 supplies the deidentified cohort-local event ordering, a standard-library scorer and results for all 66 successful uses. The closed_batch directory includes a per-use elimination comparator over the same saved candidates. Both analyses can be reproduced from this supplement without the selected records. Each directory has its commands and assumptions in README.md.
 
 The external_case directory under manuscript/reviews/2026-11-30 includes a manually verified transcription of selected public CA and KDC fields from a CrowdStrike investigation example, a per-use replay and saved results. The fingerprint is reserved for checking the pairings. Run replay.py there and compare the output to results.json. Only the transcribed fields are required.
 
 The [Security capture census](manuscript/reviews/2026-11-30/capture_inventory/README.md) reconciles 1,436 original event 4768 records with the selected fields and the 66 evaluated successful certificate uses. The supplement includes the cohort counts, audit code and eight tests. Running the census on study records requires the retained Security exports and selected evidence.
+
+## Additional checks in manuscript/reviews/2026-12-19
+
+The main verification command also compares three results against the included JSON outputs.
+
+- `forced_links.py` enumerates every labelled four-by-four graph. It first checks feasibility by permutation, then compares forced edges with repeated row and column elimination. It also checks the crossed masks, transpositions and a five-by-five counterexample.
+- `delivery_order.py` drives the reference update method and two SQLite comparators with anonymous equality patterns from the complete strong-identifier projection. Its order of delivery is constructed. Run it again with `--evidence /path/to/public_live` to use the selected certificate evidence. Both paths should produce the same JSON. The latter requires the cryptography package.
+- `direct_match.py` compares accepting direct matches and keeping unresolved alternatives with the guard and strong join. Its inputs include the saved synthetic predictions for 432 histories and their checksum. Only the predictions file of that synthetic experiment is bundled. This check rescores the saved outputs and uses no new cases.
+
+## Independent study tools and collection checks
+
+The new check_joint.py test compares the field batch scorer to 192 saved laboratory projections, including reuse and missing-parent controls. The inputs are the earlier four-use candidate sets. No site judgments were collected. The three premise values for this software check are test settings.
+
+The separate collection_checks.json reports a source-versus-release projection check and a retrospective inventory search. Of 66 successful uses, 48 matched their own original CA export, six more matched another original trial export in the same cohort, and 12 had no match in that cohort's original exports. These are laboratory observations. A later snapshot supplied the 18 missing own-trial mappings for verification. The exports give no proof of initial analyst availability.
+
+Recomputing check_collection.py requires the GOAD repository with its original captures in thesis_research/data/lineage_live/2026-11-10 and its selected records in manuscript/release/2026-11-14/public_live. Pass the local copy of the pinned Splunk Security XML described in external_data_screen/SCREEN.md as its only argument. The data are not embedded in this supplement. The field packet is empty and may be tested offline without the original records.

@@ -104,7 +104,7 @@ class WorkflowTest(unittest.TestCase):
         self.assertEqual(total["unsupported_definite_pairs"]["strong_only"], 1)
         self.assertEqual(total["unsupported_definite_pairs"]["neither"], 1)
         self.assertEqual(total["reference_guarded_disagreements"], 0)
-        self.assertEqual(len(result["followup_changes"]), 4)
+        self.assertEqual(len(result["followup_changes"]), 5)
         self.assertEqual(result["followup_changes"][0]["lost_candidates"], ["I2"])
         self.assertEqual(result["followup_changes"][0]["after"], "I1")
         self.roster.write_text(self.roster.read_text().replace("uncertain order", "out of order"))

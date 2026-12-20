@@ -31,6 +31,34 @@ def manuscript_inputs(entry='main.tex'):
             for path in files}
 
 
+FIELD = Path("manuscript/reviews/2026-12-20")
+KIT = CAPTURE.parent / "independent_validation"
+
+
+def validation_paths():
+    names = ("PROTOCOL.md", "adjudicate.py", "test_adjudicate.py", "evidence.jsonl",
+             "roster.csv", "batch_review.csv", "batch_roster.csv", "FIELD_SCREEN.md",
+             "field_screen.py", "screen_columns.csv", "test_field_screen.py",
+             "batch_score.py", "test_batch_score.py")
+    return [KIT / name for name in names] + [FIELD / name for name in
+            ("PARTNER_BRIEF.pdf", "STUDY_REGISTRATION.md")]
+
+
+def checked_files(paths):
+    # Check the template bytes that will actually be distributed.
+    files = {str(path): (ROOT / path).read_bytes() for path in paths}
+    for name in ("roster.csv", "batch_review.csv", "batch_roster.csv", "screen_columns.csv"):
+        if len(files[str(KIT / name)].splitlines()) != 1:
+            raise ValueError("Only header-only field forms may be packaged")
+    registration = files[str(FIELD / "STUDY_REGISTRATION.md")].replace(b"\r\n", b"\n")
+    blank = "a51fcf38dfbf4fd4fb2dedf60d26b49de5eb35d3c4fc85331b7d977690b819ef"
+    if sha256(registration).hexdigest() != blank:
+        raise ValueError("Study registration changed. Verify that the distributable template is blank")
+    if files[str(KIT / "evidence.jsonl")]:
+        raise ValueError("Never package populated field observations")
+    return files
+
+
 def replay_inputs():
     paths = [Path('LICENSE')]
     paths.extend(CAPTURE / name for name in (
@@ -46,17 +74,25 @@ def replay_inputs():
                  ('README.md', 'check.py', 'decisions.json', 'replay.py', 'local_exclusion.py', 'local_exclusion.json'))
     paths.extend(CAPTURE.parent / 'external_data_screen' / name for name in
                  ('SCREEN.md', 'check_splunk_fixture.py'))
-    paths.extend(CAPTURE.parent / 'independent_validation' / name for name in
-                 ('PROTOCOL.md', 'adjudicate.py', 'test_adjudicate.py', 'evidence.jsonl', 'roster.csv', 'batch_review.csv'))
+    paths.extend(validation_paths())
+    paths.extend(FIELD / name for name in ("check_collection.py", "collection_checks.json",
+                                            "check_joint.py", "joint_checks.json"))
     crossed = Path('manuscript/reviews/2026-12-01')
     paths.extend(crossed / name for name in ('verify_replay.py', 'crossed_masks.py', 'results.tsv', 'bridge_integrity.py', 'check_bridge_integrity.py', 'bridge_integrity.tsv', 'REPLAY.md'))
+    diagnostics = Path('manuscript/reviews/2026-12-19')
+    paths.extend(diagnostics / name for name in (
+        'forced_links.py', 'forced_links.json', 'delivery_order.py', 'delivery_order.json',
+    ))
+    paths.extend(diagnostics / name for name in ('direct_match.py', 'direct_match.json'))
+    synthetic = Path('manuscript/reviews/2026-11-14/extended_validation/evidence_value')
+    paths.extend(synthetic / name for name in ('predictions.jsonl', 'manifest.json'))
     inventory = Path('manuscript/reviews/2026-11-30/capture_inventory')
     paths.extend(inventory / name for name in ('README.md', 'audit_capture_inventory.py', 'test_capture_inventory.py', 'results.json'))
     external = Path('manuscript/reviews/2026-11-30/external_case')
     paths.extend(external / name for name in ('README.md', 'records.json', 'replay.py', 'results.json'))
     timing = Path('manuscript/reviews/2026-11-30/timing_baseline')
     paths.extend(timing / name for name in ('README.md', 'order.json', 'score.py', 'extract.py', 'results.tsv'))
-    files = {str(path): (ROOT / path).read_bytes() for path in paths}
+    files = checked_files(paths)
     files['README.md'] = (ROOT / CAPTURE / 'REVIEWER_README.md').read_bytes()
     files['SHA256SUMS'] = ''.join(
         f'{sha256(data).hexdigest()}  {name}\n' for name, data in sorted(files.items())
@@ -65,13 +101,11 @@ def replay_inputs():
 
 
 def site_inputs():
-    kit = CAPTURE.parent / 'independent_validation'
-    names = ('PROTOCOL.md', 'adjudicate.py', 'test_adjudicate.py', 'roster.csv', 'evidence.jsonl', 'batch_review.csv')
-    paths = [kit / name for name in names]
+    paths = validation_paths()
     paths.extend(Path('thesis_research/src/lineage_constraints') / name for name in ('engine.py', 'sql_lineage.py'))
     paths.extend((Path('manuscript/scripts/local_certificate_decision.py'), Path('LICENSE')))
-    files = {str(path): (ROOT / path).read_bytes() for path in paths}
-    files['README.md'] = (ROOT / kit / 'SITE_README.md').read_bytes()
+    files = checked_files(paths)
+    files['README.md'] = (ROOT / KIT / 'SITE_README.md').read_bytes()
     files['SHA256SUMS'] = ''.join(
         f'{sha256(data).hexdigest()}  {name}\n' for name, data in sorted(files.items())
     ).encode()

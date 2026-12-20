@@ -38,7 +38,7 @@ where $\mathbf{a}_r \in \mathbb{R}^{2d}$ is the parameterized attention vector f
 \end{figure*}
 
 \subsection{Theoretical Analysis: Representation Collapse and Gradient Bounds}
-One limitation in pure neighborhood aggregation on directed multigraphs is the erasure of intrinsic attributes for leaf and intermediate nodes.
+The following result concerns aggregators whose weights are independent of the target state. The target-dependent attention just defined falls outside that assumption. The residual estimate applies to the hidden input of an additive model.
 
 \begin{theorem}[Intrinsic Attribute Preservation and Gradient Lower Bounds]
 \label{thm:theorem1}
@@ -53,7 +53,7 @@ Let $\mathcal{G} = (\mathcal{V}, \mathcal{E}, \phi, \psi)$ be a directed heterog
     \begin{equation}
 \fitmath{\sigma_{\min} \left( \frac{\partial \tilde{\mathbf{h}}_v^{(L)}}{\partial \mathbf{h}_v^{(0)}} \right) \ge \prod_{k=1}^L \sigma_{\min}(\mathbf{W}_{\text{skip}}^{(k)}) - \|\mathcal{J}_{\text{graph}}(v)\|}
 \end{equation}
-    where $\mathcal{J}_{\text{graph}}(v)$ is the full derivative of all non-skip contributions, including their dependence through earlier residual states. Its norm must be measured or bounded for the particular model; a single path's weight product does not bound an arbitrary graph's aggregate derivative. When $\prod_{k=1}^L \sigma_{\min}(\mathbf{W}_{\text{skip}}^{(k)}) > \|\mathcal{J}_{\text{graph}}(v)\|$, initial feature sensitivity is strictly preserved:
+    where $\mathcal{J}_{\text{graph}}(v)$ is the full derivative of all non-skip contributions, including their dependence through earlier residual states. We use the spectral norm. Its value depends on the particular model. A single path's weight product does not bound an arbitrary graph's aggregate derivative. When $\prod_{k=1}^L \sigma_{\min}(\mathbf{W}_{\text{skip}}^{(k)}) > \|\mathcal{J}_{\text{graph}}(v)\|$, initial feature sensitivity is strictly preserved:
     \begin{equation}
 \fitmath{\left\| \frac{\partial \tilde{\mathbf{h}}_v^{(L)}}{\partial \mathbf{h}_v^{(0)}} \right\| > 0}
 \end{equation}
@@ -64,7 +64,7 @@ Let $\mathcal{G} = (\mathcal{V}, \mathcal{E}, \phi, \psi)$ be a directed heterog
 We establish the two claims sequentially:
 
 \paragraph{Part 1: Intrinsic Feature Erasure under Pure Neighborhood Aggregation.}
-Under pure relational convolution at layer $l=1$, the hidden state $\mathbf{h}_v^{(1)}$ is computed as $\sigma \left( \sum_{r \in \mathcal{R}_{\text{in}}(\phi(v))} \sum_{u \in \mathcal{N}_r(v)} \alpha_{vu}^{(1)} \mathbf{W}_r^{(1)} \mathbf{h}_u^{(0)} \right)$. In an Active Directory multigraph, template nodes possess no explicit self-loops ($v \notin \mathcal{N}_r(v)$ for all $r$). Differentiating $\mathbf{h}_v^{(1)}$ with respect to the initial template feature vector $\mathbf{x}_v$ through its type-specific initial projection:
+Under pure relational convolution at layer $l=1$, the hidden state $\mathbf{h}_v^{(1)}$ is computed as $\sigma \left( \sum_{r \in \mathcal{R}_{\text{in}}(\phi(v))} \sum_{u \in \mathcal{N}_r(v)} \alpha_{vu}^{(1)} \mathbf{W}_r^{(1)} \mathbf{h}_u^{(0)} \right)$. Assume the template has no explicit self-loop ($v \notin \mathcal{N}_r(v)$ for all $r$). Differentiating $\mathbf{h}_v^{(1)}$ with respect to the initial template feature vector $\mathbf{x}_v$ through its type-specific initial projection:
 \begin{equation}
 \fitmath{\begin{gathered}\frac{\partial \mathbf{h}_v^{(1)}}{\partial \mathbf{x}_v} \\ = \sigma'(\cdot) \sum_{r \in \mathcal{R}_{\text{in}}(\phi(v))} \sum_{u \in \mathcal{N}_r(v)} \alpha_{vu}^{(1)} \mathbf{W}_r^{(1)} \frac{\partial \mathbf{h}_u^{(0)}}{\partial \mathbf{x}_v}\end{gathered}}
 \end{equation}
@@ -86,36 +86,33 @@ For square matrices, $\sigma_{\min}(AB)\geq\sigma_{\min}(A)\sigma_{\min}(B)$. Ap
 Under the stated coefficient-independence assumptions, absence of every directed return walk to $v$ within the evaluated depth implies $\mathcal{J}_{\text{graph}}(v)=\mathbf{0}$. Then the minimum singular value of the skip product is bounded below by the product of the individual minimum singular values; equality is not generally implied. In cyclic or feature-dependent attention models, the non-skip derivative can reinforce or cancel the skip path. The positive-sensitivity conclusion therefore requires the displayed strict inequality and is not an unconditional guarantee for all GNNs.
 \end{proof}
 
-\subsection{Shortcut Behavior and Bilinear Gating}
-While Theorem~\ref{thm:theorem1} gives a conditional sensitivity bound for additive residual skips ($\tilde{\mathbf{h}}_v^{(l)} = \mathbf{h}_v^{(l)} + \mathbf{W}_{\text{skip}}^{(l)} \tilde{\mathbf{h}}_v^{(l-1)}$), empirical testing reveals a secondary failure mode: \textit{inductive shortcut collapse}.
-
-\paragraph{The Shortcut Memorization Failure}
-Because certificate template attributes (e.g., \texttt{CT\_FLAG\_ENROLLEE\_SUPPLIES\_SUBJECT} $= 1$ and Client Authentication EKU $= 1$) are strongly correlated with positive escalation labels in synthetic training distributions, additive skip connections allow the network to bypass the multi-hop graph aggregation entirely. The MLP classification head learns an inductive shortcut:
+\subsection{Testing the shortcut hypothesis}
+A model could classify a template from its flags even when eligibility depends on a path through the graph. The skip path supplies one possible route for such a prediction. If the aggregate contribution is negligible at readout, a diagnostic approximation is
 \begin{equation}
-\fitmath{\hat{y}_t = \text{MLP}(\tilde{\mathbf{h}}_t^{(L)}) \approx \text{MLP} \left( \prod_{k=1}^L \mathbf{W}_{\text{skip}}^{(k)} \mathbf{h}_t^{(0)} \right)}
+\fitmath{\hat{y}_t \approx \text{MLP} \left( \prod_{k=1}^L \mathbf{W}_{\text{skip}}^{(k)} \mathbf{h}_t^{(0)} \right).}
 \end{equation}
-When the trained model is evaluated against \textbf{adversarial hard negatives}—templates that possess vulnerable attribute flags but reside in disconnected graph components or require mandatory manager approval—standard additive-skip GNNs memorize the flag pattern and classify them as vulnerable, showing poor agreement on the historical canonical generator. The matched audit in Section~\ref{sec:evaluation} corrects its reachable-path labels and separates augmentation from implementation differences.
+We did not isolate this route by intervention or bound the approximation error. The historical hard-negative labels also included reachable templates. The corrected experiments below compare predictions at matched augmentation and depth. Their results cannot by themselves establish that either model memorized template flags.
 
-\paragraph{Multiplicative Bilinear Reachability Gating (\texttt{CertGraph-Gated}):}
-To reduce shortcut memorization, we condition messages on a learned bilinear compatibility gate. The division between learned scoring and symbolic checking follows a broader neuro-symbolic design~\cite{garcez2023neurosymbolic}. Exact reachability is checked separately by the existing symbolic verification step; the learned gate alone is not a Boolean authorization predicate. We formulate the \textbf{Multiplicative Bilinear Compatibility Gate}:
+\paragraph{Bilinear compatibility gate}
+We test whether conditioning messages on both endpoint states improves classification. The division between learned scoring and symbolic checking follows a broader neuro-symbolic design~\cite{garcez2023neurosymbolic}. Exact reachability is checked separately by the existing symbolic verification step; the learned gate alone is not a Boolean authorization predicate. We formulate the \textbf{Multiplicative Bilinear Compatibility Gate}:
 \begin{equation}
-\fitmath{\mathbf{g}_{uv}^{(l)} = \sigma \left( \mathbf{h}_u^{(l-1)\top} \mathbf{W}_g^{(l)} \mathbf{h}_v^{(l-1)} + b_g^{(l)} \right)}
+\fitmath{g_{uv}^{(l)} = \operatorname{sigmoid} \left( \mathbf{h}_u^{(l-1)\top} \mathbf{W}_g^{(l)} \mathbf{h}_v^{(l-1)} + b_g^{(l)} \right)}
 \end{equation}
-where $\mathbf{W}_g^{(l)} \in \mathbb{R}^{d \times d}$ is a bilinear interaction matrix, $b_g^{(l)} \in \mathbb{R}$ is a scalar bias, and $\sigma(\cdot)$ is the sigmoid function mapping to $(0, 1)$.
+where $\mathbf{W}_g^{(l)} \in \mathbb{R}^{d \times d}$ is a bilinear interaction matrix, $b_g^{(l)} \in \mathbb{R}$ is a scalar bias, and the sigmoid maps the scalar score to $(0,1)$.
 
 The gated message vector $\mathbf{m}_{vu}^{(l)}$ and state update are defined as:
 \begin{equation}
-\fitmath{\begin{gathered}\mathbf{m}_{vu}^{(l)} = \mathbf{g}_{uv}^{(l)} \odot \left( \mathbf{W}_r^{(l)} \mathbf{h}_u^{(l-1)} \right)\end{gathered}}
+\fitmath{\begin{gathered}\mathbf{m}_{vu}^{(l)} = g_{uv}^{(l)} \left( \mathbf{W}_r^{(l)} \mathbf{h}_u^{(l-1)} \right)\end{gathered}}
 \end{equation}
 \begin{equation}
-\fitmath{\begin{gathered}\mathbf{h}_v^{(l)} = \sigma \left( \sum_{r \in \mathcal{R}_{\text{in}}(\phi(v))} \sum_{u \in \mathcal{N}_r(v)} \alpha_{vu}^{(l)} \mathbf{m}_{vu}^{(l)} \right)\\ \quad+\mathbf{g}_{vv}^{(l)} \odot \left( \mathbf{W}_{\text{skip}}^{(l)} \mathbf{h}_v^{(l-1)} \right)\end{gathered}}
+\fitmath{\begin{gathered}\mathbf{h}_v^{(l)} = \sigma \left( \sum_{r \in \mathcal{R}_{\text{in}}(\phi(v))} \sum_{u \in \mathcal{N}_r(v)} \alpha_{vu}^{(l)} \mathbf{m}_{vu}^{(l)} \right)\\ \quad+g_{vv}^{(l)} \left( \mathbf{W}_{\text{skip}}^{(l)} \mathbf{h}_v^{(l-1)} \right)\end{gathered}}
 \end{equation}
-where $\odot$ denotes the element-wise Hadamard product.
+Each scalar multiplies every coordinate of the corresponding message or skip vector. The activation $\sigma$ remains ELU.
 
 \begin{proposition}[Conditional Attenuation by Multiplicative Gating]
 If the transformed neighbor message is bounded, its product with a scalar gate converges to zero as the gate does.
 \begin{equation}
-\fitmath{\lim_{\mathbf{g}_{uv} \to 0} \mathbf{m}_{vu}^{(l)} = \mathbf{0}}
+\fitmath{\lim_{g_{uv}^{(l)} \to 0} \mathbf{m}_{vu}^{(l)} = \mathbf{0}}
 \end{equation}
 A disconnected path alone does not drive the gate to zero. With zero embeddings and zero bias, for example, the sigmoid gate is $1/2$. Residual paths and classifier biases can also yield a positive output. The historical NumPy model gates feature channels. To test the equations above directly, we built a trainable two-layer model with four heads and compared it with additive attention under identical initialization and matched augmentation (Table~\ref{tab:literal_bilinear}). The two models made identical held-out classifications and missed the positive long-path cases. Recovering these misses requires the symbolic verifier to examine unresolved and out-of-horizon cases, including negative predictions.
 \end{proposition}
